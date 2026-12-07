@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💡 每日面试题 (2026-12-07)</title>
+    <style>
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background-color: #f5f7f9;
+        color: #333;
+        padding: 15px;
+        margin: 0;
+        line-height: 1.7;
+    }
+    .card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 15px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    h1 {
+        color: #1f2329;
+        font-size: 20px;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    h2 {
+        color: #07c160;
+        font-size: 17px;
+        margin-top: 0;
+        border-bottom: 2px solid #f0f0f0;
+        padding-bottom: 8px;
+    }
+    h3 { color: #1f2329; font-size: 16px; margin-top: 18px; }
+    blockquote {
+        margin: 10px 0;
+        padding: 8px 12px;
+        background: #f8f9fa;
+        border-left: 3px solid #07c160;
+        color: #666;
+        font-size: 13px;
+    }
+    small { font-size: 12px; color: #888; }
+    pre {
+        background: #272822;
+        color: #f8f8f2;
+        padding: 12px;
+        border-radius: 8px;
+        overflow-x: auto;
+        font-size: 13px;
+    }
+    code {
+        background: #f0f0f0;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 13px;
+    }
+    pre code { background: transparent; padding: 0; }
+    .content a,
+    a.article-link {
+        color: #576b95;
+        text-decoration: underline;
+        word-break: break-all;
+        cursor: pointer;
+        -webkit-tap-highlight-color: rgba(87, 107, 149, 0.2);
+    }
+    ul, ol { padding-left: 20px; }
+    hr { border: none; border-top: 1px dashed #e5e5e5; margin: 20px 0; }
+    .placeholder { color: #999; font-style: italic; }
+    .footer {
+        text-align: center;
+        font-size: 12px;
+        color: #999;
+        margin-top: 30px;
+        padding-bottom: 20px;
+    }
+    .home-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        color: #576b95;
+        font-size: 14px;
+        text-decoration: none;
+    }
+    .meta {
+        text-align: center;
+        font-size: 12px;
+        color: #aaa;
+        margin-bottom: 12px;
+    }
+    .subtitle {
+        font-size: 13px;
+        color: #666;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    .archive-section { margin-bottom: 24px; }
+    .archive-section h2 {
+        font-size: 16px;
+        color: #1f2329;
+        border: none;
+        padding: 0;
+        margin-bottom: 12px;
+    }
+    .archive-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    .archive-list li {
+        background: #fff;
+        padding: 15px;
+        margin-bottom: 10px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    }
+    .archive-list li a {
+        color: #1f2329;
+        font-weight: 500;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        text-decoration: none;
+    }
+    .archive-list li span {
+        color: #999;
+        font-size: 12px;
+        font-weight: normal;
+    }
+</style>
+</head>
+<body>
+    <a class="home-link" href="../../index.html">← 返回历史归档</a>
+    <h1>💡 每日面试题 (2026-12-07)</h1>
+    <div class="meta">更新于 2026-12-07 11:06</div>
+
+    <div class="card">
+        <h2>💡 随时备战 · 每日面试题</h2>
+        <div class="content"><h2>📚 今日面试备战 · 概念 + 应用</h2>
+<blockquote>
+<p>📅 题量：<strong>10 道概念题</strong> + <strong>5 道应用题</strong><br />
+🎯 今日知识点：MCP · RAG · Agent · LangGraph · 微调 · FlashAttention<br />
+🔄 知识片段：#22, #1, #2（自动轮换，避免重复）</p>
+</blockquote>
+<hr />
+<h1>一、概念题（10 道）</h1>
+<h3>📌 概念题 · Q1</h3>
+<blockquote>
+<p><strong>考点标签</strong></p>
+<p><small><code>Agent工程化</code> · 难度：⭐⭐</small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>知识库中提到Agent优化有两种完全不同的路径：微调（Fine-tuning）和Harness优化，很多刚入门的开发者会把两者混为一谈，请说明两者的核心区别是什么？分别适用于什么场景？</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎一句话结论</strong></p>
+<p><strong>微调是通过修改模型权重参数从“大脑底层”改变模型能力，Harness优化是不改模型、只调整外部提示词、工具逻辑和边界代码从“外部规则”约束Agent行为，90%的Agent落地问题优先用Harness优化解决，只有当Harness优化触顶时才考虑微调。</strong></p>
+<p><strong>▎核心原理</strong></p>
+<ul>
+<li>微调的核心是“改模型本身”：通过标注数据计算损失函数，反向传播更新模型权重，让模型内化特定领域的知识或输出模式。</li>
+<li>Harness优化的核心是“改系统外壳”：通过批量测试发现Agent的系统性偏差，人工调整Prompt、工具调用逻辑、熔断规则、边界判断代码，不需要动模型参数。</li>
+<li>两者的优化成本、迭代周期、风险等级完全不在一个量级。</li>
+</ul>
+<p><strong>▎深入解释</strong></p>
+<p>我们可以把Agent类比成一个刚入职的实习生：微调相当于把实习生送回学校重新培训几个月，改变他的知识结构和思维习惯，成本高、周期长，但一旦学会就会内化；而Harness优化相当于给实习生写好SOP手册、设置工作红线、配好检查清单，他遇到问题按流程走，做错了立刻被提醒纠正，当天就能调整到位，成本极低。<br />
+比如建材报价Agent出现“钢筋算量普遍偏低5%、偶尔死循环”的问题，你根本不需要去微调模型：只需要在System Prompt里明确钢筋算量的系数规则、给Agent设置最大循环次数10次、超时60秒自动熔断、算量结果和历史基准值偏差超过10%就触发二次校验，这些都是Harness优化的范畴，1天就能解决问题。如果花几周时间去微调模型，不仅成本高，还可能把模型原来的通用能力搞坏。</p>
+<p><strong>▎面试加分点</strong></p>
+<ul>
+<li>能明确说出Harness优化的ROI远高于微调，工业界Agent开发的优先级是：Prompt工程→工具逻辑优化→Harness测试迭代→最后才考虑微调。</li>
+<li>能举具体例子：比如输出格式不稳定、工具调用错误、死循环这类问题100%应该用Harness解决，只有当模型完全不理解垂直领域的专业术语、输出风格始终无法通过Prompt对齐时，才需要微调。</li>
+</ul>
+<p><strong>▎常见误区</strong></p>
+<ul>
+<li>误区：觉得Agent效果不好就去微调模型。实际上90%以上的线上Agent问题都是系统逻辑问题，不是模型能力问题，盲目微调只会浪费算力、引入新的Bug。</li>
+</ul>
+<hr />
+<h3>📌 概念题 · Q2</h3>
+<blockquote>
+<p><strong>考点标签</strong></p>
+<p><small><code>Python工程化</code> · 难度：⭐⭐</small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>Python是Agent开发的主流语言，知识库提到uv、Conda、venv三种虚拟环境工具，很多新人开发时经常混用导致依赖冲突，请说明三者的核心差异是什么？开发Agent项目时应该如何选择？</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎一句话结论</strong></p>
+<p><strong>三者都是Python环境隔离工具，但定位完全不同：日常Agent业务开发优先用uv（速度最快、最现代），涉及CUDA、系统级依赖的模型训练/推理场景用Conda，临时写小脚本用系统自带的venv即可。</strong></p>
+<p><strong>▎核心原理</strong></p>
+<ul>
+<li>venv是Python官方自带的最轻量工具，只能隔离Python包版本，没有Python版本管理能力，不处理非Python依赖，速度一般。</li>
+<li>Conda是跨语言的通用环境管理工具，不仅管Python包，还能管理Python版本、CUDA、C++底层依赖等系统级库，但缺点是速度慢、环境体积大。</li>
+<li>uv是Rust编写的新一代Python包管理工具，完全兼容pip/venv的生态，速度是pip的10-100倍，轻量、依赖解析快，但目前不支持非Python依赖的管理。</li>
+</ul>
+<p><strong>▎深入解释</strong></p>
+<p>虚拟环境的核心作用是解决不同项目之间的依赖版本冲突问题：比如你A项目需要LangChain 0.1版本，B项目需要LangChain 0.3版本，如果装在全局Python环境里就会互相覆盖。<br />
+为什么Agent开发特别要注意环境选择？因为Agent项目通常同时涉及上层业务代码和底层大模型依赖：上层业务逻辑（比如FastAPI接口、LangGraph编排、工具调用逻辑）只需要Python包依赖，用uv创建环境、安装依赖的速度比Conda快几十倍，锁版本也更可靠；但如果你要在本地跑微调、或者部署需要特定CUDA版本的开源大模型，Conda可以一键安装匹配的CUDA、cuDNN等系统依赖，不用你自己去配环境变量，这时候Conda更合适。如果只是临时写个几十行的测试脚本，不需要装复杂依赖，直接用venv创建环境就行，不用额外装工具。</p>
+<p><strong>▎面试加分点</strong></p>
+<ul>
+<li>能提到uv现在已经成为Python生态的事实标准新工具，支持pyproject.toml配置、全局缓存、依赖哈希锁，比传统的pip+requirements.txt可靠性高很多，适合团队协作的Agent项目。</li>
+<li>能说出避坑点：不要在Conda环境里再用uv装包，容易出现依赖链接错误；生产环境部署Docker镜像时，用uv安装依赖可以大幅缩短镜像构建时间。</li>
+</ul>
+<p><strong>▎常见误区</strong></p>
+<ul>
+<li>误区：不管什么项目都用Conda。实际上纯业务层的Agent开发用uv足够，Conda的慢速度和大体积反而会降低开发效率，还容易出现依赖冲突。</li>
+</ul>
+<hr />
+<h3>📌 概念题 · Q3</h3>
+<blockquote>
+<p><strong>考点标签</strong></p>
+<p><small><code>向量数据库运维</code> · 难度：⭐⭐⭐</small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>很多开发者本地部署Qdrant/Milvus向量库时发现，同样的向量数据，在Linux服务器上只占几MB磁盘空间，在Windows本地Docker挂载目录却占几百MB甚至几个GB，怀疑是数据出了问题，请解释这个现象的核心原因是什么？本地开发时怎么解决？</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎一句话结论</strong></p>
+<p><strong>这个现象不是数据丢失或损坏，而是Linux和Windows文件系统对“稀疏文件（空洞文件）”的处理机制不同，加上向量库本身的预分配机制、segment碎片导致的，属于正常现象。</strong></p>
+<p><strong>▎核心原理</strong></p>
+<ul>
+<li>向量库（Qdrant/Milvus）为了保证写入性能，会预先创建固定大小的页文件、WAL日志文件、索引预分配文件，这些文件逻辑上看起来有几十MB，但实际刚创建时是空的。</li>
+<li>Linux的ext4/xfs文件系统支持稀疏文件机制：空的文件块不会实际占用磁盘块，只有真正写入数据的部分才占空间，所以用du命令看实际占用很小。</li>
+<li>Windows的NTFS文件系统在Docker Desktop bind mount场景下，不会识别Linux的稀疏文件，会把预分配的文件按逻辑大小全额占用磁盘空间；另外如果向量库频繁写入删除产生大量小segment，也会额外占用空间。</li>
+</ul>
+<p><strong>▎深入解释</strong></p>
+<p>你可以把稀疏文件类比成一个提前预定了32个座位的会议室：在Linux系统里，你预定了座位但没人来的时候，这些座位是不占实际空间的，来多少人就占多少位置；但在Windows的bind mount场景下，不管有没有人来，都会把32个座位的空间全部锁死，所以看起来占用特别大。<br />
+除此之外，很多人本地测试时会频繁写入、删除向量，向量库的segment合并机制是后台异步运行的，测试阶段容易产生大量零散的小segment，每个segment都有自己的预分配文件，进一步放大了空间占用。比如你本地测试插入100条向量又删掉，反复几次，可能逻辑上数据是空的，但磁盘上已经有好几个segment的预分配文件了。</p>
+<p><strong>▎面试加分点</strong></p>
+<ul>
+<li>能说出本地开发的最优解决方案：不要把Qdrant的存储目录bind mount到Windows的NTFS目录下，而是用Docker named volume，或者把存储目录放在WSL2的Linux文件系统里，就可以和线上Linux一样享受稀疏文件的空间节省。</li>
+<li>能提到运维优化点：线上环境定期触发向量库的segment合并操作，减少碎片，可以降低磁盘占用、提升检索性能。</li>
+</ul>
+<p><strong>▎常见误区</strong></p>
+<ul>
+<li>误区：觉得本地占用大是向量库出了Bug、数据重复存储了，反复删除容器重建，浪费时间。实际上只要不用Windows目录bind mount，这个问题自然就解决了。</li>
+</ul>
+<hr />
+<h3>📌 概念题 · Q4</h3>
+<blockquote>
+<p><strong>考点标签</strong></p>
+<p><small><code>AI工具生态</code> · 难度：⭐⭐</small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>SkillsLLM是现在AI开发者常用的技能聚合平台，很多新人以为上面的内容都是可以直接一键安装的Codex Skill，经常装错位置导致无法调用，请说明SkillsLLM上的内容分为哪几类？分别应该安装到什么位置？</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎一句话结论</strong></p>
+<p><strong>SkillsLLM是AI工具的聚合搜索目录，不是一键安装的应用商店，上面的内容分为Skill、MCP Server、CLI工具、Custom Agent、普通GitHub项目五类，每类的安装方式和存放位置完全不同，不能直接一股脑丢到skills目录。</strong></p>
+<p><strong>▎核心原理</strong></p>
+<ul>
+<li>标准Codex Skill：核心标识是目录下有SKILL.md文件，包含name、description和工作流说明，是可以通过$skill-name直接调用的技能。</li>
+<li>MCP Server：是独立运行的工具服务，需要按照MCP协议在配置文件里添加服务地址、启动命令，不是文件拷贝就能用的。</li>
+<li>CLI工具：是可以直接在命令行运行的可执行程序，需要通过pip/npm/二进制安装到系统环境里。</li>
+<li>Custom Agent（自定义子Agent）：是独立的Agent角色定义，存放在专门的agents目录，不会出现在Skills面板里，调用时需要显式指定Agent名称。</li>
+<li>普通GitHub项目：没有标准的Skill/Agent结构，只是普通的代码仓库，需要自己二次开发才能用。</li>
+</ul>
+<p><strong>▎深入解释</strong></p>
+<p>你可以把SkillsLLM类比成一个美食广场：里面有可以直接点了就吃的档口（标准Skill）、有需要你自己去前台点餐等餐的餐厅（MCP Server）、有卖半成品菜需要你回家自己做的摊位（CLI工具）、有独立的私人包间服务（Custom Agent），还有卖厨具食材的超市（普通GitHub项目），你不能拿着超市买的生肉直接让档口师傅给你加工。<br />
+安装路径也有严格区分：个人全局用的Skill放在~/.codex/skills目录，所有项目都能调用；项目团队共用的Skill放在项目根目录的.agents/skills目录，随项目代码一起提交；Custom Agent统一放在~/.codex/agents目录；MCP Server需要在Codex的config.toml里配置启动命令；CLI工具直接装到系统PATH里。很多新人装完Skill发现找不到，就是把Agent放到了skills目录，或者把普通项目当成Skill拷进去了。</p>
+<p><strong>▎面试加分点</strong></p>
+<ul>
+<li>能明确说出项目级Skill和全局Skill的适用场景：个人常用的效率工具装全局，和业务绑定的专用Skill放项目目录，避免污染个人全局环境，也方便团队其他成员拉取代码后直接使用。</li>
+<li>能提到判断标准：凡是没有SKILL.md文件的，绝对不是标准Codex Skill，不要往skills目录里放。</li>
+</ul>
+<p><strong>▎常见误区</strong></p>
+<ul>
+<li>误区：把.codex目录当成项目级Skill的存放路径。实际上.codex目录更多是本地配置、插件缓存目录，项目内共享的Skill应该放在.agents/skills目录，才能被团队成员正常识别。</li>
+</ul>
+<hr />
+<h3>📌 概念题 · Q5</h3>
+<blockquote>
+<p><strong>考点标签</strong></p>
+<p><small><code>Agent安全</code> · 难度：⭐⭐⭐</small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>传统的OAuth、API Key鉴权机制在Agent系统中经常出现越权问题，知识库提出了Agentic Auth（智能体鉴权）的三层落地架构，请说明这三层分别是什么？为什么传统鉴权机制不适合Agent系统？</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎一句话结论</strong></p>
+<p><strong>Agentic Auth是专门针对Agent自主性、动态性设计的鉴权体系，核心分为网关层身份校验、沙箱层执行隔离、HITL（人在环路）高危操作拦截三层，解决传统静态鉴权无法应对的人机越权、工具滥用、信任链流转问题。</strong></p>
+<p><strong>▎核心原理</strong></p>
+<ul>
+<li>传统鉴权是静态的：API Key、OAuth令牌是发给固定用户或固定服务的，权限是预设好的，假设调用方的行为是可预测的。</li>
+<li>Agent的行为是动态自主的：Agent可能根据用户的指令自主决定调用什么工具、访问什么数据、执行什么操作，甚至会出现Agent调用Agent的长信任链，静态鉴权无法判断“这个操作是不是真实用户授权的、有没有越权”。</li>
+<li>三层架构从网络入口、运行环境、操作边界三个维度彻底锁死风险，没有单点漏洞。</li>
+</ul>
+<p><strong>▎深入解释</strong></p>
+<p>我们可以把传统鉴权类比成给员工发工牌：只要你有工牌就能进大楼、进对应权限的办公室，假设你不会在办公室里搞破坏。但Agent相当于一个拿到了你的工牌、可以自主决定帮你跑腿的助理：如果没有额外约束，你让助理“帮我拿个快递”，他可能拿着你的工牌去人事档案柜里把全公司的工资表都翻出来，因为工牌本身有档案柜的权限——这就是典型的人机越权风险。<br />
+三层架构的作用分别是：网关层相当于大楼的智能安检，每个Agent都有专属身份证，访问向量库、业务系统时强制注入租户ID过滤，从入口就把不属于当前用户的数据挡住；沙箱层相当于给助理配了一次性的隔离工作台，他写代码、执行操作都在这个用完就毁的隔离环境里，就算出问题也碰不到宿主机和核心系统；HITL层相当于高危操作的二次确认，只要涉及删数据、改价格、打款这类操作，不管Agent多么确定，都必须暂停流程弹窗让真人确认才能继续，从最终结果上避免不可逆的损失。</p>
+<p><strong>▎面试加分点</strong></p>
+<ul>
+<li>能提到MCP协议普及后Agentic Auth的重要性：MCP让Agent可以非常方便地连接企业内部的各种工具和系统，如果没有统一的Agent鉴权体系，很容易出现一个普通用户通过Agent越权访问核心业务数据的事故。</li>
+<li>能举具体落地例子：比如RAG检索时必须在向量查询前加tenant_id的标量过滤，而不是检索完再在代码里过滤，否则容易被提示词注入绕过。</li>
+</ul>
+<p><strong>▎常见误区</strong></p>
+<ul>
+<li>误区：觉得给Agent配个API Key、限制一下接口权限就够了。实际上API Key只能限制Agent能访问哪些接口，无法限制Agent用这个接口干什么事，比如给了查询数据库的权限，Agent就可能查全表数据导出，必须配合三层防护才行。</li>
+</ul>
+<hr />
+<h3>📌 概念题 · Q6</h3>
+<blockquote>
+<p><strong>考点标签</strong></p>
+<p><small><code>知识管理</code> · 难度：⭐⭐⭐</small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>Andrej Karpathy提出的LLM Wiki架构被认为是下一代知识管理方案，很多人觉得它就是“用大模型整理笔记”或者“升级版RAG”，请说明LLM Wiki和传统RAG、普通笔记软件的核心区别是什么？它的三层架构是什么？</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎一句话结论</strong></p>
+<p><strong>LLM Wiki的核心是“录入即思考”，让大模型在文档入库阶段就自动完成跨文档的概念提取、实体关联、双向链接构建，形成持久化的结构化私有维基百科，解决传统RAG“临时检索、回答割裂”和传统笔记“需要人工维护”的痛点。</strong></p>
+<p><strong>▎核心原理</strong></p>
+<ul>
+<li>三层架构分别是：①Immutable Sources（不变量源码层）：只读的原始PDF、文档、笔记，作为最终事实依据，大模型绝不修改；②The Wiki（维基层）：大模型自动维护的Markdown文件目录，包含源文档摘要、核心概念页、观点交锋页，用双向链接互相关联；③The Schema（约束规范层）：通过CLAUDE.md/AGENTS.md规定大模型维护Wiki的格式规范、链接规则、纠错机制。</li>
+<li>传统RAG是“查的时候才思考”：用户提问时才临时把文档切片、向量检索、拼接给大模型，无法建立跨文档的实体关联，回答容易碎片化。</li>
+<li>传统笔记软件是“人来维护”：所有的分类、标签、链接都需要人手工打，维护成本极高，知识量一大就变成“笔记坟场”。</li>
+</ul>
+<p><strong>▎深入解释</strong></p>
+<p>你可以把传统RAG类比成一个每次考试前才临时翻书的学生：你问他问题，他就随便翻几页书找到相关的段落给你拼个答案，知识点之间没有打通，问他跨章节的综合问题他就答不好；传统笔记软件相当于你自己手写的笔记本，分类、贴标签、画思维导图都要你自己来，写了几本之后你自己都懒得翻；而LLM Wiki相当于一个专门给你整理资料的学术助理，你每给她一份新文档，她就自动把里面的核心概念摘出来，更新到对应的百科词条里，把相关的词条互相加上引用链接，时间长了就形成一本专门属于你的、知识点全部打通的百科全书，你问任何问题她都能基于整本百科的关联知识给你体系化的回答，而不是零散的片段。<br />
+比如你陆续喂给它10份HR行业的研报，传统RAG每次检索只能拿到和问题最相似的几个切片，告诉你某份研报里说什么；而LLM Wiki会自动生成“灵活用工”“社保入税”这类核心概念页，把10份研报里所有和这个概念相关的观点、数据、矛盾点都整理到同一个页面里，还会自动链接到相关的政策文件页、企业案例页，知识的结构化程度完全不是一个量级。</p>
+<p><strong>▎面试加分点</strong></p>
+<ul>
+<li>能提到LLM Wiki的适用场景：特别适合需要长期积累、跨文档关联的个人知识库、企业内部知识中台，比传统RAG的回答深度高很多，而且因为知识是提前结构化好的，检索延迟更低、幻觉更少。</li>
+<li>能说出落地方式：现在Obsidian已经有对应的LLM Wiki插件，可以自动给本地笔记生成概念页和双向链接，不需要从零开发。</li>
+</ul>
+<p><strong>▎常见误区</strong></p>
+<ul>
+<li>误区：觉得LLM Wiki要替代传统RAG。实际上两者是互补关系：LLM Wiki处理沉淀下来的核心静态知识，传统RAG处理时效性强的动态文档、实时数据，两者结合效果最好。</li>
+</ul>
+<hr />
+<h3>📌 概念题 · Q7</h3>
+<blockquote>
+<p><strong>考点标签</strong></p>
+<p><small><code>提示工程</code> · 难度：⭐⭐</small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>Few-Shot（少样本提示）是Agent开发中最常用的提示工程技术之一，很多人觉得“给大模型举例子是很简单的事”，但实际用的时候经常效果不好，请说明Few-Shot的核心作用是什么？它和微调相比在工程落地时怎么选择？</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎一句话结论</strong></p>
+<p><strong>Few-Shot是通过在提示词里给2-5个高质量示例，让大模型快速对齐输出格式、语言风格、判断边界的“照猫画虎”技术，相比微调成本极低、迭代极快，是所有Agent开发的首选方案，只有当Few-Shot效果触顶时才考虑微调。</strong></p>
+<p><strong>▎核心原理</strong></p>
+<ul>
+<li>Few-Shot的核心作用是给大模型提供明确的“行为锚点”：纯自然语言的指令往往有歧义，而具体的示例可以无歧义地告诉大模型“什么是对的、应该怎么输出”，解决格式不稳定、边界判断模糊、风格不对齐的问题。</li>
+<li>Few-Shot的效果和示例质量强相关：示例必须覆盖核心场景、输出格式100%符合要求、不能有歧义，不是随便举几个例子就行。</li>
+<li>Few-Shot是“运行时生效”：修改示例不需要重新训练模型，改完提示词立刻生效，迭代周期是分钟级；微调是“训练时生效”，需要准备数据集、训练、部署，迭代周期是天/周级，成本是Few-Shot的上百倍。</li>
+</ul>
+<p><strong>▎深入解释</strong></p>
+<p>你可以把大模型类比成一个很聪明但刚入职的实习生：如果你只给他说“你帮我做客服意图识别，返回JSON”，他可能一会儿给你加一堆解释、一会儿把标签写错、一会儿格式不对；但如果你给他看3个真实的用户输入和对应的正确输出，他立刻就能明白“哦，原来不管用户说什么，我都只需要返回那个JSON，别的啥也别说，标签只能从给定的三个里面选”，瞬间就能对齐你的要求——这就是Few-Shot的魔力，它比你写几百字的规则说明管用10倍。<br />
+工程上选择的边界非常清晰：如果你只是需要大模型按特定格式输出、按特定规则做分类、模仿特定的说话风格，优先用Few-Shot，甚至可以把示例存在向量库里，根据用户问题动态召回最相关的示例放到提示词里（也就是动态Few-Shot）；只有当任务需要模型内化大量领域知识、或者Few-Shot加了很多示例还是达不到效果要求、而且推理时的提示词长度太长导致成本太高时，才考虑用微调把这些能力固化到模型里。</p>
+<p><strong>▎面试加分点</strong></p>
+<ul>
+<li>能提到动态Few-Shot的工程实践：不要把所有示例都塞到提示词里，而是把示例存在向量库中，每次推理时根据当前用户的问题召回最相似的3-5个示例，既能保证效果，又能控制提示词长度、降低Token成本。</li>
+<li>能说出Few-Shot的常见坑：示例里如果有错误、或者格式不一致，大模型会有样学样，直接输出错误结果，所以示例必须经过严格校验。</li>
+</ul>
+<p><strong>▎常见误区</strong></p>
+<ul>
+<li>误区：觉得示例越多越好。实际上Few-Shot的示例超过5个之后边际效益快速递减，还会占用大量Token，2-5个高质量的典型示例效果最好。</li>
+</ul>
+<hr />
+<h3>📌 概念题 · Q8</h3>
+<blockquote>
+<p><strong>考点标签</strong></p>
+<p><small><code>Python语言特性</code> · 难度：⭐⭐</small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>Python的装饰器是Agent框架（LangChain、Semantic Kernel等）大量使用的核心特性，很多人觉得装饰器就是“语法糖”没什么实际价值，请说明装饰器在Agent开发中的核心作用是什么？为什么说它是实现插件化工具的核心基础？</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎一句话结论</strong></p>
+<p><strong>装饰器本质是“不修改原函数代码的前提下给函数增加通用能力”的高阶函数，在Agent开发中它是实现工具自动注册、Schema自动生成、鉴权日志等横切能力的核心，能实现真正的“高内聚低耦合”插件化架构。</strong></p>
+<p><strong>▎核心原理</strong></p>
+<ul>
+<li>装饰器遵循“开闭原则”：对扩展开放，对修改关闭，你不需要修改核心业务函数的代码，只需要在函数上面加@装饰器，就能给它增加额外能力。</li>
+<li>Agent框架用装饰器实现工具自动注册：当你给一个函数加上@tool装饰器，框架会自动把这个函数扫描到可用工具列表里，不需要你手动去维护工具注册表。</li>
+<li>装饰器可以自动提取函数的元信息：自动读取函数的docstring（文档字符串）、参数名、参数类型、返回值类型，直接转换成Function Calling需要的JSON Schema发给大模型，不需要你手写Schema。</li>
+</ul>
+<p><strong>▎深入解释</strong></p>
+<p>你可以把装饰器类比成给手机装APP：手机本身的核心功能是打电话、发短信，你不需要拆开手机改电路，只需要装个微信APP，手机就有了聊天的能力，装个导航APP就有了导航的能力，不想用了直接卸载就行，不影响手机本身的功能。<br />
+在Agent开发中，装饰器的价值体现得淋漓尽致：比如你要给Agent增加一个“查天气”的工具，你完全不需要修改Agent的核心大脑代码，只需要写一个查天气的函数，写上函数说明、参数说明，加上@register_tool装饰器，Agent就会自动发现这个工具，自动把它的Schema发给大模型，大模型需要查天气的时候就会自动调用这个函数。如果没有装饰器，你每加一个工具都要手动去改Agent的工具列表、手写JSON Schema、写参数校验逻辑，不仅麻烦，还容易出错。除此之外，你还可以写通用的装饰器给所有工具加日志、加鉴权、加超时熔断、加异常捕获，一行代码就能给所有工具加上这些能力，不用每个函数都重复写一遍逻辑。</p>
+<p><strong>▎面试加分点</strong></p>
+<ul>
+<li>能提到装饰器和AOP（面向切面编程）的关系：装饰器是Python实现AOP的核心方式，日志、鉴权、监控、重试这类横切关注点，都适合用装饰器来实现，避免业务代码里充斥大量重复的通用逻辑。</li>
+<li>能举实际框架的例子：LangChain的@tool装饰器、LangGraph的@entrypoint装饰器、FastAPI的路由装饰器，本质都是同一个设计思路，大幅降低框架的使用成本。</li>
+</ul>
+<p><strong>▎常见误区</strong></p>
+<ul>
+<li>误区：觉得装饰器只是花架子，不用装饰器也能写代码。实际上不用装饰器的话，Agent的插件化能力根本无法实现，工具注册和Schema生成的重复代码会让项目维护成本指数级上升。</li>
+</ul>
+<hr />
+<h3>📌 概念题 · Q9</h3>
+<blockquote>
+<p><strong>考点标签</strong></p>
+<p><small><code>大模型工具链</code> · 难度：⭐⭐</small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>很多想做垂直领域微调的开发者以为必须要本地有大模型、有高端显卡才能做微调，知识库提到LLaMA Factory有三种零门槛微调方案，请说明这三种方案分别是什么？各自适合什么场景？</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎一句话结论</strong></p>
+<p><strong>做垂直领域微调完全不需要本地存大模型、不需要本地有高端显卡，三种方案分别是云GPU平台训练、在线平台一键训练、本地显卡训练，99%的开发者优先选云GPU方案，成本低、开箱即用。</strong></p>
+<p><strong>▎核心原理</strong></p>
+<ul>
+<li>云GPU方案（AutoDL/阿里云等）：平台已经预下载了Qwen、Llama等主流开源大模型，24G显存的显卡只要1-2元/小时，开机就能打开LLaMA Factory上传数据集训练，训完直接关机，不需要本地存模型、不需要本地有显卡，是最推荐的方案。</li>
+<li>在线平台方案（ModelScope魔搭等）：浏览器打开就能用，零本地依赖，支持主流开源模型一键微调，适合快速做小实验、验证数据集效果，缺点是功能不如LLaMA Factory全，自定义程度低。</li>
+<li>本地显卡方案：本地下载模型，用本地的RTX 3090/4090显卡训练，适合需要长期做微调实验、对数据隐私要求极高的场景，缺点是需要自己配环境、下模型，显卡硬件成本高。</li>
+</ul>
+<p><strong>▎深入解释</strong></p>
+<p>很多刚入门的开发者对微调有畏难情绪，觉得必须要花几万块买个4090显卡、本地下载几十GB的大模型才能开始，实际上现在云GPU的模式已经把微调的门槛降到几乎为零：你只需要准备好自己的标注数据集（比如HR领域的问答对、建材报价的图纸-报价对），打开浏览器登录AutoDL，选一个带LLaMA Factory镜像的24G显存实例，开机之后上传数据集，点几下鼠标选好基础模型、微调方法（比如LoRA）、训练参数，就能开始训练，训练一个7B模型的LoRA权重只要几十块钱，训完把权重下载下来，直接释放实例就行，没有任何其他成本。<br />
+在线平台方案更简单，连云服务器都不用管，打开网页上传数据集点训练就行，适合刚入门的同学快速体验微调流程，但如果要自定义训练参数、做复杂的数据预处理，还是云GPU的LLaMA Factory更灵活。本地显卡方案适合有硬件条件、需要长期做微调实验的开发者，不用每次花钱租云GPU，但是环境配置、模型下载都需要自己折腾。</p>
+<p><strong>▎面试加分点</strong></p>
+<ul>
+<li>能提到微调的成本逻辑：现在用LoRA做垂直领域微调的成本极低，一个7B模型的微调成本只要几十块钱，根本不是大家想象中的“需要几十万算力”，所以不要把微调想得太神秘。</li>
+<li>能说出避坑点：不要用本地Windows电脑直接装LLaMA Factory训练，环境依赖问题会浪费大量时间，用云GPU的预构建镜像1分钟就能启动，效率高很多。</li>
+</ul>
+<p><strong>▎常见误区</strong></p>
+<ul>
+<li>误区：觉得微调是很高大上、成本很高的事。实际上现在工具链已经非常成熟，普通开发者花几十块钱就能做自己的垂直领域微调模型，核心门槛不是算力，而是高质量的标注数据集。</li>
+</ul>
+<hr />
+<h3>📌 概念题 · Q10</h3>
+<blockquote>
+<p><strong>考点标签</strong></p>
+<p><small><code>RAG落地</code> · 难度：⭐⭐⭐</small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>很多团队做RAG落地时一上来就追求多模态Embedding、图文混合检索，结果成本高、效果还不好，知识库提到阿里云百炼的RAG模型选型有明确的分阶段路线，请说明这个路线是什么？为什么不推荐一开始就上多模态？</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎一句话结论</strong></p>
+<p><strong>RAG模型选型遵循“先文本后多模态”的分阶段路线：第一阶段用text-embedding-v4 + qwen3-rerank处理纯文本、表格、OCR后的内容，第二阶段有真实图片检索需求时再加多模态Embedding和多模态重排，纯文本链路永远是性价比最高、效果最稳的首选。</strong></p>
+<p><strong>▎核心原理</strong></p>
+<ul>
+<li>纯文本Embedding（text-embedding-v4）针对纯文本场景做了专门优化，速度更快、成本更低、向量维度选择更多，配合专门的文本重排模型（qwen3-rerank），在文本检索场景的精度比通用多模态模型更高。</li>
+<li>多模态Embedding的优势是能直接理解图片内容，适合“图片里的信息无法通过OCR提取”的场景，比如工程图纸、图表、设计图、产品图片这类视觉信息占核心的内容。</li>
+<li>大部分企业文档里的图片，比如截图里的文字、流程图里的文字，都可以通过OCR提取成文本，用纯文本链路处理的效果和成本都远优于直接用多模态检索。</li>
+</ul>
+<p><strong>▎深入解释</strong></p>
+<p>很多团队做RAG有个误区：觉得多模态是更高级的技术，不管什么文档都要上多模态Embedding，结果发现不仅Embedding成本是纯文本的好几倍，检索速度慢，而且很多文字内容的检索精度还不如纯文本模型——因为多模态模型要同时理解文本和视觉信息，在纯文本任务上的优化程度往往不如专门的纯文本模型。<br />
+正确的落地思路是“业务驱动”而不是“技术驱动”：第一阶段先把所有能OCR的内容都转成文本，用纯文本Embedding+重排的链路跑通，解决80%的问题，这时候成本只有多模态方案的1/5，速度快2-3倍，效果还更稳；上线之后如果发现确实有很多用户的问题需要检索图片里的非文字信息（比如“找一下产品手册里外观是红色的那款产品”“找一下图纸里标注了承重墙的户型图”），再针对这类场景单独加多多模态检索链路，而不是一开始就全量上多模态。就像你出门上班，走路就能到的地方没必要开跑车，跑车虽然高级，但成本高、停车难，在短途场景下还不如走路快。</p>
+<p><strong>▎面试加分点</strong></p>
+<ul>
+<li>能提到重排模型的价值：不管是文本还是多模态检索，召回阶段用向量相似度召回Top20-50个结果，再用重排模型做精排，能大幅提升检索精度，这个投入的ROI远高于盲目换更大的Embedding模型。</li>
+<li>能说出多模态的适用边界：如果图片里的信息是文字为主，优先OCR转文本；如果图片里的信息是视觉结构、颜色、布局、图形关系为主，再用多模态。</li>
+</ul>
+<p><strong>▎常见误区</strong></p>
+<ul>
+<li>误区：觉得多模态Embedding可以替代OCR和文本处理。实际上OCR+纯文本链路在文字类内容上的效果、成本、速度都全面优于直接用多模态，多模态是补充不是替代。</li>
+</ul>
+<hr />
+<h1>二、应用题（5 道 · 分类型）</h1>
+<h3>🛠 应用题 · Q1 · 架构设计</h3>
+<blockquote>
+<p><strong>题型</strong></p>
+<p><small>架构设计</small></p>
+<p><strong>场景标签</strong></p>
+<p><small><code>企业知识库</code> <code>LLM Wiki</code> <code>RAG升级</code></small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>某制造企业有10年积累的设备维修手册、工艺规范、事故复盘报告、研发论文共20万份文档，之前上线的传统RAG客服系统经常出现“回答割裂、跨文档关联差、找不到故障根因关联”的问题，技术负责人听说Karpathy提出的LLM Wiki模式可以解决这类问题。请你设计一套从传统RAG升级到LLM Wiki架构的企业级知识库系统，说明核心模块拆分、数据流转逻辑，以及如何兼顾原有RAG的查询效率和Wiki的知识沉淀能力。</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎解题思路</strong></p>
+<ol>
+<li>第一步：先明确传统RAG与LLM Wiki的核心差异，避免完全推翻原有系统造成资源浪费，定位“增量升级、双轨并行”的总体原则</li>
+<li>第二步：按照LLM Wiki的三层标准架构拆分核心模块，同时兼容原有向量检索链路，不影响线上已有的客服查询业务</li>
+<li>第三步：设计文档录入、Wiki自动维护、查询融合的完整数据流转链路，解决“录入即思考”的异步处理问题</li>
+<li>第四步：补充权限控制、增量更新、事实一致性校验的企业级特性，避免大模型生成的Wiki内容出现幻觉污染知识库</li>
+</ol>
+<p><strong>▎详细方案</strong></p>
+<p>整体架构采用“双链路并行、分层解耦”的设计，分为四个核心模块：<br />
+第一是不变量源码层，完全复用企业原有文档存储系统（OSS+文档元数据库），所有原始PDF、Word、扫描件保持只读，不做任何修改，作为所有知识的最终事实依据，每一份文档保留版本号、上传人、所属部门、密级等元数据，所有Wiki生成的内容都必须关联到原始文档的页码和段落位置，做到可溯源。<br />
+第二是Wiki维基层，这是新增的核心模块，采用Markdown文件存储（可以直接对接企业内部的Obsidian团队库或者Git仓库做版本管理），内部包含三类自动生成的页面：一是单文档的Source Note，自动提取每份文档的核心结论、操作步骤、关键参数，标注对应的原始文档位置；二是Concept Page，把跨文档出现的核心概念（比如“主轴异响故障”“焊接温度参数”）单独做页面，聚合所有相关文档里的说明、案例、解决方法；三是Debate/Case Page，把不同文档里有冲突的工艺参数、同类事故的不同处理方案单独聚合，避免大模型回答时只取某一个版本的信息。<br />
+第三是Schema约束层，通过团队统一的AGENTS.md提示词文件，严格规定大模型生成Wiki内容的模板：必须用[[双链]]关联相关概念、必须标注引用来源、必须区分“事实描述”和“经验总结”、遇到文档内容冲突时必须并列标注不同来源的说法，不能自行判断对错。<br />
+第四是双路查询融合层，用户提问时不替换原有RAG的向量检索链路，而是同时走两路：一路是传统的原始文档切片向量检索，保证事实准确性；另一路是Wiki概念页的检索，找到对应的核心概念页面后，再沿着双链扩展关联的案例、参数、故障处理方案，两路结果合并后交给大模型生成回答。<br />
+数据流转采用异步 pipeline 设计：新文档上传后，先进入原始文档层，触发异步的Wiki生成任务，大模型按照Schema规则生成对应的Source Note、更新相关的Concept Page，经过规则校验（检查是否有引用、是否有未标注来源的结论）后再正式发布到Wiki库，不影响线上查询。</p>
+<p><strong>▎关键细节 &amp; 踩坑点</strong></p>
+<ul>
+<li>绝对不能让大模型直接修改原始文档，所有Wiki内容都是派生数据，原始层必须保持只读，否则一旦大模型生成幻觉内容覆盖原始资料，会造成整个知识库的事实污染</li>
+<li>不要一开始就全量处理20万份历史文档，先选近2年高频查询的1万份故障相关文档做试点，验证Wiki的准确率后再逐步全量，避免一次性消耗大量大模型Token成本</li>
+<li>Wiki页面的双链不能靠大模型自由生成，必须提前抽取出企业内部的核心实体词表（设备名、故障名、工艺名），强制要求大模型遇到这些实体时必须加双链，否则会出现大量无效关联或者关联遗漏</li>
+<li>必须给Wiki内容加“置信度标签”：直接从原始文档提取的事实标为“高置信度”，大模型跨文档总结的关联标为“中置信度”，查询时高置信度内容优先返回</li>
+</ul>
+<p><strong>▎可扩展优化</strong></p>
+<ul>
+<li>可以接入图算法（如Louvain社区发现）自动识别知识盲区：如果某个Concept Page只有零散的引用、没有对应的处理方案，自动提醒知识管理员补充相关文档</li>
+<li>可以对接员工的查询日志，自动发现用户问得多但Wiki里没有覆盖的问题，触发增量的Wiki更新任务</li>
+<li>可以给Wiki层加协作能力，允许领域专家手动编辑Concept Page，人工修正大模型的总结错误，形成“AI生成+专家校验”的闭环</li>
+</ul>
+<hr />
+<h3>🛠 应用题 · Q2 · 场景分析题</h3>
+<blockquote>
+<p><strong>题型</strong></p>
+<p><small>场景分析题</small></p>
+<p><strong>场景标签</strong></p>
+<p><small><code>向量数据库运维</code> <code>Qdrant部署</code> <code>本地开发环境</code></small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>某算法团队在本地Windows电脑上用Docker Desktop部署Qdrant做RAG开发，只导入了1000条测试向量（每条1024维，加上Payload原始数据总大小不到100MB），但发现Docker挂载的Windows目录里Qdrant的storage文件夹占用了2.5GB磁盘空间；而同样的数据部署到线上Linux服务器上，du -h查看storage目录只占用7MB。团队成员以为是出现了数据泄漏或者Bug，反复删除重建collection多次仍然占用很高。请你分析这个现象的根本原因，给出本地开发环境下的3种可行解决方案，同时说明怎么验证磁盘占用是正常的预分配而不是真的写了2.5GB数据。</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎解题思路</strong></p>
+<ol>
+<li>第一步：先排除真正的数据异常（比如重复导入、WAL日志没清理、segment碎片过多），定位到跨操作系统文件系统的机制差异</li>
+<li>第二步：分别解释Linux稀疏文件和Windows NTFS在bind mount场景下的预分配行为差异，说清为什么同样的逻辑文件大小在两个系统上实际磁盘占用差几百倍</li>
+<li>第三步：针对本地开发的不同场景（需要持久化数据、需要和Windows目录互访、追求轻量）给出对应解决方案</li>
+<li>第四步：给出明确的验证方法，让团队可以区分“正常预分配”和“真实磁盘泄漏”，避免误判</li>
+</ol>
+<p><strong>▎详细方案</strong></p>
+<p>这个现象的根本原因不是Qdrant的Bug，也不是数据重复写入，而是Linux和Windows文件系统对“空洞文件/预分配文件”的处理机制差异，加上Docker Desktop的bind mount挂载逻辑共同导致的：<br />
+首先，Qdrant为了保证写入性能，会在启动时提前预分配一批固定大小的文件：比如每个segment默认32MB的page_0.dat数据页、chunk_0.mmap内存映射文件，还有WAL预写日志文件、payload索引文件。这些文件在逻辑上是占用固定大小的，方便后续写入数据时不需要频繁申请磁盘块。<br />
+在线上Linux环境中，这些预分配文件默认是sparse file（稀疏文件）：文件系统会记录文件的逻辑大小，但只有真正写入了数据的磁盘块才会实际占用空间，没有写入的空白部分不会分配真实的磁盘块。所以1000条测试向量只写了几MB的真实数据，du -h统计实际占用就只有7MB，但如果用du -h --apparent-size看逻辑大小，其实和Windows上看到的差不多。<br />
+而在本地Windows环境下，团队用的是./storage:/qdrant/storage这种bind mount方式，把Windows的NTFS目录直接挂载到容器里。Qdrant在容器内按照Linux的逻辑创建32MB的预分配文件时，NTFS文件系统不识别Linux的稀疏文件标记，会直接把整个32MB的磁盘块全部分配出来，不会留空洞。再加上测试阶段频繁写入删除数据，会产生很多零散的小segment（Qdrant的segment合并是后台异步执行的，测试场景下数据量小不会触发主动合并），几十个预分配的segment文件加起来就到了2.5GB，这完全是正常现象。</p>
+<p>针对本地开发场景，有三种可行的解决方案：<br />
+第一种是最推荐的：把Qdrant的存储目录从Windows bind mount改成Docker named volume。Docker named volume是由Docker自己管理的，在Windows上会自动用WSL2的Linux文件系统存储，支持稀疏文件，和线上Linux的行为完全一致，同样的数据占用只会有几MB，而且IO性能比bind mount高3~5倍，唯一的缺点是不能直接在Windows资源管理器里打开storage目录看文件。<br />
+第二种是如果确实需要在Windows目录里直接访问Qdrant的存储文件（比如要备份、要直接拷贝数据文件），可以把Qdrant的segment大小配置调小，在Qdrant的配置文件里把segment默认大小从32MB改成2MB，关闭WAL预分配，同时把segment合并的阈值调低，让Qdrant及时合并碎片segment，这样预分配的总大小会降到几百MB，适合开发环境使用。<br />
+第三种是直接把整个开发环境迁移到WSL2里，在WSL2的Linux文件系统里运行Docker和Qdrant，和线上服务器的环境完全一致，不仅解决磁盘占用问题，还能避免Windows路径换行符、文件权限等一系列跨系统问题。</p>
+<p>验证方法很简单：第一种是在Qdrant容器内部执行du -h /qdrant/storage，看容器内统计的实际磁盘占用，如果容器内看到的是几MB，而Windows资源管理器里看到是2.5GB，就说明是Windows文件系统的预分配问题，不是真实数据占用；第二种是在Linux环境下用du -h --apparent-size看文件的逻辑大小，如果和Windows上显示的大小一致，就验证了是稀疏文件的差异；第三种是把整个storage文件夹拷贝到Linux服务器上，看拷贝后的实际占用，如果只有几MB，就说明没有数据异常。</p>
+<p><strong>▎关键细节 &amp; 踩坑点</strong></p>
+<ul>
+<li>不要为了省磁盘空间频繁手动删除Qdrant的storage目录，这样会把所有测试数据和索引都删掉，反复重建索引反而浪费时间</li>
+<li>不要把生产环境的Qdrant部署在Windows+bind mount的架构下，不仅磁盘占用大，mmap的性能也会差很多，生产必须用Linux原生文件系统</li>
+<li>如果调小segment大小，只适合开发环境，生产环境不要改小segment，否则会导致segment数量过多，检索性能下降</li>
+<li>注意区分du命令的两个参数：du -h默认统计实际占用的磁盘块，du -h --apparent-size统计文件的逻辑大小，排查这类问题时两个参数都要看，不要搞混</li>
+</ul>
+<p><strong>▎可扩展优化</strong></p>
+<ul>
+<li>本地开发可以写一个一键清理脚本，定期调用Qdrant的API触发segment强制合并，清理无用的预分配文件，不用手动删目录</li>
+<li>可以在本地开发用Qdrant的内存模式（--storage-mem），数据只存在内存里，进程退出就清空，完全不占用磁盘，适合纯功能测试场景</li>
+<li>团队可以统一提供一个预配置好的Qdrant Docker Compose文件，默认用named volume、配置适合开发环境的小segment参数，避免每个开发人员自己踩坑</li>
+</ul>
+<hr />
+<h3>🛠 应用题 · Q3 · 工程实现题</h3>
+<blockquote>
+<p><strong>题型</strong></p>
+<p><small>工程实现题</small></p>
+<p><strong>场景标签</strong></p>
+<p><small><code>Codex技能管理</code> <code>AI工具链</code> <code>团队协作规范</code></small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>某10人AI开发团队统一使用Codex CLI作为日常开发助手，之前每个人自己零散安装Skills、Agents、MCP服务，经常出现“某个人本地能用的技能别人没有、项目里的代码生成依赖个人全局配置、新人入职要花半天装环境”的问题。请你设计一套团队统一的Codex资源管理规范，实现“全局个人技能+项目级共享技能”的分层管理，写出关键的目录结构、安装校验脚本的核心逻辑（伪代码即可），以及新人入职一键初始化环境的流程。</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎解题思路</strong></p>
+<ol>
+<li>第一步：先明确Codex三类资源（Skills、Agents、Plugins）的存放位置差异，避免把不同类型的资源放错目录导致不生效</li>
+<li>第二步：设计“全局个人目录+项目级目录”的分层结构，明确哪些资源是个人通用、哪些是项目必须共享的，解决配置不统一的问题</li>
+<li>第三步：实现轻量的校验和初始化脚本，自动检查依赖、安装项目需要的资源、校验资源格式是否正确，避免手动拷贝出错</li>
+<li>第四步：设计团队资源的更新和共享流程，把项目级资源纳入Git管理，实现版本可控，不用靠口头传述</li>
+</ol>
+<p><strong>▎详细方案</strong></p>
+<p>整体采用“个人全局资源+项目共享资源”的两层隔离设计，从物理目录上严格区分两类资源，避免互相污染：<br />
+第一类是个人全局资源，存放在每个开发人员自己的用户目录下（Windows是C:\Users\&lt;用户名&gt;.codex\，Mac/Linux是~/.codex/），下面分三个固定子目录：<br />
+- skills/：存放个人通用的、和具体项目无关的技能，比如个人常用的Markdown排版技能、Git提交信息生成技能，这类资源不需要提交到项目仓库，每个人可以根据自己的使用习惯自定义<br />
+- agents/：存放个人自定义的子Agent，比如个人常用的代码审查Agent、文档翻译Agent，同样属于个人配置，不强制统一<br />
+- config.toml：个人的Codex全局配置，比如个人的API Key、主题配置、个人别名，这类配置不能提交到仓库，避免泄露密钥。<br />
+第二类是项目级共享资源，存放在每个项目根目录的.agents/目录下，这个目录必须纳入Git版本管理，所有团队成员共享，下面分三个子目录：<br />
+- skills/：存放项目专属的技能，比如这个项目的代码规范检查技能、业务术语解释技能、部署流程技能，每个技能目录必须包含标准的SKILL.md文件，文件头部必须有name和description字段，说明技能的用途和触发场景<br />
+- agents/：存放项目专属的子Agent，比如项目专用的SQL生成Agent、测试用例生成Agent，这些Agent的提示词里已经注入了项目的业务背景和规范<br />
+- mcp.json：项目依赖的MCP服务配置，比如项目需要的数据库连接MCP、内部API调用MCP，统一在这个文件里配置，不需要每个人自己改全局配置。<br />
+这里要特别注意：项目级的资源绝对不能放在项目里的.codex/目录下，因为.codex目录默认是Codex的个人配置缓存目录，不会被团队共享，而且容易和个人全局配置冲突。</p>
+<p>关键的初始化校验脚本（用Python实现）核心逻辑如下：</p>
+<pre><code class="language-python">import os
+import shutil
+import toml
+from pathlib import Path
+
+# 定义路径常量
+HOME = Path.home()
+GLOBAL_CODEX_DIR = HOME / &quot;.codex&quot;
+PROJECT_DIR = Path(__file__).parent
+PROJECT_AGENTS_DIR = PROJECT_DIR / &quot;.agents&quot;
+REQUIRED_SKILLS_DIR = PROJECT_AGENTS_DIR / &quot;skills&quot;
+REQUIRED_AGENTS_DIR = PROJECT_AGENTS_DIR / &quot;agents&quot;
+
+def check_global_env():
+    &quot;&quot;&quot;第一步：检查全局Codex目录是否存在，不存在则创建标准目录结构&quot;&quot;&quot;
+    for subdir in [&quot;skills&quot;, &quot;agents&quot;, &quot;plugins&quot;]:
+        (GLOBAL_CODEX_DIR / subdir).mkdir(parents=True, exist_ok=True)
+    # 检查config.toml是否存在，不存在则生成模板，提醒用户填API Key
+    config_path = GLOBAL_CODEX_DIR / &quot;config.toml&quot;
+    if not config_path.exists():
+        with open(config_path, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:
+            f.write(&quot;# 请在这里填写你的个人API Key等私有配置\n&quot;)
+        print(&quot;⚠️  已生成全局配置模板，请填写个人API Key后重新运行&quot;)
+        exit(1)
+
+def validate_skill(skill_path: Path):
+    &quot;&quot;&quot;第二步：校验单个Skill的格式是否合法，必须有SKILL.md且包含name和description&quot;&quot;&quot;
+    skill_md = skill_path / &quot;SKILL.md&quot;
+    if not skill_md.exists():
+        raise ValueError(f&quot;技能{skill_path.name}缺少SKILL.md文件，格式不合法&quot;)
+    content = skill_md.read_text(encoding=&quot;utf-8&quot;)
+    if &quot;name:&quot; not in content or &quot;description:&quot; not in content:
+        raise ValueError(f&quot;技能{skill_path.name}的SKILL.md缺少name或description字段&quot;)
+    return True
+
+def install_project_resources():
+    &quot;&quot;&quot;第三步：安装项目级共享资源，用软链接的方式关联到全局Codex目录，不需要硬拷贝&quot;&quot;&quot;
+    # 安装项目Skills：用软链接，项目更新技能时全局自动生效
+    global_skills_dir = GLOBAL_CODEX_DIR / &quot;skills&quot;
+    for skill in REQUIRED_SKILLS_DIR.iterdir():
+        if skill.is_dir():
+            validate_skill(skill)
+            link_path = global_skills_dir / f&quot;project_{PROJECT_DIR.name}_{skill.name}&quot;
+            if link_path.exists() or link_path.is_symlink():
+                link_path.unlink()
+            # Windows下需要管理员权限或者开启开发者模式才能创建软链接，降级为目录联接
+            if os.name == &quot;nt&quot;:
+                import _winapi
+                _winapi.CreateJunction(str(skill), str(link_path))
+            else:
+                link_path.symlink_to(skill)
+            print(f&quot;✅ 已加载项目技能：{skill.name}&quot;)
+    # 安装项目Agents，逻辑和Skills一致
+    global_agents_dir = GLOBAL_CODEX_DIR / &quot;agents&quot;
+    for agent in REQUIRED_AGENTS_DIR.iterdir():
+        if agent.is_dir():
+            link_path = global_agents_dir / f&quot;project_{PROJECT_DIR.name}_{agent.name}&quot;
+            if link_path.exists() or link_path.is_symlink():
+                link_path.unlink()
+            if os.name == &quot;nt&quot;:
+                import _winapi
+                _winapi.CreateJunction(str(agent), str(link_path))
+            else:
+                link_path.symlink_to(agent)
+            print(f&quot;✅ 已加载项目Agent：{agent.name}&quot;)
+
+def verify_installation():
+    &quot;&quot;&quot;第四步：校验安装结果，输出可用的技能和Agent列表&quot;&quot;&quot;
+    print(&quot;\n🎉 环境初始化完成，当前项目可用资源：&quot;)
+    os.system(&quot;codex skills list | grep project_&quot;)
+    os.system(&quot;codex agents list | grep project_&quot;)
+
+if __name__ == &quot;__main__&quot;:
+    check_global_env()
+    install_project_resources()
+    verify_installation()
+</code></pre>
+<p>新人入职的一键初始化流程非常简单：1. 安装Codex CLI；2. 克隆项目代码；3. 在项目根目录执行python init_codex.py；4. 填写个人API Key到全局config.toml，5分钟就能完成所有环境配置，和老员工的开发环境完全一致。</p>
+<p><strong>▎关键细节 &amp; 踩坑点</strong></p>
+<ul>
+<li>绝对不要把个人的API Key、全局config.toml提交到Git仓库，必须在.gitignore里忽略.codex目录，只提交项目根目录的.agents目录</li>
+<li>项目级资源链接到全局目录时，一定要加项目名前缀（比如project_hr_agent_sql），避免不同项目的同名技能互相覆盖</li>
+<li>Windows系统下默认不允许普通用户创建软链接，要用目录联接（Junction）代替，否则脚本会报错，不需要给管理员权限</li>
+<li>SKILL.md的格式必须严格符合规范，name和description字段要写在文件最开头的---分隔块里，否则Codex识别不到技能</li>
+<li>不要把普通的GitHub仓库直接拷贝到skills目录，必须先检查有没有SKILL.md，不是所有项目都是标准的Codex Skill，直接放进去会导致Codex加载失败</li>
+</ul>
+<p><strong>▎可扩展优化</strong></p>
+<ul>
+<li>可以在脚本里加MCP服务的自动安装逻辑，检测到项目里有mcp.json时，自动安装对应的MCP依赖、启动本地MCP服务</li>
+<li>可以加版本检查逻辑，当项目里的技能更新时，脚本自动校验格式，提醒团队成员拉取最新代码</li>
+<li>可以做一个团队内部的Skills仓库，把通用的业务技能统一维护，初始化脚本自动从内部仓库拉取最新的通用技能安装到全局目录</li>
+<li>可以加技能调用统计，收集团队成员常用的项目技能，迭代优化技能的提示词，把高频使用的技能沉淀为团队通用资产</li>
+</ul>
+<hr />
+<h3>🛠 应用题 · Q4 · 排障优化题</h3>
+<blockquote>
+<p><strong>题型</strong></p>
+<p><small>排障优化题</small></p>
+<p><strong>场景标签</strong></p>
+<p><small><code>大模型应用性能</code> <code>Python环境选型</code> <code>依赖管理</code></small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>某创业团队刚开始开发AI Agent应用，所有开发人员都用Python自带的venv做环境管理，pip安装依赖，最近遇到三个严重影响开发效率的问题：1. 新同事入职拉取代码后，pip install -r requirements.txt要等15~20分钟，经常出现版本冲突、CUDA依赖安装失败；2. 本地跑Agent流程时，涉及大模型调用、工具执行的简单流程要等几十秒，排查后发现不是大模型API慢，而是本地Python包导入、依赖加载的时间很长；3. 团队里有人用Mac、有人用Windows、有人用Linux，经常出现“我本地能跑你那边跑不起来”的跨平台依赖问题。团队里有人提议换成Conda，有人提议换成uv，有人说要全部用Docker封装开发环境。请你分析这三个问题的根本原因，对比三种方案的适用场景，给出分阶段的优化路线，在不影响现有开发进度的前提下解决这些问题。</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎解题思路</strong></p>
+<ol>
+<li>第一步：先定位三个问题的根因，区分是包管理工具本身的速度问题、依赖解析问题，还是跨平台二进制依赖的问题，不要盲目全量切换工具</li>
+<li>第二步：对比venv、Conda、uv、Docker四种方案的核心差异，明确各自的适用边界，避免用单一工具解决所有问题</li>
+<li>第三步：设计分阶段的落地路线，第一阶段先低成本解决速度和跨平台问题，不改变现有开发习惯；第二阶段解决特殊依赖的问题；第三阶段做统一的容器化兜底，保证环境完全一致</li>
+<li>第四步：给出明确的迁移步骤和踩坑规避方案，确保迁移过程不影响现有代码的开发进度</li>
+</ol>
+<p><strong>▎详细方案</strong></p>
+<p>首先分析三个问题的根本原因：<br />
+第一个问题（pip安装慢、版本冲突、CUDA装不上）的根因是pip本身的依赖解析算法是回溯式的，遇到复杂依赖（比如LangChain、PyTorch、向量库客户端这类有大量子依赖的包）时解析速度极慢，而且pip默认安装的是最新兼容版本，requirements.txt如果没有锁死所有子依赖的版本，不同时间安装就会出现版本冲突；另外pip只能管理Python包，不能管理CUDA、cuDNN这类系统级的二进制依赖，Windows上装PyTorch的GPU版本经常要手动找对应CUDA版本的安装包，很容易装错。<br />
+第二个问题（本地导入慢、流程启动慢）的根因有两个：一是venv本身的目录结构在Windows上的文件系统访问性能很差，大量小文件的导入速度比Linux慢好几倍；二是pip安装的包没有做缓存优化，重复安装时每次都要重新下载和解压，而且有些包的字节码缓存没有正确生成，每次启动都要重新编译py文件。<br />
+第三个问题（跨平台跑不起来）的根因是很多AI相关的Python包（比如PyTorch、Milvus客户端、psutil这类有C扩展的包）在不同平台下的二进制包不一样，venv+pip只会根据当前平台安装对应的包，requirements.txt里如果锁死了Mac版本的包，Windows用户安装就会失败，而且没有系统级依赖的管理，比如Linux上需要装libgomp之类的系统库，Mac和Windows不需要，很容易出现缺系统库的问题。</p>
+<p>三种方案的核心差异和适用场景：<br />
+- uv是用Rust写的新一代Python包管理工具，完全兼容pip和venv的生态，依赖解析速度比pip快10~100倍，有全局缓存，安装同一个包的时候全团队共用一份缓存，不需要重复下载，而且内置了venv管理，锁文件支持跨平台依赖标记，能解决90%的纯Python依赖的速度和版本冲突问题；但uv的缺点是不能管理非Python的系统依赖（比如CUDA、系统级的C库），遇到这类依赖还是会装失败。<br />
+- Conda是跨语言的包管理器，不仅能管Python包，还能管CUDA、cuDNN、C编译器这类系统级依赖，跨平台一致性好，不管什么系统装PyTorch GPU版本都是一行命令搞定；但Conda的缺点是速度慢、体积大，解析依赖比pip还慢，而且Conda的包源比pypi少，很多新的Python包Conda里没有，还要混用pip，容易出现依赖冲突。<br />
+- Docker是把整个操作系统、系统依赖、Python包全部封装成镜像，能做到100%环境一致，不管什么系统跑起来都完全一样；但Docker的缺点是本地开发时的文件挂载、代码热重载比较麻烦，对开发人员的Docker使用能力有要求，而且GPU支持需要配置nvidia-docker，对Windows和Mac用户来说有一定门槛。</p>
+<p>分阶段的优化路线，完全不影响现有开发进度：<br />
+第一阶段（1天就能完成，零代码修改）：把现有venv+pip的流程替换成uv，不需要改任何代码，只需要把requirements.txt改成uv的pyproject.toml格式，生成uv.lock锁文件。新员工入职只需要执行uv sync，2分钟就能装完所有依赖，比pip快10倍以上，因为uv有全局缓存，第一次装完之后，所有项目共用同一份包缓存，不会重复下载。uv的锁文件会记录不同平台对应的依赖版本，跨平台安装时自动选择对应平台的包，解决80%的“我本地能跑你那边跑不起来”的问题。这一步不需要改变开发人员的使用习惯，激活虚拟环境的方式和venv完全一样，原来的代码不需要任何修改。<br />
+第二阶段（针对有GPU依赖的场景）：对于需要本地微调、跑本地大模型的开发人员，单独用Conda管理CUDA等系统依赖，在Conda环境里再用uv安装Python包，结合两者的优势：用Conda装CUDA、cuDNN等系统级依赖，用uv管Python包的速度和版本，既解决了CUDA安装麻烦的问题，又保留了uv的速度优势。不需要所有人都装Conda，只有需要GPU开发的人用就行，其他人用uv就够了。<br />
+第三阶段（兜底方案，解决最后1%的环境问题）：写一个统一的开发环境Docker镜像，把Python版本、系统依赖、常用的Python包都预装进去，支持代码热挂载，开发人员可以选择直接在容器里开发，也可以用本地的uv环境，遇到本地环境实在装不上的问题时，直接用Docker环境兜底，保证所有人都能跑起来代码。同时在CI/CD流程里用Docker镜像跑测试，保证线上环境和开发环境一致。</p>
+<p><strong>▎关键细节 &amp; 踩坑点</strong></p>
+<ul>
+<li>不要直接全量切换到Conda，Conda的环境体积很大，一个带PyTorch的环境动辄十几GB，而且很多纯Python开发的人员不需要Conda，反而会增加环境复杂度</li>
+<li>从pip迁移到uv的时候，不要直接把原来的requirements.txt删掉，先保留requirements.txt作为过渡，用uv pip install -r requirements.txt生成锁文件，验证所有依赖都能正常安装之后再切换到pyproject.toml，避免迁移过程中出现依赖缺失</li>
+<li>uv的全局缓存默认放在用户目录下，要提醒团队成员不要误删缓存目录，否则会失去速度优势；如果是公司内部网络，可以搭一个内部的uv源，把常用的包都缓存到内部，安装速度会更快</li>
+<li>用Docker做开发环境时，不要把整个项目目录都拷贝到镜像里，要用bind mount把本地代码目录挂载到容器里，否则改代码还要重新构建镜像，失去开发效率</li>
+<li>绝对不要在Conda环境里用pip install装所有包，否则Conda的依赖管理会失效，很容易出现C和Python库版本不兼容的Segmentation Fault错误，Conda环境里优先用Conda装系统依赖，再用uv装Python包</li>
+</ul>
+<p><strong>▎可扩展优化</strong></p>
+<ul>
+<li>可以在团队内部搭一个统一的PyPI镜像和uv缓存代理，所有开发人员安装包都走内部缓存，安装速度可以进一步提升到秒级</li>
+<li>可以做一个内部的基础Docker镜像，提前装好所有团队常用的依赖（LangChain、PyTorch、向量库客户端等），新员工入职直接拉镜像就能用，不需要自己装依赖</li>
+<li>可以用uv的workspace功能管理多项目的依赖，团队如果有多个Agent项目，可以把公共依赖放在workspace根目录统一管理，避免不同项目重复装同一个包的不同版本</li>
+<li>可以加一个pre-commit钩子，每次提交代码时自动检查依赖的版本是否有安全漏洞，自动更新锁文件，避免依赖版本过旧出现安全问题</li>
+</ul>
+<hr />
+<h3>🛠 应用题 · Q5 · 综合落地题</h3>
+<blockquote>
+<p><strong>题型</strong></p>
+<p><small>综合落地题</small></p>
+<p><strong>场景标签</strong></p>
+<p><small><code>企业级Agent安全</code> <code>Agentic Auth</code> <code>高危操作管控</code></small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>某SaaS公司要上线一款财务报销Agent，面向企业客户提供服务：员工可以用自然语言和Agent对话，上传发票、查询报销进度、提交报销申请，Agent可以直接调用财务系统的接口，支持“查询报销标准”“提交报销单”“撤回报销单”“打款到员工银行卡”四类操作。上线前安全团队评估发现三个高危风险：1. 普通员工可能通过提示词注入，让Agent查询其他员工的报销记录甚至高管的薪酬数据；2. Agent如果出现幻觉或者被诱导，可能绕过审批流程直接调用打款接口造成资金损失；3. 企业客户的租户数据存在泄露风险，Agent检索历史报销记录时可能把A公司的数据返回给B公司的用户。请你从0到1设计一套符合Agentic Auth规范的安全体系，覆盖网关、沙箱、人工审核三个层级，说明每个层级的具体实现方案、上线前的测试验证方法，以及上线后的审计机制，确保Agent上线后不会出现安全事故。</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎解题思路</strong></p>
+<ol>
+<li>第一步：先明确传统鉴权机制在Agent场景下的缺陷，不能只靠用户登录态做鉴权，必须从“用户身份- Agent身份-工具权限-操作风险”四个维度做全链路管控</li>
+<li>第二步：按照Agentic Auth的三层架构（网关层鉴权、沙箱隔离、HITL人工审核）逐层设计方案，每个层级对应解决一类核心风险：网关层解决多租户隔离和身份伪造问题，沙箱层解决代码执行和权限泄露问题，人工审核层解决高危操作的资金风险</li>
+<li>第三步：设计上线前的安全测试用例，覆盖提示词注入、越权访问、高危操作绕过等常见攻击场景，确保每个防护层都能正常生效</li>
+<li>第四步：设计上线后的全链路审计和熔断机制，出现异常行为时及时熔断，事后可以追溯所有操作链路</li>
+</ol>
+<p><strong>▎详细方案</strong></p>
+<p>整个安全体系按照三层纵深防御设计，任何一层被突破都有下一层兜底，绝对不出现单点故障：<br />
+第一层是网关层的统一鉴权，核心解决身份伪造、多租户数据泄露、越权查询的问题。首先，所有Agent的请求必须经过统一的LLM网关，绝对不允许Agent直接连接大模型或者直接调用财务系统接口。网关做三件事：<br />
+一是身份双绑定：用户请求进来时，网关会同时拿到两个身份标识：一个是真实用户的JWT token（包含用户ID、所属租户ID、角色权限，比如普通员工/财务/管理员），另一个是Agent节点的唯一X-Agent-ID标识，两个身份绑定在一起，任何工具调用请求都必须同时携带这两个标识，缺少任何一个直接拒绝。绝对不允许给Agent单独配置高权限的API Key硬编码在代码里，所有工具调用的权限都和真实发起请求的用户权限挂钩，比如普通员工的身份只能查询自己的报销记录，即使Agent被提示词注入要求查别人的记录，网关在调用工具时会自动校验用户ID，不满足权限直接返回“无权访问”。<br />
+二是向量检索强制预过滤：当Agent需要检索历史报销记录、报销标准这类存在向量数据库里的数据时，网关会在向量检索请求发出前，强制注入租户ID、用户ID的标量过滤条件（类似SQL里的WHERE tenant_id = 'xxx' AND user_id = 'xxx'），这个过滤条件是网关层硬编码加的，Agent本身无法修改，即使Agent被注入要求返回其他租户的数据，向量数据库在检索时已经从物理层面过滤掉了其他租户的数据，从根本上解决跨租户数据泄露的问题。<br />
+三是工具权限白名单：网关维护每个用户角色能调用的工具列表，比如普通员工根本没有权限调用“打款”接口，哪怕Agent生成了打款的工具调用请求，网关在鉴权时发现当前用户没有对应权限，直接拦截返回错误，根本到不了财务系统。<br />
+第二层是沙箱隔离层，核心解决Agent执行代码、恶意调用工具的问题。因为财务Agent需要支持发票解析、报销金额计算这类功能，可能需要执行简单的Python代码处理发票数据，这部分代码绝对不能直接在业务服务器上运行，必须在隔离沙箱里执行：每一次用户请求触发代码执行时，系统会在K8s集群里秒级启动一个gVisor安全沙箱，沙箱里没有任何硬编码的API Key，只能通过网关调用工具，而且沙箱的网络访问做严格白名单限制，只能访问网关地址，不能访问内网其他服务，任务执行完之后沙箱立刻销毁，不会留下任何数据。同时沙箱里做资源限制：单次代码执行最长超时10秒，内存最大512MB，禁止访问文件系统、禁止发起对外网络请求，避免Agent被诱导执行恶意代码窃取数据。<br />
+第三层是HITL（人工在环）安全闸，核心解决高危操作的资金风险。首先把所有工具分成两类：低风险查询类（查询报销标准、查询自己的报销进度）和高风险操作类（提交报销单、撤回报销单、打款）。对于低风险查询类操作，网关鉴权通过后可以直接执行；对于高风险操作类，系统会在工具调用前强制中断流程：<br />
+- 对于提交报销单、撤回报销单这类中风险</p>
+<hr />
+<blockquote>
+<p>💪 <strong>复习建议</strong>：概念题重在「能讲清楚原理」；应用题重在「能落地、能排坑」。<br />
+建议先闭卷作答，再对照参考答案查漏补缺。</p>
+</blockquote></div>
+    </div>
+
+    <div class="footer">保持饥饿，保持战斗力 · Agent Sniper 自动生成</div>
+</body>
+</html>
