@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💡 每日面试题 (2026-12-17)</title>
+    <style>
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background-color: #f5f7f9;
+        color: #333;
+        padding: 15px;
+        margin: 0;
+        line-height: 1.7;
+    }
+    .card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 15px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    h1 {
+        color: #1f2329;
+        font-size: 20px;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    h2 {
+        color: #07c160;
+        font-size: 17px;
+        margin-top: 0;
+        border-bottom: 2px solid #f0f0f0;
+        padding-bottom: 8px;
+    }
+    h3 { color: #1f2329; font-size: 16px; margin-top: 18px; }
+    blockquote {
+        margin: 10px 0;
+        padding: 8px 12px;
+        background: #f8f9fa;
+        border-left: 3px solid #07c160;
+        color: #666;
+        font-size: 13px;
+    }
+    small { font-size: 12px; color: #888; }
+    pre {
+        background: #272822;
+        color: #f8f8f2;
+        padding: 12px;
+        border-radius: 8px;
+        overflow-x: auto;
+        font-size: 13px;
+    }
+    code {
+        background: #f0f0f0;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 13px;
+    }
+    pre code { background: transparent; padding: 0; }
+    .content a,
+    a.article-link {
+        color: #576b95;
+        text-decoration: underline;
+        word-break: break-all;
+        cursor: pointer;
+        -webkit-tap-highlight-color: rgba(87, 107, 149, 0.2);
+    }
+    ul, ol { padding-left: 20px; }
+    hr { border: none; border-top: 1px dashed #e5e5e5; margin: 20px 0; }
+    .placeholder { color: #999; font-style: italic; }
+    .footer {
+        text-align: center;
+        font-size: 12px;
+        color: #999;
+        margin-top: 30px;
+        padding-bottom: 20px;
+    }
+    .home-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        color: #576b95;
+        font-size: 14px;
+        text-decoration: none;
+    }
+    .meta {
+        text-align: center;
+        font-size: 12px;
+        color: #aaa;
+        margin-bottom: 12px;
+    }
+    .subtitle {
+        font-size: 13px;
+        color: #666;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    .archive-section { margin-bottom: 24px; }
+    .archive-section h2 {
+        font-size: 16px;
+        color: #1f2329;
+        border: none;
+        padding: 0;
+        margin-bottom: 12px;
+    }
+    .archive-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    .archive-list li {
+        background: #fff;
+        padding: 15px;
+        margin-bottom: 10px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    }
+    .archive-list li a {
+        color: #1f2329;
+        font-weight: 500;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        text-decoration: none;
+    }
+    .archive-list li span {
+        color: #999;
+        font-size: 12px;
+        font-weight: normal;
+    }
+</style>
+</head>
+<body>
+    <a class="home-link" href="../../index.html">← 返回历史归档</a>
+    <h1>💡 每日面试题 (2026-12-17)</h1>
+    <div class="meta">更新于 2026-12-17 11:06</div>
+
+    <div class="card">
+        <h2>💡 随时备战 · 每日面试题</h2>
+        <div class="content"><h2>📚 今日面试备战 · 概念 + 应用</h2>
+<blockquote>
+<p>📅 题量：<strong>10 道概念题</strong> + <strong>5 道应用题</strong><br />
+🎯 今日知识点：RAG · Agent · LangGraph · LoRA · 微调 · Milvus<br />
+🔄 知识片段：#5, #6, #7（自动轮换，避免重复）</p>
+</blockquote>
+<hr />
+<h1>一、概念题（10 道）</h1>
+<h3>📌 概念题 · Q1</h3>
+<blockquote>
+<p><strong>考点标签</strong></p>
+<p><small><code>模型量化</code> · 难度：⭐⭐</small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>大模型量化的核心本质是什么？为什么INT4量化后模型体积缩小75%，却依然能保持绝大多数场景下的可用性？</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎一句话结论</strong></p>
+<p><strong>大模型量化本质是“牺牲微小精度、换取极致效率”的信息压缩艺术，核心是利用Transformer架构的强鲁棒性，刮掉参数中过度冗余的精度信息，让模型适配硬件算力特性。</strong></p>
+<p><strong>▎核心原理</strong></p>
+<ul>
+<li>数值映射：通过缩放因子S和零点Z，将连续高精度浮点数（FP32/FP16）映射为离散低精度整数（INT8/INT4）</li>
+<li>离群点保护：AWQ、GPTQ等现代算法识别并保留1%的核心激活/离群点权重为浮点，仅量化99%的普通权重</li>
+<li>硬件适配：整数运算单元的吞吐量是浮点数的数倍，且内存带宽需求随比特数线性下降</li>
+</ul>
+<p><strong>▎深入解释</strong></p>
+<p>我们可以把模型参数类比成一张高清照片：FP32精度相当于用专业相机拍摄的RAW格式照片，保留了所有光线细节，但文件极大；INT4量化相当于把照片转成适合手机传播的压缩JPG——人眼几乎看不出区别，但文件大小缩小到1/4。大模型推理的瓶颈长期以来不是算力不够，而是内存带宽跟不上：读取FP16的7B模型需要14GB/s的带宽，换成INT4后只需要3.5GB/s，相同时间内硬件能读到4倍的参数，直接突破带宽瓶颈。而Transformer本身的冗余度极高，参数中大量微小的数值波动对最终输出没有影响，只要保护好决定核心语义的离群点权重，精度损失可以控制在1%~2%以内，完全满足企业级应用需求。</p>
+<p><strong>▎面试加分点</strong></p>
+<ul>
+<li>能准确说出模型体积换算公式：模型大小(GB)≈参数量(B)×比特数/8，1B参数FP16占2GB、INT8占1GB、INT4占0.5GB</li>
+<li>能区分PTQ（训练后量化，无需重训练、速度快，适合企业开箱即用）和QAT（量化感知训练，精度最高但成本高，适合厂商做官方量化版）的适用场景</li>
+</ul>
+<p><strong>▎常见误区</strong></p>
+<ul>
+<li>误区：量化一定会严重损失模型效果。实际上AWQ/GPTQ等现代PTQ算法在INT4精度下，多数通用场景效果损失小于2%，普通用户几乎感知不到。</li>
+<li>误区：量化只是为了缩小模型体积。实际上量化更大的价值是提升计算吞吐量、降低内存带宽压力，推理速度可以提升2~4倍。</li>
+</ul>
+<hr />
+<h3>📌 概念题 · Q2</h3>
+<blockquote>
+<p><strong>考点标签</strong></p>
+<p><small><code>企业级大模型部署</code> · 难度：⭐⭐⭐</small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>企业本地部署开源大模型时，为什么行业普遍建议“先重数据清洗、后升级模型规格，先用轻量方案验证ROI、再扩容硬件”？</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎一句话结论</strong></p>
+<p><strong>本地部署的核心竞争力是企业独有的私有数据质量，而非模型参数规模；盲目追求大模型和顶配硬件是AI落地最常见的成本陷阱，小步快跑验证业务价值才是工业界最优路径。</strong></p>
+<p><strong>▎核心原理</strong></p>
+<ul>
+<li>投入产出比不对称：数据清洗带来的效果提升远大于模型升级，80%的场景下清洗好内部数据+32B模型效果远好于垃圾数据+72B模型</li>
+<li>硬件沉没成本极高：顶配B200集群单台成本数百万，且需要配套液冷、电力改造，若业务没跑通会造成极大浪费</li>
+<li>业务验证优先级：AI项目的核心风险是“业务不需要”而非“模型不够好”，先用低成本硬件跑通高频痛点场景，验证ROI后再扩容是风险最低的路径</li>
+</ul>
+<p><strong>▎深入解释</strong></p>
+<p>很多企业刚接触大模型时容易陷入“算力焦虑”：觉得必须上8卡H100、必须跑70B模型才叫AI，结果花了几百万买了服务器，最后发现内部文档全是扫描乱码、合同格式不统一、历史对话数据没标注，大模型回答的内容全是错的，根本没法用。实际上本地部署的本质是把企业自己的私有知识和业务流程注入模型，这些数据的质量决定了效果的上限：如果你的内部PDF乱码率30%、合同里的关键信息提取错误，就算用GPT-4o也给不出正确答案。反过来，如果你把数据清洗做扎实，用两张4090跑32B的INT4量化模型，就能解决80%的内部知识库、客服问答场景，硬件成本只需要几万块，先让业务部门用起来，看到实实在在的效率提升，再根据并发需求逐步升级硬件，才是健康的落地节奏。</p>
+<p><strong>▎面试加分点</strong></p>
+<ul>
+<li>能准确说出三档部署方案的适用场景：轻量方案（双卡4090+32B INT4，成本4-8万，适合单部门验证）、中量方案（4卡H200+72B BF16，成本40-60万，适合中型企业核心业务）、顶配方案（8卡B200+671B MoE，成本数百万，适合集团级中台）</li>
+<li>能提到硬件配套陷阱：Blackwell架构8卡服务器功耗达15kW，很多企业机房供电和空调根本带不动，买了服务器也没法开机。</li>
+</ul>
+<p><strong>▎常见误区</strong></p>
+<ul>
+<li>误区：模型越大效果越好。实际上垂直场景下，经过良好数据清洗的小模型效果往往比没做适配的大模型更好，且推理速度快、成本低。</li>
+<li>误区：本地部署必须一次到位建AI中台。实际上90%的企业第一步只需要解决一个高频痛点（比如HR政策问答、合同摘要），跑通后再扩展场景。</li>
+</ul>
+<hr />
+<h3>📌 概念题 · Q3</h3>
+<blockquote>
+<p><strong>考点标签</strong></p>
+<p><small><code>Skill模块化设计</code> · 难度：⭐⭐⭐</small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>在Agent工程落地中，Skill（技能文件）和Tool（工具）的核心区别是什么？为什么要把业务逻辑拆成独立的.skill文件，而不是全部写在主Agent的Prompt里？</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎一句话结论</strong></p>
+<p><strong>Tool是无灵魂的原子代码函数，Skill是封装了专属Prompt、SOP流程、绑定了特定工具的独立能力包；拆分Skill是解决单Agent上下文混乱、实现模块化复用的核心工程手段。</strong></p>
+<p><strong>▎核心原理</strong></p>
+<ul>
+<li>结构差异：Tool是类似<code>query_database(sql)</code>的纯代码接口，只负责执行具体操作；Skill包含独立的system_prompt、绑定的工具列表、输入输出声明三个核心部分</li>
+<li>隔离性：每个Skill的Prompt只在激活时才注入上下文，不会污染主Agent的全局设定</li>
+<li>可维护性：不同业务场景的逻辑拆分到独立文件，修改某一个技能的逻辑不需要改动主程序代码</li>
+</ul>
+<p><strong>▎深入解释</strong></p>
+<p>我们可以把主Agent类比成公司的前台接待：Tool就像公司里的打印机、CRM系统、数据库，是所有人都可以用的硬件设备；而Skill就是不同岗位的专家员工——比如负责政策解答的HR、负责处理退款的客服、负责安抚投诉的客诉专家，每个专家有自己的做事准则、有权使用特定的工具。如果把所有专家的工作准则都写在前台的工作手册里，前台根本记不住这么多规则，一定会混乱；正确的做法是前台只负责判断用户需求，然后把用户转接到对应的专家，专家用自己的工作手册和工具处理问题。比如智能客服场景下，用户一开始问退货政策，主Agent就加载政策解答Skill，调用知识库查询工具回答；如果用户突然发火投诉，主Agent立刻切换到客诉安抚Skill，用安抚语气对话、调用积分赠送工具，等用户情绪平复了再切回订单处理Skill。这种模式下各个技能完全解耦，比如你要优化客诉安抚的话术，只需要修改对应的empathy_complaint.skill文件，不需要动其他任何逻辑。</p>
+<p><strong>▎面试加分点</strong></p>
+<ul>
+<li>能说出Skill的落地核心逻辑：动态加载+Prompt拼接，运行时将主Prompt、Skill专属Prompt、用户输入融合成最终请求，同时只传入该Skill绑定的工具列表</li>
+<li>能举出现实场景的Skill拆分案例：自媒体系统拆成热点分析、脚本生成、合规发布三个Skill；客服系统拆成政策解答、订单处理、客诉安抚三个Skill。</li>
+</ul>
+<p><strong>▎常见误区</strong></p>
+<ul>
+<li>误区：Skill就是Tool的别名。实际上Skill是比Tool更高一层的抽象，一个Skill可以调用多个Tool，并且包含独立的行为准则和SOP。</li>
+<li>误区：拆分Skill会增加系统复杂度。实际上当业务场景超过3个时，单Prompt的Agent会出现严重的指令遵循冲突，拆分Skill反而会大幅降低复杂度，提升可维护性。</li>
+</ul>
+<hr />
+<h3>📌 概念题 · Q4</h3>
+<blockquote>
+<p><strong>考点标签</strong></p>
+<p><small><code>Graph RAG</code> · 难度：⭐⭐⭐</small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>原生Graph RAG和Light RAG的核心架构差异是什么？为什么原生Graph RAG落地时容易出现“关系错、满盘输”的问题？</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎一句话结论</strong></p>
+<p><strong>原生Graph RAG依赖全局社区划分+摘要回答全局问题，构建成本高、容错性差；Light RAG通过高低层级双查询+原文回溯，大幅降低构建成本和错误传播，是目前工业界更实用的图增强RAG方案。</strong></p>
+<p><strong>▎核心原理</strong></p>
+<ul>
+<li>构建流程差异：原生Graph RAG抽取实体关系后，需要用Leiden算法做社区发现，再让LLM生成每个社区的摘要，构建成本极高；Light RAG抽取实体关系后只做实体和关系的向量化，不需要提前生成社区摘要</li>
+<li>查询逻辑差异：原生Graph RAG分Local（查实体周边）和Global（查所有社区摘要）两种路由；Light RAG将问题拆解为High（抽象主题）和Low（关键词）两个维度查询，同时保留原生关键词检索兜底，最后将多源结果去重后喂给LLM</li>
+<li>错误容忍度差异：原生Graph RAG的社区摘要一旦因为LLM幻觉生成错误，会直接影响所有全局问题的回答；Light RAG查询时直接通过ID关联原文片段，错误不会全局传播</li>
+</ul>
+<p><strong>▎深入解释</strong></p>
+<p>原生Graph RAG的设计思路类似给整本书做一个分层的思维导图：先把所有人物、地点、事件的关系画成一张大图，然后把关系紧密的节点聚成“阵营”（比如三国里的蜀汉集团、曹魏集团），再给每个阵营写一个摘要，问全局问题的时候直接把所有阵营摘要喂给LLM。这种方式回答宏观问题（比如“三国时期三大战役的影响是什么”）效果很好，但问题也很明显：第一，构建社区和生成摘要极其消耗Token，一本100万字的书光构建成本可能就要几百块；第二，如果抽取实体关系的时候LLM出现幻觉，比如把“刘备鞭打督邮”写成“张飞鞭打督邮”，后续社区摘要会基于这个错误生成，所有相关问题都会答错，根本没有纠错机会。而Light RAG的思路更务实：它不提前做社区摘要，只是把实体和关系向量化存起来，查询的时候既查抽象主题相关的关系，也查具体关键词匹配的实体，最后直接关联到原文片段，相当于把思维导图和原文页码绑定，就算关系抽错了，也能回到原文纠正，构建成本只有原生Graph RAG的1/10，更适合企业落地。</p>
+<p><strong>▎面试加分点</strong></p>
+<ul>
+<li>能说出Graph RAG的核心适用场景：适合需要多跳推理、实体关系复杂的知识（比如法律条文关联、人物关系、产业链关系），不适合简单的文档问答场景</li>
+<li>能提到Graph RAG的核心落地痛点：实体关系抽取的准确率决定了最终效果，必须加入gleaning（校验补充）环节，对抽取出的实体关系做二次校验，减少幻觉。</li>
+</ul>
+<p><strong>▎常见误区</strong></p>
+<ul>
+<li>误区：Graph RAG一定比普通向量RAG效果好。实际上简单的FAQ、文档问答场景，普通向量RAG+Rerank的效果更好、成本更低，Graph RAG只适合需要关系推理的复杂场景。</li>
+<li>误区：Light RAG是原生Graph RAG的简化阉割版。实际上Light RAG在多数企业场景下效果不弱于原生Graph RAG，且构建成本低、容错性强，是更实用的工程方案。</li>
+</ul>
+<hr />
+<h3>📌 概念题 · Q5</h3>
+<blockquote>
+<p><strong>考点标签</strong></p>
+<p><small><code>容器化部署</code> · 难度：⭐⭐⭐</small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>基于LangGraph开发多智能体系统，打包Docker镜像时为什么业内普遍推荐“多Dockerfile方案”，而不是把所有节点打包成一个通用镜像？</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎一句话结论</strong></p>
+<p><strong>多Dockerfile方案的核心价值是实现异构算力节点的镜像解耦，避免轻量节点镜像被重量级依赖拖累，大幅提升K8s弹性伸缩时的容器拉取速度和资源利用率。</strong></p>
+<p><strong>▎核心原理</strong></p>
+<ul>
+<li>依赖差异隔离：数据分析、本地模型推理类Agent需要torch、pandas、CUDA驱动等重量级依赖（几个G到十几个G），而路由Agent、流程编排Agent只需要基础Python依赖（几百MB）</li>
+<li>弹性效率优化：K8s弹性伸缩时需要拉取镜像，轻量节点用小镜像可以做到秒级启动，大镜像会导致扩容时几分钟都拉不起来，影响服务可用性</li>
+<li>资源调度匹配：不同镜像可以配置不同的资源配额，GPU节点的镜像只调度到带GPU的机器，CPU节点的镜像只占用CPU资源，避免资源浪费</li>
+</ul>
+<p><strong>▎深入解释</strong></p>
+<p>我们可以把多智能体系统类比成一个物流公司：路由Agent相当于调度中心的文员，只需要一台普通电脑就能工作；数据Agent相当于搬运大件货物的工人，需要叉车、重型货车等设备。如果为了统一管理，给所有员工都配一辆重型货车，不仅成本极高，而且文员开货车去调度反而效率极低。多Dockerfile方案就是给不同岗位的员工配最合适的装备：路由Agent用python:3.10-slim基础镜像，打出来只有几百MB，启动速度极快，只分配0.25核512MB内存就能跑；数据Agent用nvidia/cuda基础镜像，带上所有GPU依赖，打出来几个G，调度到GPU节点运行。两者通过FastAPI/gRPC接口通信，代码依然可以在同一个Monorepo仓库里管理，只是构建时用-f参数指定不同的Dockerfile打包即可。如果用单一镜像，就算路由Agent不需要CUDA，镜像里也会带上几个G的CUDA依赖，每次扩容拉镜像要等几分钟，遇到流量高峰根本来不及扩容，很容易把服务打崩。</p>
+<p><strong>▎面试加分点</strong></p>
+<ul>
+<li>能说出两种方案的适用边界：如果各个节点的Python依赖差异小于30%，可以用单一镜像+K8s变参启动的方案，减少维护成本；如果有节点需要GPU、重依赖，必须用多Dockerfile方案</li>
+<li>能提到解耦的核心关键：无论哪种方案，都要把每个Agent节点通过FastAPI/gRPC封装成独立网络服务，通过K8s Service做服务发现和通信，而不是在进程内直接调用。</li>
+</ul>
+<p><strong>▎常见误区</strong></p>
+<ul>
+<li>误区：多Dockerfile需要把代码拆成多个仓库。实际上完全可以在同一个代码仓库里管理，只是为不同节点写不同的Dockerfile，CI/CD时分别构建即可。</li>
+<li>误区：单一镜像更方便维护。实际上当依赖差异大时，单一镜像会出现版本冲突（比如不同节点需要不同版本的numpy），反而增加维护成本。</li>
+</ul>
+<hr />
+<h3>📌 概念题 · Q6</h3>
+<blockquote>
+<p><strong>考点标签</strong></p>
+<p><small><code>智能销售系统架构</code> · 难度：⭐⭐⭐⭐</small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>To B场景的智能销售客服Agent，为什么不能只做单轮RAG问答？一套可商用的智能销售系统需要具备哪几个核心能力层？</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎一句话结论</strong></p>
+<p><strong>To B销售的核心是多轮引导挖掘需求、用真实案例建立信任、通过数据飞轮持续迭代，单轮RAG只能回答静态问题，根本无法完成销售转化，必须构建“状态机引导+脱敏案例查询+数据中台飞轮”的四层架构。</strong></p>
+<p><strong>▎核心原理</strong></p>
+<ul>
+<li>意图对齐层：用显式状态机+Slot Filling（槽位填充），在多轮对话中收集预算、痛点、团队规模、上线时间四个核心信息，没收集全就不触发报价/方案推荐，主动引导客户</li>
+<li>信任建立层：通过Tool调用查询企业历史成交案例库，经过动态脱敏后把真实案例注入上下文，避免LLM瞎编案例</li>
+<li>数据飞轮层：自动清洗对话语料，标注成功/失败案例，一方面更新RAG知识库，另一方面生成微调数据集，持续优化模型话术</li>
+<li>业务外延层：基于沉淀的对话数据，衍生AI销售培训、BI竞品分析、沉睡客户唤醒等增值业务</li>
+</ul>
+<p><strong>▎深入解释</strong></p>
+<p>很多团队做智能销售客服的误区是：把产品文档喂给RAG，用户问什么就答什么，这本质是个高级FAQ，根本做不了销售。因为客户一开始说的往往是伪需求——比如客户说“我想了解一下你们的系统”，其实他可能只是随便问问，也可能是同行套价，如果你上来就发产品介绍，转化率极低。真正的销售需要先挖需求：先问清楚客户是什么行业、团队多少人、现在遇到什么痛点、预算大概多少、打算什么时候上线，把这些信息套出来之后，再针对性地找同行业的脱敏案例——比如“上个月我们刚帮成都一家头部社区团购平台做过类似系统，他们当时也遇到了库存同步不准的问题，上线后效率提升了40%”，这种真实案例的说服力比LLM编的空话强10倍。更重要的是，所有对话数据不能用完就扔，要自动清洗标注：哪些对话最后成交了，销冠是怎么说的；哪些对话客户流失了，是因为嫌贵还是功能不满足。这些数据一方面可以用来做新员工培训，让AI扮演刁钻客户让销售练手；另一方面可以分析客户拒绝的Top原因，反哺产品迭代，这才是AI销售系统真正的商业护城河，而不是一个能聊天的机器人。</p>
+<p><strong>▎面试加分点</strong></p>
+<ul>
+<li>能提到动态脱敏的流程：先提取客户标签（行业、规模）→ 数据库检索匹配案例 → 敏感信息替换（公司名改成“某头部XX企业”、联系人改成“张总”、财务数字改成“数百万”）→ 塞回上下文让LLM润色</li>
+<li>能区分智能销售和普通客服的核心差异：普通客服是“被动解答问题”，智能销售是“主动引导转化”，必须有明确的信息完备度检查点，不能客户问什么就答什么。</li>
+</ul>
+<p><strong>▎常见误区</strong></p>
+<ul>
+<li>误区：让LLM自由发挥聊销售话术。没有状态机约束的LLM很容易被客户带偏，聊了十几分钟还没拿到核心信息，甚至会随便承诺做不到的功能。</li>
+<li>误区：案例直接从知识库检索。非结构化的知识库案例匹配度低，且无法做动态脱敏，必须用结构化数据库存储案例标签（行业、规模、痛点），查询时精准匹配后再脱敏输出。</li>
+</ul>
+<hr />
+<h3>📌 概念题 · Q7</h3>
+<blockquote>
+<p><strong>考点标签</strong></p>
+<p><small><code>大模型推理优化</code> · 难度：⭐⭐⭐</small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>大模型推理性能优化中，为什么量化不仅能减少显存占用，还能大幅提升推理吞吐量？核心是缓解了哪两个硬件瓶颈？</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎一句话结论</strong></p>
+<p><strong>量化通过降低参数位宽，同时缓解了大模型推理的“内存带宽瓶颈”和“计算单元瓶颈”，在精度损失极小的前提下，实现数倍的吞吐量提升和成本下降。</strong></p>
+<p><strong>▎核心原理</strong></p>
+<ul>
+<li>缓解内存带宽瓶颈（Memory Bound）：大模型推理的多数时间不是在计算，而是在等待从显存读取权重，位宽从16bit降到4bit后，相同带宽下读取速度提升4倍，直接打破带宽墙</li>
+<li>缓解计算单元瓶颈（Compute Bound）：现代GPU的Tensor Core、NPU/TPU等硬件对整数运算（INT8/INT4）的吞吐量是FP16/FP32的2~4倍，且能耗更低</li>
+<li>KV Cache同步优化：量化后KV Cache的显存占用也同步下降，相同显存下可以支撑更长的上下文和更多的并发用户</li>
+</ul>
+<p><strong>▎深入解释</strong></p>
+<p>很多人对量化的理解停留在“把模型压小，能在小显存卡上跑”，这其实只看到了表面。我们可以把大模型推理类比成一个厨师做菜：FP16精度相当于用大卡车运食材，每次只能运1吨，从仓库到厨房的路（内存带宽）每次只能过一辆卡车，厨师（计算单元）就算炒菜速度再快，也得等食材运过来，大部分时间都在摸鱼；换成INT4精度相当于把食材压缩成原来的1/4，同样的卡车每次能运4吨，路的宽度不变，单位时间运到厨房的食材多了4倍，而且厨师处理压缩食材的速度是原来的2倍，最终出菜速度自然提升好几倍。实际上在大模型推理中，内存带宽瓶颈往往比计算瓶颈更严重——比如7B模型FP16精度下，生成一个Token需要读取14GB的权重，就算是A100的2TB/s带宽，光读权重就要7ms，而计算只需要1ms，90%的时间都在等数据。量化后权重读取量降到3.5GB，等待时间缩短到1.75ms，再加上整数运算的加速，整体吞吐量可以提升3~4倍，单Token成本可以下降70%以上，这也是为什么云厂商的推理服务几乎都会做量化的核心原因。</p>
+<p><strong>▎面试加分点</strong></p>
+<ul>
+<li>能提到最新的硬件量化特性：NVIDIA Blackwell架构支持原生FP4精度，FP4运算吞吐量是H100 FP8的2倍，单Token成本比H200降低66%</li>
+<li>能区分内存密集型和计算密集型场景：短上下文、小batch场景下主要是内存带宽瓶颈，量化收益极大；长上下文、大batch场景下计算瓶颈占比提升，量化的吞吐量收益依然明显。</li>
+</ul>
+<p><strong>▎常见误区</strong></p>
+<ul>
+<li>误区：量化会让推理速度变慢。实际上只要是硬件支持的量化格式（比如AWQ/GPTQ在NVIDIA卡上），推理速度只会变快，不会变慢；只有一些没有硬件优化的软件量化才会变慢。</li>
+<li>误区：量化只是为了让小显卡能跑大模型。实际上就算是A100/H100这种大显存卡，量化也能大幅提升并发数、降低单Token成本，是生产环境必做的优化。</li>
+</ul>
+<hr />
+<h3>📌 概念题 · Q8</h3>
+<blockquote>
+<p><strong>考点标签</strong></p>
+<p><small><code>云原生架构</code> · 难度：⭐⭐</small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>阿里云ACK Serverless为什么被认为是目前企业部署自研LangGraph多智能体的最优云方案？它和传统自己买ECS服务器部署K8s有什么核心区别？</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎一句话结论</strong></p>
+<p><strong>ACK Serverless结合了K8s的容器编排能力和Serverless的免运维优势，完美匹配多智能体系统异构算力调度、弹性伸缩、状态持久化的需求，不需要管理底层服务器，大幅降低运维成本。</strong></p>
+<p><strong>▎核心原理</strong></p>
+<ul>
+<li>免运维底层节点：传统K8s需要自己购买ECS服务器、配置网络、打安全补丁、升级集群版本；ACK Serverless把底层Worker节点全部隐藏，用户只需要写K8s YAML声明需要的资源（CPU/内存/GPU），系统自动秒级拉起ECI弹性容器实例</li>
+<li>异构算力统一调度：LangGraph系统中既有需要CPU的路由节点，也有需要GPU的推理节点、数据处理节点，ACK Serverless可以自动根据容器的资源声明调度到对应算力池，不需要自己管理GPU节点池</li>
+<li>按实际用量计费：传统ECS是按天/小时付费，就算没有流量也在花钱；Serverless容器按实际运行的资源和时间计费，没有请求时缩容到0，不用不花钱，大幅降低闲时成本</li>
+</ul>
+<p><strong>▎深入解释</strong></p>
+<p>我们可以把传统自建K8s类比成自己开一个工厂：你需要自己买地、建厂房、买设备、招工人维护，不管有没有订单，厂房租金和工人工资都要付，如果突然来了大订单，还要临时买设备扩招工人，响应速度很慢；而ACK Serverless相当于租一个共享工业园：你只需要告诉工业园你需要什么样的车间、多少工人、需要什么特殊设备（比如GPU），工业园几分钟内就给你准备好，按实际使用的小时数付费，订单结束就可以把车间退掉，不需要自己维护厂房和设备。对于LangGraph多智能体系统来说，这种模式特别匹配：比如平时只有几个内部用户用，只需要跑1个路由容器+1个小模型容器，成本很低；突然遇到搞活动流量涨了10倍，系统自动扩容出10个容器扛流量，流量过去后自动缩容，不需要提前买一大堆服务器等着。另外配合NAS文件存储做Checkpointer持久化、函数计算FC做动态代码沙箱，可以一站式解决LangGraph生产环境的所有基础设施需求，小团队不需要专门招K8s运维工程师就能把多智能体系统跑起来。</p>
+<p><strong>▎面试加分点</strong></p>
+<ul>
+<li>能说出ACK Serverless适配LangGraph的三个核心组件：ECI容器运行各个Agent节点、NAS做分布式状态存储（Checkpointer）、函数计算FC做高风险代码执行沙箱</li>
+<li>能提到成本优势：对于流量波动大的AI应用，Serverless架构的长期成本比自建ECS低30%~50%，因为没有闲时资源浪费。</li>
+</ul>
+<p><strong>▎常见误区</strong></p>
+<ul>
+<li>误区：Serverless不适合跑AI推理这种重负载。实际上ACK Serverless支持GPU容器，启动速度已经做到秒级，完全可以承载推理服务，且弹性能力比自建集群强得多。</li>
+<li>误区：用了Serverless就不能用K8s的API。实际上ACK Serverless完全兼容标准K8s API，原来写的K8s YAML不需要修改就能部署，没有厂商锁定。</li>
+</ul>
+<hr />
+<h3>📌 概念题 · Q9</h3>
+<blockquote>
+<p><strong>考点标签</strong></p>
+<p><small><code>企业级LLM运维</code> · 难度：⭐⭐⭐⭐</small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>企业级大模型服务部署中，为了应对高并发场景，除了加GPU服务器，网关层必须做哪两个核心优化？为什么这些优化不能在模型层实现？</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎一句话结论</strong></p>
+<p><strong>高并发场景下网关层必须做“语义缓存”和“动态批处理”两个核心优化，这两个优化可以在不增加硬件成本的前提下把吞吐量提升5~10倍，且必须在网关/推理框架层实现，模型本身无法做到。</strong></p>
+<p><strong>▎核心原理</strong></p>
+<ul>
+<li>语义缓存（Semantic Caching）：在LLM网关层部署向量缓存，对用户请求做Embedding，当新请求和缓存中的请求相似度超过阈值时，直接返回缓存结果，不需要请求GPU推理，0Token成本、毫秒级响应</li>
+<li>动态批处理（Continuous Batching）：在推理框架层（vLLM/TensorRT-LLM）将不同用户的请求在Token级别动态拼装成Batch，而不是等固定数量的请求凑成一批再推理，大幅提升GPU利用率</li>
+<li>分层职责：模型层只负责给定输入计算输出，看不到全局的请求流量和历史请求，无法做跨请求的缓存和批处理优化，这些能力必须在流量入口层实现</li>
+</ul>
+<p><strong>▎深入解释</strong></p>
+<p>很多团队遇到高并发问题第一反应是加GPU，但实际上很多场景下80%的用户请求是相似的——比如企业内部知识库场景，几百个员工问的都是“公积金怎么提取”“请假流程是什么”这类重复问题，如果每个请求都去跑GPU，就算加10张卡也扛不住。语义缓存就像快餐店的预制菜：客户点“宫保鸡丁”，不需要厨师现炒，直接把提前做好的菜端上来，几秒钟就能出餐，只有客户点冷门菜的时候才让厨师现做，通常语义缓存的命中率能到60%~80%，相当于直接把GPU压力降到原来的1/5。而动态批处理解决的是GPU利用率低的问题：传统批处理是等凑够8个请求再一起推理，如果请求来得慢，GPU大部分时间都在空等；动态批处理是不管有多少请求，只要GPU算完当前的Token，就把新到的请求拼进Batch里，像公交车一样，不用等坐满，人满了就走，后面的人等下一辆，GPU利用率可以从20%提升到90%以上。这两个优化都不需要改模型，也不需要加硬件，只要在网关和推理框架层开启，就能让吞吐量提升好几倍，是生产环境必做的高并发优化。</p>
+<p><strong>▎面试加分点</strong></p>
+<ul>
+<li>能说出语义缓存的适用边界：适合FAQ、知识库问答、政策查询等重复率高的场景；不适合创意生成、代码编写、深度推理等每次输出都不同的场景</li>
+<li>能提到vLLM的PagedAttention技术：借鉴操作系统的虚拟内存分页机制管理KV Cache，减少显存碎片，进一步提升动态批处理的并发能力。</li>
+</ul>
+<p><strong>▎常见误区</strong></p>
+<ul>
+<li>误区：语义缓存就是普通的关键词匹配缓存。实际上语义缓存是基于向量相似度匹配，“2025年公积金政策”和“去年公积金提取规则”这种表述不同但语义相同的请求也能命中，比关键词缓存命中率高很多。</li>
+<li>误区：批处理会增加用户等待时间。实际上动态批处理是在Token级别拼装，首字延迟（TTFT）的增加在几十毫秒级别，用户完全感知不到，但吞吐量可以提升数倍。</li>
+</ul>
+<hr />
+<h3>📌 概念题 · Q10</h3>
+<blockquote>
+<p><strong>考点标签</strong></p>
+<p><small><code>Agent与Workflow对比</code> · 难度：⭐⭐</small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>现在工业界落地AI系统时，普遍采用“Agentic Workflow（智能体工作流）”架构，它和纯Workflow、纯自主Agent有什么核心区别？为什么说“Workflow框定下限，Agent提升上限”？</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎一句话结论</strong></p>
+<p><strong>纯Workflow是固定流程的流水线，确定性强但灵活性差；纯自主Agent灵活性强但不可控；Agentic Workflow是用Workflow固定核心流程节点和兜底规则，在节点内部用Agent做灵活决策，是目前兼顾确定性和灵活性的最优落地方案。</strong></p>
+<p><strong>▎核心原理</strong></p>
+<ul>
+<li>纯Workflow：所有执行路径都是提前预设好的，比如“用户提交申请→经理审批→财务打款”，每一步做什么、下一步走到哪都是固定的，不会出错，但遇到没预设的情况就完全无法处理</li>
+<li>纯自主Agent：基于ReAct思想，由LLM自己决定下一步做什么、调用什么工具，灵活性极强，但容易出现死循环、调用错误工具、输出不符合要求等问题，稳定性差</li>
+<li>Agentic Workflow：把核心业务流程拆成固定的DAG节点，比如“需求识别→信息收集→方案生成→合规审核→输出结果”，每个节点内部可以用Agent灵活处理（比如需求识别节点用Agent判断用户意图），但节点之间的流转是固定的，审核不通过必须退回重改，从架构上避免Agent失控。</li>
+</ul>
+<p><strong>▎深入解释</strong></p>
+<p>我们可以把纯Workflow类比成传统的流水线工厂：每个工人只负责固定的拧螺丝动作，流水线走到哪就做什么，效率极高、次品率极低，但如果螺丝尺寸不对，工人不会自己调整，只会停下来报错；纯自主Agent类比成一个人独立创业，从找客户到做产品到收钱全靠自己判断，非常灵活，但很容易走弯路、做错决策，甚至被骗；而Agentic Workflow类比成现代化的专业公司：有固定的流程（比如销售流程、审批流程、交付流程），每个岗位的员工（Agent）在自己的职责范围内可以灵活处理问题（比如销售可以自己判断怎么和客户沟通），但必须遵守公司的流程规则（比如签合同必须经过法务审核），既不会像流水线一样死板，也不会像个人创业一样失控。所谓“Workflow框定下限”，就是说固定的流程保证了系统不会出大问题——比如合规审核节点不通过，绝对不能把结果输出给用户，从架构上避免合规风险；“Agent提升上限”就是说在每个节点内部，用Agent的理解和推理能力灵活处理各种没提前预设的情况，比如用户用方言提问、用户的需求比较模糊，Agent可以自己理解和引导，不需要提前写死所有规则。这种架构是目前工业界的共识，纯自主Agent只适合Demo场景，纯Workflow无法应对复杂的自然语言交互，两者结合才是可落地的方案。</p>
+<p><strong>▎面试加分点</strong></p>
+<ul>
+<li>能举出现实中的Agentic Workflow案例：比如智能客服系统，固定流程是“用户提问→意图识别→问题处理→满意度确认”，其中意图识别、问题处理节点用Agent，但是涉及退款、投诉等高危操作必须走固定的校验流程，不能让Agent自己决定</li>
+<li>能提到LangGraph就是为Agentic Workflow设计的框架：它既支持用固定的边定义流程流转，也支持在节点内部用LLM做动态决策，完美匹配这种架构需求。</li>
+</ul>
+<p><strong>▎常见误区</strong></p>
+<ul>
+<li>误区：Agent一定会取代Workflow。实际上生产环境中90%的核心流程必须用Workflow固定，Agent只能在节点内部做灵活处理，完全自主的Agent在企业场景下几乎不可能落地，因为不可控风险太高。</li>
+<li>误区：Agentic Workflow就是把Agent和Workflow简单拼接。实际上核心是“流程固定、节点灵活”，流程层面必须是确定性的，不能让Agent决定流程走向，否则就回到了纯Agent不可控的问题。</li>
+</ul>
+<hr />
+<h1>二、应用题（5 道 · 分类型）</h1>
+<h3>🛠 应用题 · Q1 · 架构设计</h3>
+<blockquote>
+<p><strong>题型</strong></p>
+<p><small>架构设计</small></p>
+<p><strong>场景标签</strong></p>
+<p><small><code>.skills 模块化设计</code> <code>智能客服系统</code> <code>低耦合可维护</code></small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>某电商团队要重构现有智能客服系统，旧版本把所有规则、Prompt、工具调用逻辑全部堆在一个3000行的主Prompt里，导致三个严重问题：① 改客诉安抚话术时经常不小心改坏订单查询的逻辑；② 大模型经常在用户问退换货政策时乱调用退款接口；③ 新场景（比如价保申请）上线要改整个主Prompt，测试成本极高。团队了解到.skill技能文件的设计思路，准备基于这套模式重构客服系统，请你设计整套基于Skill的客服架构，说明模块拆分、路由逻辑、隔离机制，以及如何解决旧系统的三个痛点。</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎解题思路</strong></p>
+<ol>
+<li>第一步先定位旧系统的核心病根：所有能力耦合在一个全局Prompt里，导致角色混乱、权限越界、变更风险高，本质是没有做“关注点分离”。</li>
+<li>第二步按照Skill的核心三要素（专属Prompt、绑定工具、输入输出契约）拆分所有客服场景的独立能力包，每个Skill只做一件事。</li>
+<li>第三步设计前置路由层作为“前台接待”，只负责意图识别和Skill转发，不承载任何业务逻辑。</li>
+<li>第四步增加权限隔离层和上下文切换机制，确保激活某个Skill时，其他Skill的工具和规则完全不可见，从根源上避免越权调用。</li>
+<li>第五步设计独立的Skill测试和上线流程，单个Skill修改不需要全量回归。</li>
+</ol>
+<p><strong>▎详细方案</strong></p>
+<p>整套架构分为四层：<br />
+第一层是<strong>接入门面层</strong>：只做用户输入预处理、情绪检测、基础意图粗分类，不包含任何业务Prompt。比如检测到用户输入带脏话、情绪分低于阈值，直接标记为客诉场景；检测到关键词“退款”“改地址”标记为订单操作场景；检测到“规则”“政策”“怎么赔”标记为咨询场景。<br />
+第二层是<strong>Skill路由调度层</strong>：维护所有Skill的注册表，每个Skill注册时必须声明触发条件、所需权限、输入输出Schema。路由层根据门面层的分类结果，动态加载对应的Skill配置，完全不感知Skill内部的具体逻辑。<br />
+第三层是<strong>独立Skill能力层</strong>，按照客服场景拆分4个核心Skill：<br />
+- <code>policy_qa.skill</code>：负责政策规则解答，专属Prompt严格要求“只能基于RAG知识库回答，不知道就转人工”，绑定工具只有向量库查询接口，没有任何写操作权限；<br />
+- <code>order_operate.skill</code>：负责订单修改、退款、价保等操作，专属Prompt强制要求“必须先完成身份校验、二次确认才能调用工具”，绑定工具包括短信验证码接口、订单更新接口，绝对不允许回答政策类问题；<br />
+- <code>complaint_soothe.skill</code>：负责客诉安抚，专属Prompt要求“第一句必须情绪共情，禁止讲规则、禁止直接调用操作工具”，绑定工具只有积分/优惠券发放接口；<br />
+- <code>manual_transfer.skill</code>：负责转人工，收集用户问题摘要、历史对话记录推送给人工坐席。<br />
+第四层是<strong>执行隔离层</strong>：当某个Skill被激活时，最终传给大模型的System Prompt只包含全局基础规则+当前Skill的专属Prompt，可用工具列表只注入当前Skill绑定的工具，其他Skill的工具、规则完全不会出现在上下文里。比如激活客诉安抚Skill时，大模型根本看不到退款接口的存在，从根源上避免乱调用。<br />
+针对旧系统的三个痛点：改单个场景逻辑只需要修改对应Skill的YAML文件，不会影响其他模块；每个Skill的工具是白名单绑定，不会出现越权调用；新场景上线只需要新增一个Skill文件，写好自己的Prompt、工具、触发规则，不需要改动现有任何代码和Prompt。</p>
+<p><strong>▎关键细节 &amp; 踩坑点</strong></p>
+<ul>
+<li>绝对不能把所有Skill的描述都塞给大模型让它自己选，路由层要先用轻量级分类模型（甚至小参数LLM）做硬路由，否则会出现Skill选择混乱，而且会浪费大量Token。</li>
+<li>每个Skill必须严格声明输入输出Schema，路由层在传递参数时做校验，比如订单操作Skill必须要求传入用户ID、订单号，缺字段就先追问，不能直接把用户原始输入丢给Skill。</li>
+<li>Skill之间的跳转必须有明确的状态机规则，比如客诉安抚完成后，必须明确判断用户情绪平复了，才能跳转到订单操作Skill，不能在安抚过程中突然切到规则解答。</li>
+<li>不要把全局规则写得太冗长，全局层只放“不能说脏话、不能承诺超出规则的权益”这类通用底线，所有业务规则全部下沉到对应Skill里。</li>
+</ul>
+<p><strong>▎可扩展优化</strong></p>
+<ul>
+<li>可以给每个Skill增加独立的效果监控指标，比如policy_qa的回答准确率、order_operate的工具调用成功率、complaint_soothe的用户情绪平复率，哪个Skill效果不好单独优化，不用全量排查。</li>
+<li>支持Skill的灰度发布，比如新写的价保Skill先给10%的流量试用，对比转化率没问题再全量上线。</li>
+<li>可以沉淀通用Skill模板，比如“身份校验逻辑”“二次确认逻辑”做成可复用的Skill片段，新写业务Skill时直接引用，不用重复写Prompt。</li>
+<li>增加Skill降级机制，比如某个Skill调用出错时，自动降级到转人工Skill，不会让用户卡住。</li>
+</ul>
+<hr />
+<h3>🛠 应用题 · Q2 · 场景分析题</h3>
+<blockquote>
+<p><strong>题型</strong></p>
+<p><small>场景分析题</small></p>
+<p><strong>场景标签</strong></p>
+<p><small><code>智能销售客服</code> <code>数据飞轮</code> <code>商业价值落地</code></small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>某ToB SaaS公司要做一套智能销售客服系统，老板要求不能只做“能聊天的机器人”，还要能帮销售团队提升转化率、沉淀数据资产、衍生新的业务价值。团队最初的方案是做一个能对接产品知识库、自动回答客户问题的RAG机器人，但老板觉得这个方案价值太薄。请你结合知识库中智能销售客服的设计思路，分析纯RAG问答机器人的核心短板，并且设计一套能形成数据飞轮、具备商业延展性的完整方案，说明每个模块怎么给业务带来实际价值。</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎解题思路</strong></p>
+<ol>
+<li>第一步先拆解纯RAG问答机器人的本质缺陷：它只是一个“被动应答的说明书”，既不会主动挖掘销售线索，也不会沉淀数据，更不会产生长期商业价值，ROI极低。</li>
+<li>第二步按照销售的真实业务流程设计核心链路：从客户进件的意图深挖，到信任建立的案例展示，再到成交后的语料沉淀，形成完整的业务闭环。</li>
+<li>第三步设计数据中台层，把对话过程中产生的非结构化语料清洗成结构化的高价值数据资产，而不是让对话日志白白浪费。</li>
+<li>第四步基于沉淀的数据资产，设计向外延展的业务场景，让系统从“成本中心”变成“利润中心”。</li>
+<li>最后给每个模块匹配可量化的业务指标，让老板能直接看到投入产出比。</li>
+</ol>
+<p><strong>▎详细方案</strong></p>
+<p>纯RAG问答机器人的核心短板有三个：第一是<strong>被动应答，不会挖需求</strong>，客户问什么答什么，客户说“我想了解下产品”，它就直接发产品介绍，不会主动问客户的行业、规模、预算、痛点，最后往往聊完就走，根本转化不了；第二是<strong>说服力弱，只会讲官话</strong>，所有回答都是产品说明书里的套话，客户问“你们有没有和我同行业的案例”，它要么瞎编，要么只能发通用的客户logo，没有针对性，建立不了信任；第三是<strong>数据死水，没有积累</strong>，每天成千上万条对话聊完就存在日志里，既不会用来优化回答，也不会给业务团队提供参考，最后就是个查资料的工具，一年下来省了几个客服的工资，但没有额外价值。<br />
+完整的方案分为四层闭环：<br />
+第一层是<strong>多轮意图深挖模块</strong>，基于显式状态机实现Slot Filling（槽位填充），定义四个必须拿到的核心信息：客户所属行业、团队规模、核心痛点、预算/上线时间周期。只要这四个信息没补全，不管客户问什么产品问题，Agent都不会直接发报价或者方案，而是用自然的话术引导客户说出信息，比如客户问“你们的系统多少钱”，Agent不会直接报价，而是说“价格是根据您的使用人数和需求模块定的，方便问下您这边大概是多少人的团队使用呀？我给您算个最划算的方案”。这个模块直接把线索有效率提升30%以上，不会再出现销售拿到的线索只有一句“对方想了解产品”的无效情况。<br />
+第二层是<strong>脱敏案例匹配模块</strong>，对接公司CRM里的历史成交客户数据库，当Agent识别到客户有信任顾虑、问同行案例时，自动提取客户的行业、规模标签，检索匹配度最高的2-3个成交案例，经过脱敏网关自动替换敏感信息（比如把“成都某团购公司年流水3000万”改成“成都头部的同行业客户”，把对接人“李总”改成“对方的业务负责人”），再把结构化的案例信息传给大模型润色成自然的话术，比如“巧了，上个月我们刚帮和您同规模的一家成都本地企业做过类似的系统，他们当时也是遇到了库存不准的问题，上线之后库存对账效率提升了70%”，这种真实案例的说服力比通用产品介绍强10倍。<br />
+第三层是<strong>自动化数据清洗中台</strong>，每天的所有对话语料自动进入清洗流水线：用开源大模型自动剔除无效对话（比如用户发的广告、乱打的字），给对话打标签（比如“客户嫌贵”“客户关心数据安全”“客户提到竞品XX”“成交线索”“流失线索”），把非结构化的对话转成结构化的标签数据。一方面这些标签数据自动更新到RAG知识库，让Agent知道最近客户最关心什么问题，优化回答；另一方面沉淀成黄金数据集，用来微调销售话术模型。<br />
+第四层是<strong>业务外延模块</strong>，基于沉淀的数据做三个高价值场景：① AI销售教练：把高转化的销冠对话、失败的流失对话做成训练集，生成“刁钻客户模拟器”，让新销售入职后和AI对练，不用拿真实客户练手，缩短新人培训周期；② 业务BI分析：自动统计每周客户最关心的Top3问题、客户流失的Top3原因、竞品提及率，直接给产品团队做迭代参考，比如发现最近一周有20%的客户问“能不能对接企业微信”，产品团队就可以优先排期这个功能；③ 精准再营销：给流失客户打标签，比如“当时因为价格贵没成交”“当时担心数据安全没成交”，等公司做促销活动、或者上线对应功能时，自动触发外呼/消息触达，唤醒沉睡线索。<br />
+这套方案跑通之后，系统的价值就不是省几个客服工资，而是直接提升销售转化率、缩短新人培训周期、给产品迭代提供数据支持、唤醒沉睡客户，一年带来的业务增量远大于系统建设成本。</p>
+<p><strong>▎关键细节 &amp; 踩坑点</strong></p>
+<ul>
+<li>绝对不能让大模型直接连CRM数据库查案例，必须经过脱敏网关，而且查询时只能做匹配检索，不能让大模型写SQL，防止拖库或者泄露敏感客户信息。</li>
+<li>槽位填充不能像机器人查户口一样连续问问题，要在对话过程中自然穿插，比如客户提到“我们是做电商的”，就自动把行业槽位填上，不要反复问。</li>
+<li>数据清洗时必须做人工抽检，不能完全相信小模型自动打的标签，尤其是“成交/流失”这类核心标签，一开始要抽20%的量人工校验，准确率到90%以上再全自动运行。</li>
+<li>不要一开始就做所有外延场景，先跑通前两个核心模块（意图深挖、案例匹配），等数据积累到一定量（比如至少有1000条有效对话）再做数据中台和外延业务，否则就是空中楼阁。</li>
+</ul>
+<p><strong>▎可扩展优化</strong></p>
+<ul>
+<li>可以给销售提供实时辅助功能，当真人销售和客户聊天时，Agent实时在侧边栏推荐话术、匹配案例、提醒销售还有哪个槽位没填，不是完全替代销售，而是给销售赋能。</li>
+<li>可以增加A/B测试框架，不同的话术、不同的案例展示策略随机分流，自动统计哪个版本的转化率高，持续优化话术。</li>
+<li>可以对接公司的营销自动化系统，根据客户在对话中提到的痛点，自动给客户发送对应的白皮书、案例资料，不用销售手动发。</li>
+<li>数据成熟之后，可以做行业销售 benchmark 分析，比如不同行业的客户平均成交周期、最关心的问题，给销售团队做策略指导。</li>
+</ul>
+<hr />
+<h3>🛠 应用题 · Q3 · 工程实现题</h3>
+<blockquote>
+<p><strong>题型</strong></p>
+<p><small>工程实现题</small></p>
+<p><strong>场景标签</strong></p>
+<p><small><code>LangGraph容器化部署</code> <code>多Dockerfile方案</code> <code>异构算力调度</code></small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>某团队用LangGraph开发了一套多智能体数据分析系统，包含三个核心节点：① Router节点（负责意图识别、路由分发，纯CPU逻辑，依赖只有LangChain、FastAPI等轻量库）；② CodeGen节点（负责生成Python数据分析代码，需要大模型推理，依赖torch、vLLM等GPU重型依赖）；③ CodeExec节点（负责执行生成的代码，需要pandas、numpy、CUDA等数据科学依赖，需要GPU支持）。团队最初把所有代码打包成一个Docker镜像部署，结果镜像大小有12G，K8s弹性伸缩时拉镜像要5分钟，高峰期扩容根本跟不上；而且Router节点本来只需要0.5核1G内存就能跑，因为镜像里带了GPU依赖，K8s调度的时候经常把Router节点调度到GPU节点上，浪费宝贵的GPU资源。请你给出基于多Dockerfile方案的工程实现细节，包括目录结构、Dockerfile编写、构建流程、K8s部署配置，解决上述问题。</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎解题思路</strong></p>
+<ol>
+<li>第一步先定位问题根源：所有节点打包成一个镜像，导致镜像臃肿、算力资源错配，本质是没有按照节点的依赖差异和算力需求做镜像拆分。</li>
+<li>第二步按照Monorepo单仓库多Dockerfile的思路，给每个节点写独立的Dockerfile，轻量节点用slim基础镜像，重型节点用对应版本的CUDA基础镜像，从根源上缩小镜像体积。</li>
+<li>第三步把每个节点封装成独立的FastAPI服务，节点之间通过HTTP/gRPC通信，不共享内存，完全解耦。</li>
+<li>第四步在CI/CD流程中分别构建不同的镜像，推送到镜像仓库。</li>
+<li>第五步在K8s部署时给不同的Deployment配置对应的资源限制，CPU节点只调度Router，GPU节点只调度CodeGen和CodeExec，避免资源浪费。</li>
+</ol>
+<p><strong>▎详细方案</strong></p>
+<p>首先设计单仓库的目录结构，不需要拆分成多个代码仓库，所有代码放在同一个Monorepo里方便管理：</p>
+<pre><code>data-agent-system/
+├── agents/                     # 所有Agent的核心逻辑，纯Python代码，不依赖部署
+│   ├── __init__.py
+│   ├── router_agent.py         # 路由逻辑：意图识别、分发
+│   ├── code_gen_agent.py       # 代码生成逻辑：调用LLM生成分析代码
+│   └── code_exec_agent.py      # 代码执行逻辑：沙箱内运行代码、返回结果
+├── server/                     # 各个节点的服务启动入口
+│   ├── run_router.py           # FastAPI入口，暴露/route接口
+│   ├── run_code_gen.py         # FastAPI入口，暴露/generate接口
+│   └── run_code_exec.py        # FastAPI入口，暴露/execute接口
+├── common/                     # 公共工具函数，比如日志、配置读取
+│   ├── config.py
+│   └── logger.py
+├── requirements/               # 拆分依赖文件，避免所有节点装全量依赖
+│   ├── base.txt                # 公共基础依赖：fastapi、pydantic、langchain-core
+│   ├── router.txt              # Router额外依赖：sentence-transformers轻量版、jsonref
+│   ├── code_gen.txt            # CodeGen额外依赖：vllm、torch、transformers
+│   └── code_exec.txt           # CodeExec额外依赖：pandas、numpy、cupy、seaborn
+├── docker/                     # 统一存放Dockerfile，避免根目录文件太多
+│   ├── Dockerfile.router
+│   ├── Dockerfile.code_gen
+│   └── Dockerfile.code_exec
+└── k8s/                        # K8s部署配置文件
+    ├── router-deployment.yaml
+    ├── code-gen-deployment.yaml
+    └── code-exec-deployment.yaml
+</code></pre>
+<p>然后分别编写三个Dockerfile：<br />
+第一个是<code>Dockerfile.router</code>，用python:3.10-slim轻量基础镜像，只装基础依赖和Router需要的依赖，最终镜像大小控制在500M以内：</p>
+<pre><code class="language-dockerfile">FROM python:3.10-slim
+WORKDIR /app
+# 先装依赖，利用Docker缓存，代码修改不用重新装依赖
+COPY requirements/base.txt requirements/router.txt ./requirements/
+RUN pip install --no-cache-dir -r requirements/base.txt -r requirements/router.txt \
+    &amp;&amp; pip cache purge
+# 拷贝代码
+COPY agents/ ./agents/
+COPY common/ ./common/
+COPY server/run_router.py ./server/
+# 非root用户运行，提升安全性
+RUN useradd -m appuser &amp;&amp; chown -R appuser /app
+USER appuser
+EXPOSE 8000
+CMD [&quot;uvicorn&quot;, &quot;server.run_router:app&quot;, &quot;--host&quot;, &quot;0.0.0.0&quot;, &quot;--port&quot;, &quot;8000&quot;]
+</code></pre>
+<p>第二个是<code>Dockerfile.code_gen</code>，用NVIDIA官方的CUDA基础镜像，只装CodeGen需要的GPU依赖，最终镜像大小控制在4G左右（比全量12G小很多）：</p>
+<pre><code class="language-dockerfile">FROM nvidia/cuda:12.1.1-runtime-ubuntu22.04
+# 安装Python，清理apt缓存减小镜像体积
+RUN apt-get update &amp;&amp; apt-get install -y --no-install-recommends python3-pip python3-dev \
+    &amp;&amp; rm -rf /var/lib/apt/lists/* \
+    &amp;&amp; ln -s /usr/bin/python3 /usr/bin/python
+WORKDIR /app
+COPY requirements/base.txt requirements/code_gen.txt ./requirements/
+# 安装PyTorch和vLLM时指定CUDA版本，避免装CPU版本
+RUN pip3 install --no-cache-dir torch==2.3.1 --index-url https://download.pytorch.org/whl/cu121 \
+    &amp;&amp; pip3 install --no-cache-dir -r requirements/base.txt -r requirements/code_gen.txt \
+    &amp;&amp; pip3 cache purge
+COPY agents/ ./agents/
+COPY common/ ./common/
+COPY server/run_code_gen.py ./server/
+RUN useradd -m appuser &amp;&amp; chown -R appuser /app
+USER appuser
+EXPOSE 8000
+CMD [&quot;uvicorn&quot;, &quot;server.run_code_gen:app&quot;, &quot;--host&quot;, &quot;0.0.0.0&quot;, &quot;--port&quot;, &quot;8000&quot;]
+</code></pre>
+<p>第三个是<code>Dockerfile.code_exec</code>，用CUDA基础镜像，装数据科学依赖，镜像大小控制在2G左右：</p>
+<pre><code class="language-dockerfile">FROM nvidia/cuda:12.1.1-runtime-ubuntu22.04
+RUN apt-get update &amp;&amp; apt-get install -y --no-install-recommends python3-pip python3-dev \
+    &amp;&amp; rm -rf /var/lib/apt/lists/* \
+    &amp;&amp; ln -s /usr/bin/python3 /usr/bin/python
+WORKDIR /app
+COPY requirements/base.txt requirements/code_exec.txt ./requirements/
+RUN pip3 install --no-cache-dir -r requirements/base.txt -r requirements/code_exec.txt \
+    &amp;&amp; pip3 cache purge
+COPY agents/ ./agents/
+COPY common/ ./common/
+COPY server/run_code_exec.py ./server/
+# 代码执行节点有安全风险，用低权限用户运行，禁止访问宿主机敏感目录
+RUN useradd -m appuser &amp;&amp; chown -R appuser /app &amp;&amp; mkdir /tmp/sandbox &amp;&amp; chown appuser /tmp/sandbox
+USER appuser
+WORKDIR /tmp/sandbox
+EXPOSE 8000
+CMD [&quot;uvicorn&quot;, &quot;server.run_code_exec:app&quot;, &quot;--host&quot;, &quot;0.0.0.0&quot;, &quot;--port&quot;, &quot;8000&quot;]
+</code></pre>
+<p>接下来是CI/CD构建流程，在GitHub Actions或者GitLab CI里用<code>-f</code>参数分别指定Dockerfile构建，打标签推送到私有镜像仓库：</p>
+<pre><code class="language-bash"># 构建Router镜像
+docker build -f docker/Dockerfile.router -t registry.example.com/data-agent/router:v1 .
+docker push registry.example.com/data-agent/router:v1
+# 构建CodeGen镜像
+docker build -f docker/Dockerfile.code_gen -t registry.example.com/data-agent/code-gen:v1 .
+docker push registry.example.com/data-agent/code-gen:v1
+# 构建CodeExec镜像
+docker build -f docker/Dockerfile.code_exec -t registry.example.com/data-agent/code-exec:v1 .
+docker push registry.example.com/data-agent/code-exec:v1
+</code></pre>
+<p>最后是K8s部署配置，给不同节点配置对应的资源限制和节点亲和性，Router节点只调度到CPU节点，CodeGen和CodeExec调度到GPU节点：<br />
+Router的Deployment配置片段：</p>
+<pre><code class="language-yaml">containers:
+- name: router
+  image: registry.example.com/data-agent/router:v1
+  resources:
+    requests:
+      cpu: &quot;250m&quot;
+      memory: &quot;512Mi&quot;
+    limits:
+      cpu: &quot;1&quot;
+      memory: &quot;1Gi&quot;
+  # 节点亲和性：只调度到没有GPU标签的CPU节点
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+        - matchExpressions:
+          - key: nvidia.com/gpu
+            operator: DoesNotExist
+</code></pre>
+<p>CodeGen的Deployment配置片段：</p>
+<pre><code class="language-yaml">containers:
+- name: code-gen
+  image: registry.example.com/data-agent/code-gen:v1
+  resources:
+    requests:
+      nvidia.com/gpu: 1
+      cpu: &quot;4&quot;
+      memory: &quot;16Gi&quot;
+    limits:
+      nvidia.com/gpu: 1
+      cpu: &quot;8&quot;
+      memory: &quot;32Gi&quot;
+  # 节点亲和性：只调度到GPU节点
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+        - matchExpressions:
+          - key: nvidia.com/gpu
+            operator: Exists
+</code></pre>
+<p>这样拆分之后，Router镜像只有500M，扩容时拉镜像只需要几秒钟，而且不会占用GPU资源；GPU节点只跑需要GPU的重型节点，资源利用率提升至少2倍。</p>
+<p><strong>▎关键细节 &amp; 踩坑点</strong></p>
+<ul>
+<li>依赖一定要拆分，不要所有节点都用同一个requirements.txt，否则即使Dockerfile分开，还是会装全量依赖，镜像体积下不来。</li>
+<li>Docker构建时一定要先拷贝requirements文件再拷贝代码，利用Docker的层缓存，否则每次改一行代码都要重新装所有依赖，构建速度极慢。</li>
+<li>一定要清理apt和pip的缓存，不然镜像会多出来好几个G的无用缓存文件。</li>
+<li>CodeExec节点绝对不能用root用户运行，而且要把工作目录设置在临时沙箱目录，防止恶意代码执行时修改容器内的系统文件，最好再加上只读根文件系统的安全配置。</li>
+<li>节点之间调用时要配置服务发现，不要硬编码IP，用K8s的Service名称互相访问，比如CodeGen节点调用CodeExec时直接访问<code>http://code-exec-service:8000/execute</code>即可。</li>
+</ul>
+<p><strong>▎可扩展优化</strong></p>
+<ul>
+<li>可以给镜像做多架构构建，支持arm64和amd64架构，方便在不同的服务器上运行。</li>
+<li>可以用distroless基础镜像替代slim镜像，进一步缩小Router镜像体积，减少攻击面，distroless镜像里只有Python和依赖，没有shell等多余工具，镜像可以做到100M以内。</li>
+<li>可以在CI流程里加镜像安全扫描，用Trivy扫描镜像里的漏洞，尤其是带CUDA的重型镜像，经常有高危系统漏洞。</li>
+<li>可以给CodeGen和CodeExec节点配置GPU共享，比如用NVIDIA MPS把一张GPU分给多个Pod，提升GPU利用率，毕竟CodeGen不是时刻都在占满GPU。</li>
+<li>后续如果节点更多，可以把公共代码抽成基础镜像，比如三个节点都需要的common模块、基础依赖打包成一个base镜像，其他Dockerfile直接FROM这个base镜像，进一步减少重复构建。</li>
+</ul>
+<hr />
+<h3>🛠 应用题 · Q4 · 排障优化题</h3>
+<blockquote>
+<p><strong>题型</strong></p>
+<p><small>排障优化题</small></p>
+<p><strong>场景标签</strong></p>
+<p><small><code>大模型本地部署</code> <code>显存不足</code> <code>推理性能优化</code> <code>成本优化</code></small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>某传统制造企业准备本地部署一套大模型支撑内部的设备维修知识库问答、工艺文档生成两个场景，初期采购了2张RTX 4090D（单卡24G显存，总共48G），部署了Qwen2.5-32B的FP16版本，用vLLM启动时直接OOM（显存不足），根本跑不起来。后来团队换成了INT4量化版本，模型加载成功了，但是一到上班时间100多个工程师同时用的时候，响应特别慢，首字延迟要10秒以上，有时候还会超时，而且经常出现显存溢出崩溃。运维团队算了下，如果换成2张H200要多花50多万，预算批不下来。请你帮团队排查现有问题，在不增加硬件采购成本的前提下，给出完整的优化方案，把首字延迟降到2秒以内，支撑100人并发使用。</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎解题思路</strong></p>
+<ol>
+<li>第一步先定位问题的分层原因：首先是模型选型和量化策略不对，32B FP16需要64G显存，2张24G卡根本装不下；其次是显存占用没有优化，KV Cache占了大量显存导致并发上不去；第三是没有做请求层面的优化，重复请求浪费算力；第四是推理框架参数没调优，GPU利用率低。</li>
+<li>第二步先从模型层优化，选择合适的量化版本，在精度损失可接受的前提下把模型显存占用降到最低。</li>
+<li>第三步从推理框架层优化，开启vLLM的PagedAttention、动态批处理等特性，优化KV Cache的显存分配。</li>
+<li>第四步从网关层优化，加语义缓存、请求限流，减少无效的GPU计算。</li>
+<li>第五步从业务层做路由，把简单请求分流到小模型，复杂请求才用32B模型，进一步降低负载。</li>
+<li>最后做压测验证，确保在现有硬件上达到性能要求。</li>
+</ol>
+<p><strong>▎详细方案</strong></p>
+<p>首先排查清楚当前显存的占用构成：Qwen2.5-32B FP16版本的模型权重本身就需要32B×16bit/8=64G显存，2张24G卡总共只有48G显存，不量化肯定OOM，这是第一层问题。换成普通INT4量化后，模型权重大概占18G左右，看起来剩下30G显存，但实际上推理时KV Cache还要占显存：如果上下文长度是8K，每个并发请求的KV Cache大概要占1-2G显存，30G显存最多只能支持15-20个并发，100个人同时用的时候，KV Cache占满显存就会OOM，而且请求排队导致首字延迟极高，这是第二层问题。<br />
+在不增加硬件的前提下，分四层做优化：<br />
+第一层是<strong>模型与量化优化</strong>，不要用普通的INT4量化，换成AWQ或者GPTQ量化的Qwen2.5-32B-Instruct版本，而且优先选4bit 128g的量化版本，模型权重大概只占16-17G显存，比普通INT4精度更高，显存占用还略小。注意不要用GGUF格式的量化模型，vLLM对AWQ/GPTQ的优化更好，推理速度更快。另外，把模型的最大上下文长度从默认的32K改成8K，因为内部知识库问答和工艺文档生成长度基本不会超过4K，8K足够用，上下文长度砍到1/4，KV Cache的单请求显存占用直接降到原来的1/4。<br />
+第二层是<strong>vLLM框架参数调优</strong>，启动时必须加这几个关键参数：<br />
+- 开启<code>--quantization awq</code>，指定用AWQ量化内核，比默认量化推理速度快30%以上；<br />
+- 设置<code>--gpu-memory-utilization 0.9</code>，默认是0.9，不要设太高，留10%的显存给临时计算缓冲，避免OOM；<br />
+- 开启<code>--enable-prefix-caching</code>，也就是自动前缀缓存，因为知识库问答场景下，很多请求的System Prompt（比如“你是企业的维修助手，基于以下上下文回答”）和RAG召回的公共前缀是一样的，开启后这些公共前缀的KV Cache可以全局复用，能省30%-50%的KV Cache显存；<br />
+- 设置<code>--max-num-seqs 64</code>，也就是最大并发序列数设为64，不要设太高，避免显存过载，配合动态批处理，64个并发足够支撑100个用户使用（因为不是所有人都同时发请求）；<br />
+- 设置<code>--max-model-len 8192</code>，强制限制最大上下文长度为8K，避免用户输入超长文本把显存占满；<br />
+- 张量并行参数<code>--tensor-parallel-size 2</code>，把模型拆分到2张4090上，充分利用两张卡的算力和显存。<br />
+这一层优化完，KV Cache的可用显存大概能有25G左右，单请求KV Cache按8K上下文算大概占300M，25G可以支持80个左右的并发，比之前的15个提升5倍。<br />
+第三层是<strong>网关层优化</strong>，在vLLM前面加一层LLM网关（比如用开源的LiteLLM或者OneAPI），做两个核心优化：<br />
+- 部署语义缓存（GPTCache），把之前回答过的问题做向量存储，当新问题和缓存里的问题相似度超过0.95时，直接返回缓存结果，完全不经过GPU。内部知识库场景下，至少40%的问题是重复的（比如“车床E03故障怎么处理”这类常见问题），这部分请求直接毫秒级返回，能省一半的GPU算力；<br />
+- 加简单的请求排队和限流，当并发数超过vLLM的最大处理能力时，请求在网关层排队，不要一下子全堆到vLLM里导致OOM，排队超时的请求返回“当前使用人数较多，请稍后再试”，比服务崩溃好。<br />
+第四层是<strong>业务层模型分流</strong>，不要所有请求都走32B大模型，在网关前面加一个轻量级的意图路由器，用一个跑在CPU上的7B量化模型（比如Qwen2.5-7B INT4，只占4G显存，可以跑在服务器剩下的CPU内存里，不占GPU）做分类：<br />
+- 简单的FAQ类问题（比如“请假流程是什么”“打印机怎么连”）直接用7B模型回答，不需要走32B模型；<br />
+- 复杂的维修问题、工艺文档生成才走32B大模型。<br />
+根据内部场景的统计，大概60%的请求都是简单FAQ，分流之后32B模型的负载直接降到原来的40%，剩下的并发量完全足够支撑。<br />
+这一套优化下来，模型权重占17G，KV Cache可用25G，语义缓存+模型分流挡住60%的请求，实际到32B模型的并发只有20左右，首字延迟能降到1-2秒，完全能支撑100人同时使用，不需要加任何硬件。</p>
+<p><strong>▎关键细节 &amp; 踩坑点</strong></p>
+<ul>
+<li>不要为了省显存用太激进的量化（比如3bit、2bit），精度损失会非常明显，尤其是工艺文档生成这类需要准确输出数字、参数的场景，AWQ 4bit是精度和显存的最佳平衡点，精度损失在1%以内，业务上完全感知不到。</li>
+<li>一定要开启前缀缓存，RAG场景下每个请求都有很长的System Prompt和召回的上下文，前缀复用的收益极高，很多人部署vLLM时忘了开这个参数，白白浪费大量显存。</li>
+<li>不要把gpu-memory-utilization设成1.0，vLLM运行时会有临时的显存碎片和计算缓冲，设成0.9-0.95最合适，设1.0很容易在高并发时OOM。</li>
+<li>语义缓存一定要设置合理的相似度阈值，不要为了命中率把阈值设太低，否则会出现答非所问的情况，比如“车床E03故障”和“铣床E03故障”相似度很高，但答案完全不一样，阈值设0.95以上比较安全，而且要加缓存过期时间，知识库更新时自动清空旧缓存。</li>
+<li>模型分流时一定要做准确率校验，确保7B模型能覆盖所有简单FAQ，答不上来的自动 fallback 到32B模型，不要出现简单问题答错的情况。</li>
+</ul>
+<p><strong>▎可扩展优化</strong></p>
+<ul>
+<li>可以开启vLLM的Chunked Prefill功能，把长上下文的Prefill阶段拆分成多个Chunk，和Decode阶段的请求一起批处理，能进一步降低首字延迟，尤其是长上下文场景下，TTFT能再降30%左右。</li>
+<li>可以做请求的动态批处理优先级调整，比如把短问题（比如故障查询）的优先级设高，长文档生成的优先级设低，让短请求优先返回，提升用户体验，避免短请求被长请求堵在后面。</li>
+<li>后续如果预算充足，可以把其中一张4090换成更大显存的卡（比如RTX 6000 Ada 48G），单卡就能放下32B AWQ模型，另一张卡专门跑7B分流模型和Embedding模型，性能还能再提升一倍。</li>
+<li>可以加监控面板，实时监控GPU利用率、KV Cache使用率、请求排队长度、缓存命中率，根据监控数据动态调整max-num-seqs等参数，找到最优配置。</li>
+</ul>
+<hr />
+<h3>🛠 应用题 · Q5 · 综合落地题</h3>
+<blockquote>
+<p><strong>题型</strong></p>
+<p><small>综合落地题</small></p>
+<p><strong>场景标签</strong></p>
+<p>&lt;</p>
+</blockquote>
+<hr />
+<blockquote>
+<p>💪 <strong>复习建议</strong>：概念题重在「能讲清楚原理」；应用题重在「能落地、能排坑」。<br />
+建议先闭卷作答，再对照参考答案查漏补缺。</p>
+</blockquote></div>
+    </div>
+
+    <div class="footer">保持饥饿，保持战斗力 · Agent Sniper 自动生成</div>
+</body>
+</html>
