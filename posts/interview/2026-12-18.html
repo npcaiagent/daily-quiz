@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💡 每日面试题 (2026-12-18)</title>
+    <style>
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background-color: #f5f7f9;
+        color: #333;
+        padding: 15px;
+        margin: 0;
+        line-height: 1.7;
+    }
+    .card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 15px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    h1 {
+        color: #1f2329;
+        font-size: 20px;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    h2 {
+        color: #07c160;
+        font-size: 17px;
+        margin-top: 0;
+        border-bottom: 2px solid #f0f0f0;
+        padding-bottom: 8px;
+    }
+    h3 { color: #1f2329; font-size: 16px; margin-top: 18px; }
+    blockquote {
+        margin: 10px 0;
+        padding: 8px 12px;
+        background: #f8f9fa;
+        border-left: 3px solid #07c160;
+        color: #666;
+        font-size: 13px;
+    }
+    small { font-size: 12px; color: #888; }
+    pre {
+        background: #272822;
+        color: #f8f8f2;
+        padding: 12px;
+        border-radius: 8px;
+        overflow-x: auto;
+        font-size: 13px;
+    }
+    code {
+        background: #f0f0f0;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 13px;
+    }
+    pre code { background: transparent; padding: 0; }
+    .content a,
+    a.article-link {
+        color: #576b95;
+        text-decoration: underline;
+        word-break: break-all;
+        cursor: pointer;
+        -webkit-tap-highlight-color: rgba(87, 107, 149, 0.2);
+    }
+    ul, ol { padding-left: 20px; }
+    hr { border: none; border-top: 1px dashed #e5e5e5; margin: 20px 0; }
+    .placeholder { color: #999; font-style: italic; }
+    .footer {
+        text-align: center;
+        font-size: 12px;
+        color: #999;
+        margin-top: 30px;
+        padding-bottom: 20px;
+    }
+    .home-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        color: #576b95;
+        font-size: 14px;
+        text-decoration: none;
+    }
+    .meta {
+        text-align: center;
+        font-size: 12px;
+        color: #aaa;
+        margin-bottom: 12px;
+    }
+    .subtitle {
+        font-size: 13px;
+        color: #666;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    .archive-section { margin-bottom: 24px; }
+    .archive-section h2 {
+        font-size: 16px;
+        color: #1f2329;
+        border: none;
+        padding: 0;
+        margin-bottom: 12px;
+    }
+    .archive-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    .archive-list li {
+        background: #fff;
+        padding: 15px;
+        margin-bottom: 10px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    }
+    .archive-list li a {
+        color: #1f2329;
+        font-weight: 500;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        text-decoration: none;
+    }
+    .archive-list li span {
+        color: #999;
+        font-size: 12px;
+        font-weight: normal;
+    }
+</style>
+</head>
+<body>
+    <a class="home-link" href="../../index.html">← 返回历史归档</a>
+    <h1>💡 每日面试题 (2026-12-18)</h1>
+    <div class="meta">更新于 2026-12-18 11:06</div>
+
+    <div class="card">
+        <h2>💡 随时备战 · 每日面试题</h2>
+        <div class="content"><h2>📚 今日面试备战 · 概念 + 应用</h2>
+<blockquote>
+<p>📅 题量：<strong>10 道概念题</strong> + <strong>5 道应用题</strong><br />
+🎯 今日知识点：RAG · Agent · LangGraph · 微调 · Milvus · PostgreSQL<br />
+🔄 知识片段：#8, #9, #10（自动轮换，避免重复）</p>
+</blockquote>
+<hr />
+<h1>一、概念题（10 道）</h1>
+<h3>📌 概念题 · Q1</h3>
+<blockquote>
+<p><strong>考点标签</strong></p>
+<p><small><code>阿里云Agent部署选型</code> · 难度：⭐⭐</small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>在阿里云部署生产级AI Agent系统时，FC（函数计算）、SAE（微服务应用引擎）、ACK Serverless三类Serverless方案的核心定位差异是什么？分别适合什么Agent场景？</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎一句话结论</strong></p>
+<p><strong>三类方案按“抽象层级从高到低、灵活性从低到高”形成梯度选型：FC适合单任务工具沙箱、SAE适合快速上线容器化Agent应用、ACK Serverless适合复杂Multi-Agent系统，没有绝对优劣，只有场景匹配度差异。</strong></p>
+<p><strong>▎核心原理</strong></p>
+<ul>
+<li>FC是Function as a Service：只负责运行单段代码，触发才执行，完全无需关心容器和网络，支持缩容到0</li>
+<li>SAE是App as a Service：介于FC和K8s之间，支持直接上传Docker镜像自动伸缩，无需掌握K8s复杂YAML语法</li>
+<li>ACK Serverless是Container as a Service：提供完整K8s API能力，底层无服务器节点，兼容Helm、Kubectl等标准K8s生态工具</li>
+</ul>
+<p><strong>▎深入解释</strong></p>
+<p>这三类方案本质是云厂商把基础设施运维的复杂度逐层封装，开发者可以根据自己对架构掌控力的需求做选择：如果只是需要给Agent配一个用完即毁的代码执行沙箱，比如解析PDF、处理图片的单任务工具，用FC最划算，不用的时候完全不占资源，GPU开销最低；如果只是想快速上线一个基于Dify/Coze打包的Agent对话前端，不想学K8s那套复杂的概念，直接把镜像丢给SAE就能跑，自动伸缩足够应对中小流量；但如果要搭复杂的Multi-Agent协同平台，需要用到LangGraph调度、ECI动态安全沙箱、长连接、NAS有状态存储、微服务治理这些能力，就必须上ACK Serverless，既能保留K8s的强大编排能力，又不用自己养服务器节点。</p>
+<p><strong>▎面试加分点</strong></p>
+<ul>
+<li>主动提到选型核心矛盾是“运维复杂度”和“架构灵活性”的trade-off：越上层的服务运维越简单，但能做的定制化越少</li>
+<li>提到FC作为Agent工具端的核心价值是安全隔离：代码执行环境用完即毁，避免Agent生成恶意代码影响主服务</li>
+</ul>
+<p><strong>▎常见误区</strong></p>
+<ul>
+<li>误区：觉得Serverless都一样，随便选哪个都行。实际上FC跑不了长连接服务，SAE做不了复杂的K8s调度，选错了会导致后期架构重构成本极高</li>
+<li>误区：觉得ACK Serverless需要养节点。实际上它是完全Serverless的容器服务，底层没有用户需要维护的ECS节点，按实际运行的容器资源计费</li>
+</ul>
+<hr />
+<h3>📌 概念题 · Q2</h3>
+<blockquote>
+<p><strong>考点标签</strong></p>
+<p><small><code>PostgreSQL Agent存储</code> · 难度：⭐⭐⭐</small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>很多AI Agent团队选择用PostgreSQL同时承担记忆库、知识库、状态账本三类核心存储职责，而不是单独部署MongoDB、Milvus、Redis等专用组件，这种“一库多用”架构的核心设计逻辑是什么？有什么适用边界？</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎一句话结论</strong></p>
+<p><strong>PostgreSQL通过“传统SQL列存结构化骨架+JSONB存半结构化动态数据+pgvector存向量+事务锁保证并发一致性”的组合能力，在中小规模Agent场景下用一套数据库满足三类存储需求，本质是用架构简洁性换低运维成本和低数据同步延迟。</strong></p>
+<p><strong>▎核心原理</strong></p>
+<ul>
+<li>结构化数据用普通SQL列存储：聊天记录的发送人、时间、业务ID等固定字段，查询性能最高最稳定</li>
+<li>半结构化动态数据用JSONB类型存储：对话上下文、临时变量、用户标签等频繁变动、不适合频繁改表结构的字段，配合GIN倒排索引实现内部Key-Value的秒级查询</li>
+<li>向量数据用pgvector插件存储：文本Embedding后存入vector字段，配合HNSW索引实现低延迟相似度检索，支持和普通SQL条件混合查询实现Hybrid Search</li>
+<li>并发写用SELECT ... FOR UPDATE悲观锁：多Agent节点同时处理同一条任务时锁行，避免并发覆盖导致数据不一致</li>
+</ul>
+<p><strong>▎深入解释</strong></p>
+<p>传统架构里，开发者往往会给不同数据类型配专用数据库：结构化业务数据用MySQL、半结构对话用MongoDB、向量用Milvus、缓存用Redis，但这种架构在Agent项目早期会带来极高的运维成本，而且数据在多个数据库之间同步会有延迟，很容易出现状态不一致。PostgreSQL的方案相当于把这几个能力做了“内置集成”：比如查“近30天成都地区、和我之前投递过的岗位匹配度最高的招聘需求”，一句SQL就能同时搞定时间地域过滤、JSONB标签匹配、向量相似度排序，不需要跨三个数据库做数据拼接。但这种方案也有边界：当向量规模超过1亿条、QPS超过上千的时候，pgvector的性能会不如专用向量数据库，这时候才需要考虑引入Milvus这类专用组件。</p>
+<p><strong>▎面试加分点</strong></p>
+<ul>
+<li>主动提到GIN索引和普通B树索引的区别：GIN是倒排索引，能索引JSON内部的嵌套字段，而普通索引只能索引整列值</li>
+<li>主动对比HNSW和IVFFlat索引：HNSW基于图结构，查询延迟低、召回率高，适合对响应速度要求高的对话场景，缺点是建索引慢、内存占用高</li>
+<li>提到一库多用的核心收益：减少跨库数据同步的一致性问题，运维成本降低80%，早期团队不需要招专门的DBA维护多套数据库</li>
+</ul>
+<p><strong>▎常见误区</strong></p>
+<ul>
+<li>误区：觉得pgvector性能差，做不了生产环境。实际上百万到千万级向量规模下，配合HNSW索引和足够内存，pgvector的延迟能压到10ms以内，完全满足绝大多数企业内部场景</li>
+<li>误区：觉得JSONB不需要索引。实际上没有GIN索引的JSONB查询是全表扫描，数据量超过10万条就会出现明显卡顿</li>
+</ul>
+<hr />
+<h3>📌 概念题 · Q3</h3>
+<blockquote>
+<p><strong>考点标签</strong></p>
+<p><small><code>LLM输出模式</code> · 难度：⭐⭐</small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>大模型的五种核心输出模式（全量文本、流式SSE、结构化JSON、工具调用、多模态输出）分别解决什么工程问题？国内和国外开发者在输出模式的使用习惯上有什么核心差异？</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎一句话结论</strong></p>
+<p><strong>五种输出模式是大模型适配不同业务场景的“交互接口”，核心差异是“输出确定性”和“交互实时性”的权衡：国内开发者更偏向流式体验+平台化工具集成快速落地，国外开发者更偏向底层结构化确定性+原生多模态能力演进。</strong></p>
+<p><strong>▎核心原理</strong></p>
+<ul>
+<li>全量文本输出：基于标准HTTP请求，等所有Token计算完成后一次性返回，开发简单但首字延迟高，适合后台批处理</li>
+<li>流式输出（SSE）：基于Server-Sent Events协议，每生成几个Token就推送到前端，首字延迟极低，适合C端对话场景</li>
+<li>结构化输出：通过JSON Schema从模型采样层限制输出格式，保证100%可被程序解析，适合前后端对接和多Agent通信</li>
+<li>工具调用（Function Calling）：模型不直接返回答案，而是返回要调用的工具名称和参数，是Agent获得外部行动力的核心</li>
+<li>多模态输出：模型直接原生输出语音、图像、可运行代码等非文本内容，实现端到端多模态交互</li>
+</ul>
+<p><strong>▎深入解释</strong></p>
+<p>这五种模式不是技术上的高低之分，而是工程上的场景适配：后台批量生成报告不需要实时交互，用全量输出最简单；C端聊天如果让用户等10秒才出第一个字，体验会极差，必须用SSE流式；多Agent之间传数据如果输出格式不对，整个流程会直接崩溃，必须用结构化输出做硬约束；Agent要查天气、查数据库就必须用工具调用模式；而语音对话、AI生成图表这类场景就需要多模态输出能力。国内外的使用习惯差异本质是落地路径的不同：国内C端用户对“秒开”“打字机效果”的体验要求极高，所以流式输出是标配，而且大多数开发者习惯用Dify/Coze这类低代码平台可视化配置工具调用，不需要手写多轮逻辑；国外工程界更倾向于把大模型当成稳定的微服务API，追求100%格式正确的结构化输出，而且更偏向用LangGraph硬编码Agent拓扑，同时在原生多模态（比如端到端语音、代码画布）上走得更靠前。</p>
+<p><strong>▎面试加分点</strong></p>
+<ul>
+<li>主动提到SSE和WebSocket的区别：SSE是服务端到客户端的单向传输，比WebSocket更轻量，专门适合大模型流式输出场景，不需要双向通信</li>
+<li>提到结构化输出的两层实现：Prompt约束是软约束容易幻觉，API层的JSON Schema/Strict Mode是硬约束，从模型采样阶段就禁止不符合格式的Token生成，可靠性接近100%</li>
+</ul>
+<p><strong>▎常见误区</strong></p>
+<ul>
+<li>误区：觉得流式输出必须用WebSocket。实际上SSE是大模型流式输出的主流方案，实现更简单、兼容性更好，只有需要双向实时交互（比如语音打断）的场景才需要WebSocket</li>
+<li>误区：觉得结构化输出只要在Prompt里写“请返回JSON”就够了。实际上纯Prompt约束有5%~10%的概率输出多余文本或格式错误，生产环境必须配合后端Pydantic校验或模型原生JSON Mode做兜底</li>
+</ul>
+<hr />
+<h3>📌 概念题 · Q4</h3>
+<blockquote>
+<p><strong>考点标签</strong></p>
+<p><small><code>Milvus部署选型</code> · 难度：⭐⭐⭐</small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>针对3000人规模企业、文件总量不超过1万份的内部知识库场景，为什么Milvus Standalone单机版是最优选择，而分布式集群版属于过度设计？生产环境部署单机版时必须做哪些高可用兜底？</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎一句话结论</strong></p>
+<p><strong>3000人企业1万份文件的场景下，向量总量仅百万级、峰值QPS不足50，Milvus单机版性能冗余度超过99%，分布式集群版的K8s、Pulsar等依赖会带来数倍的运维成本，投入产出比极低。</strong></p>
+<p><strong>▎核心原理</strong></p>
+<ul>
+<li>数据量估算：1万份文件平均每份切100个Chunk，总向量量在100万~200万条，即使是1536维向量建立HNSW索引，内存占用仅几GB到十几GB，单机版支持的上限是1亿条向量，性能冗余极大</li>
+<li>并发量估算：3000人企业内部系统按10%活跃率、5%同时请求算，峰值QPS仅15~50，单机版在普通CPU服务器上就能跑出几百上千QPS，完全满足需求</li>
+<li>分布式版的额外成本：需要部署K8s集群、etcd、Pulsar消息队列、MinIO对象存储等一整套微服务组件，运维复杂度提升10倍以上，对团队DevOps能力要求极高</li>
+</ul>
+<p><strong>▎深入解释</strong></p>
+<p>很多团队在做技术选型时容易陷入“越先进、越分布式就越好”的误区，觉得集群版更稳定、性能更好，但实际上分布式架构的复杂度是有成本的：为了支撑1%场景下的高可用，要付出10倍的运维人力和服务器成本。对于绝大多数中小企业的内部知识库场景，单机版Milvus用Docker Compose一键就能拉起，只需要一台8核32G、配NVMe SSD的普通Linux虚拟机，就能把检索延迟压到10ms以内。但用单机版不代表可以裸奔，生产环境必须做三个兜底：第一是数据持久化，把Docker里Milvus、etcd、MinIO的目录挂载到宿主机云盘，不要把数据存在容器内部；第二是备份，开启每日云盘自动快照，配合Milvus Backup工具定时备份到NAS；第三是降级逃生通道，在应用层加开关，万一Milvus挂了自动切换到PostgreSQL/MySQL的全文检索，保证业务不中断。</p>
+<p><strong>▎面试加分点</strong></p>
+<ul>
+<li>主动给出硬件配置的量化依据：32G内存是为了让整个HNSW索引完全载入内存，避免磁盘IO导致检索延迟升高；必须用NVMe SSD是因为Milvus频繁读写索引文件，机械硬盘的IOPS会成为瓶颈</li>
+<li>提到单机版的架构本质：Standalone版只是把分布式版的Proxy、Coordinator、Worker等所有组件打包在同一个Docker镜像里运行，核心引擎和分布式版完全一致，不是“功能阉割版”</li>
+</ul>
+<p><strong>▎常见误区</strong></p>
+<ul>
+<li>误区：觉得单机版没有高可用，不能上生产。实际上配合云盘快照、定时备份、应用层降级，单机版的可用性完全能满足企业内部系统99.9%的要求，比复杂的分布式集群因为配置错误出故障的概率还低</li>
+<li>误区：觉得向量数据量大就必须上分布式。实际上单机版Milvus能轻松支撑1亿条向量，足够覆盖90%以上的中小企业场景，只有互联网级百亿向量、上万QPS的场景才需要分布式集群</li>
+</ul>
+<hr />
+<h3>📌 概念题 · Q5</h3>
+<blockquote>
+<p><strong>考点标签</strong></p>
+<p><small><code>Agent数据库操作安全</code> · 难度：⭐⭐</small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>当AI Agent被授予直接操作业务数据库的能力时（比如Text2SQL场景），必须遵守哪三条核心安全原则？如果不做防护会导致什么生产级风险？</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎一句话结论</strong></p>
+<p><strong>Agent操作数据库必须遵循“读权限宽松、写权限人工确认、执行环境沙箱隔离”三大原则，本质是在“能力灵活性”和“操作安全性”之间做平衡，避免大模型幻觉导致不可逆的数据损失。</strong></p>
+<p><strong>▎核心原理</strong></p>
+<ul>
+<li>读操作可以有条件放行：允许Agent执行SELECT类查询语句，但要限制查询范围、禁止全表扫描、做SQL注入拦截，避免拖库或数据库性能被打挂</li>
+<li>增删改操作必须经过人类反馈确认：所有INSERT/UPDATE/DELETE类的写操作，不能让Agent直接执行，必须先把SQL和影响范围展示给人工审核，确认后才能提交</li>
+<li>执行环境必须做沙箱隔离：给Agent分配的数据库账号要遵循最小权限原则，Agent运行代码的环境要和生产数据库网络隔离，禁止Agent直接接触生产库的高权限账号</li>
+</ul>
+<p><strong>▎深入解释</strong></p>
+<p>大模型本质是概率生成模型，哪怕准确率做到99%，只要有1%的概率生成错误SQL，在生产环境就是致命的：比如Agent本来要查“本月入职的员工数”，结果幻觉生成了<code>DELETE FROM user</code>或者不带WHERE条件的UPDATE语句，会直接把整个业务表的数据清空；如果Agent有代码执行能力，甚至可能通过SQL注入拿到服务器权限，或者生成死循环查询把数据库CPU打满导致整个业务瘫痪。所以工程上绝对不能把Agent当成可信的系统用户，必须把它当成“能力很强但偶尔会犯糊涂的实习生”：查资料可以随便查，但要改数据、删数据必须经过领导签字确认，而且给它的操作账号只能访问必要的表，不能给删表、改表结构的权限，所有操作都要留审计日志。</p>
+<p><strong>▎面试加分点</strong></p>
+<ul>
+<li>主动提到SQL权限的最小粒度控制：给Agent的数据库账号只授予必要表的SELECT权限，绝对不能给DROP、ALTER、TRUNCATE等高风险权限，甚至可以给SELECT加行级权限控制，只能查询允许访问的数据范围</li>
+<li>提到SQL审计机制：所有Agent生成的SQL都要记录日志，包括执行时间、影响行数、操作人，出现问题可以快速追溯</li>
+</ul>
+<p><strong>▎常见误区</strong></p>
+<ul>
+<li>误区：觉得大模型生成的SQL准确率很高，可以直接执行。实际上哪怕是GPT-4o，在复杂业务场景下生成错误SQL的概率也有5%以上，没有人工确认的写操作相当于定时炸弹</li>
+<li>误区：觉得只要做了Prompt约束就能防止恶意SQL。Prompt是软约束，大模型完全可能被提示词注入绕过，必须在数据库权限层、网络层做硬隔离</li>
+</ul>
+<hr />
+<h3>📌 概念题 · Q6</h3>
+<blockquote>
+<p><strong>考点标签</strong></p>
+<p><small><code>Linux Agent运维</code> · 难度：⭐⭐</small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>对于AI Agent开发者来说，Linux环境的核心价值不是敲命令，而是保障Agent服务稳定、安全、高效运行的生产底座。请结合Agent场景说明Systemd、Tmux、Docker、CUDA_VISIBLE_DEVICES四个工具分别解决什么核心问题？</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎一句话结论</strong></p>
+<p><strong>四个工具分别对应Agent生产落地的四大核心需求：Systemd解决服务高可用问题、Tmux解决长任务后台运行问题、Docker解决代码执行安全隔离问题、CUDA_VISIBLE_DEVICES解决GPU资源调度问题，是Agent开发者必须掌握的Linux“四大件”。</strong></p>
+<p><strong>▎核心原理</strong></p>
+<ul>
+<li>Systemd是Linux系统的服务管理器：可以把Agent配置成系统服务，实现开机自启、崩溃后0.1秒自动重启，保证服务24小时不中断</li>
+<li>Tmux是终端会话管理器：可以在服务器上创建独立的持久化会话，即使本地SSH断开、电脑关机，会话里运行的Agent任务也不会中断，重新连接后可以恢复现场</li>
+<li>Docker是容器隔离工具：可以给Agent的代码执行环境创建独立的沙箱，限制文件系统、网络、CPU/内存资源，防止Agent幻觉执行<code>rm -rf /</code>这类恶意命令破坏宿主机</li>
+<li>CUDA_VISIBLE_DEVICES是CUDA的环境变量：可以在系统层指定进程能看到的GPU卡号，不需要修改代码就能实现多卡资源隔离，避免多个Agent抢占同一张显卡导致OOM</li>
+</ul>
+<p><strong>▎深入解释</strong></p>
+<p>很多初级开发者做Agent只关注模型效果和Prompt，但是到了生产环境会遇到各种和Linux相关的问题：跑在本地Windows上的Agent，电脑一休眠服务就断了，用户半夜打电话进来根本没人响应；跑几个小时的批量文案生成任务，SSH一断开任务就被杀了；Agent生成的恶意代码把服务器上的重要文件删了；两个Agent项目抢同一张显卡，显存爆了所有服务都挂了。这四个工具就是专门解决这些问题的：比如HR智能语音客服这种7*24小时服务，用Systemd托管后，哪怕网络抖动导致程序崩溃，系统会立刻把服务拉起来，用户只会觉得稍微卡了一下，不会断线；自媒体运营Agent批量生成文案的任务，放在Tmux会话里跑，下班关电脑也不影响，第二天早上就能拿到结果；有Code Interpreter能力的Agent，把代码执行放在Docker容器里，哪怕它在里面删光所有文件也影响不了宿主机；多卡服务器上跑多个Agent项目，用CUDA_VISIBLE_DEVICES给每个项目分配固定显卡，从系统层避免显存抢占。</p>
+<p><strong>▎面试加分点</strong></p>
+<ul>
+<li>主动提到开发和生产环境的工具选择差异：开发调试阶段用Tmux方便快速迭代，生产环境必须用Systemd做服务托管，不能靠Tmux跑生产服务</li>
+<li>提到Docker沙箱的额外限制：启动容器时要使用非root用户、限制内存和CPU上限、禁止挂载宿主机敏感目录，从多维度防止Agent“拆家”</li>
+</ul>
+<p><strong>▎常见误区</strong></p>
+<ul>
+<li>误区：觉得用nohup就能替代Tmux和Systemd。nohup虽然能让进程在后台跑，但没有崩溃自动重启能力，进程挂了不会自动拉起，也不方便管理日志，不适合生产环境</li>
+<li>误区：觉得在代码里指定GPU设备就够了。代码层的指定容易因为依赖冲突失效，用CUDA_VISIBLE_DEVICES在系统层做隔离是最可靠的，哪怕代码里写了要用到所有卡，也看不到被环境变量屏蔽的GPU</li>
+</ul>
+<hr />
+<h3>📌 概念题 · Q7</h3>
+<blockquote>
+<p><strong>考点标签</strong></p>
+<p><small><code>线上故障排查</code> · 难度：⭐⭐⭐</small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>如果线上运行的Agent服务突然出现死锁、显存溢出（OOM）、无响应的问题，标准的排查和恢复流程是什么？每一步分别要解决什么问题？</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎一句话结论</strong></p>
+<p><strong>Agent线上OOM/死锁的排查要遵循“先恢复业务、再定位根因”的原则，按照“查显存→揪进程→看日志→强杀重启”四步走，优先保证服务恢复，再慢慢排查问题根源，不能为了找问题让业务长时间中断。</strong></p>
+<p><strong>▎核心原理</strong></p>
+<ul>
+<li>第一步查显存：用<code>watch -n 1 nvidia-smi</code>实时查看GPU显存占用和利用率，确认是不是并发突增、显存泄漏导致显存被占满</li>
+<li>第二步揪进程：用<code>ps -ef | grep python</code>找到所有Agent相关的Python进程ID，定位哪个进程占用了异常高的CPU/内存</li>
+<li>第三步看日志：用<code>tail -n 100 agent.log</code>看最近的报错日志，或者用<code>grep -i "error" agent.log</code>快速过滤错误信息，定位是大模型API超时、向量库连接失败还是代码逻辑死循环</li>
+<li>第四步强杀重启：如果进程已经僵死，用<code>kill -9 &lt;PID&gt;</code>强行杀死卡死的进程，释放显存和内存资源，然后重新启动服务恢复业务</li>
+</ul>
+<p><strong>▎深入解释</strong></p>
+<p>线上故障排查的第一原则是“MTTR（平均恢复时间）优先”，而不是“根因定位优先”——用户不会关心你为什么出问题，只会关心服务什么时候能用。很多初级开发者遇到故障第一反应是从头到尾翻日志找原因，结果找了半小时服务还没恢复，导致用户投诉。正确的流程是先快速判断故障范围：如果是显存爆了，先找到占显存最高的进程杀掉，把服务拉起来让业务恢复，之后再慢慢查日志看是哪个请求导致的显存泄漏、是不是并发设置太高、有没有大文件Embedding把显存撑爆了。比如HR语音客服遇到高峰期同时进来几十个电话，显存突然被占满OOM，先杀掉卡死的进程重启服务，让后面的用户能正常接入，之后再去调整并发数、加显存或者做请求排队，不要在故障现场死磕根因。</p>
+<p><strong>▎面试加分点</strong></p>
+<ul>
+<li>主动提到故障后的复盘机制：服务恢复后要保留故障现场的日志和监控数据，事后做根因分析，比如给显存使用率加告警阈值，到80%就发告警，提前扩容避免OOM</li>
+<li>提到日志排查的常用技巧：用grep过滤关键字、按时间范围切分日志，不要从头到尾翻几百MB的日志文件，提高排查效率</li>
+</ul>
+<p><strong>▎常见误区</strong></p>
+<ul>
+<li>误区：遇到故障先重启服务器。重启服务器会导致所有服务中断，影响范围比杀单个进程大得多，优先定位到具体的故障进程再处理，不要动不动就重启机器</li>
+<li>误区：觉得OOM都是显存不够。很多时候OOM是因为代码里有显存泄漏，比如生成的Embedding张量没有及时释放，哪怕有再多显存也会慢慢被占满，重启只是临时解决，必须找到泄漏点修复</li>
+</ul>
+<hr />
+<h3>📌 概念题 · Q8</h3>
+<blockquote>
+<p><strong>考点标签</strong></p>
+<p><small><code>API Key安全管理</code> · 难度：⭐⭐</small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>在Linux服务器上部署Agent服务时，为什么绝对不能把大模型API Key、数据库密码这类敏感信息硬编码在代码里？标准的管理方式是什么？</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎一句话结论</strong></p>
+<p><strong>硬编码敏感信息会导致代码提交到Git仓库时泄露密钥，造成巨额财产损失和数据泄露风险，标准做法是用.env文件存储环境变量，在Linux启动时通过export注入，代码里从环境变量读取，实现代码和配置的完全分离。</strong></p>
+<p><strong>▎核心原理</strong></p>
+<ul>
+<li>硬编码的核心风险：密钥会随着代码提交到Git仓库（哪怕是私有仓库），一旦仓库权限泄露、或者员工离职带走代码，攻击者可以直接盗用API Key刷大模型接口，或者直接登录数据库拖走所有数据</li>
+<li>环境变量注入的流程：把所有敏感信息存在.env文件里（这个文件要加入.gitignore，绝对不能提交到代码仓库），在Linux启动服务前用<code>export</code>命令把.env里的变量注入到进程环境中</li>
+<li>代码层读取方式：Python代码里通过<code>os.environ.get('OPENAI_API_KEY')</code>读取环境变量，不要写死任何密钥字符串</li>
+</ul>
+<p><strong>▎深入解释</strong></p>
+<p>很多开发者图方便，直接把<code>OPENAI_API_KEY="sk-xxx"</code>写在代码开头，觉得自己的私有仓库很安全，但实际上Git泄露是企业API Key泄露的第一大原因：哪怕你删了提交记录，Git历史里还是会留存之前的密钥；如果有外包人员、实习生参与项目，很容易把代码带出去；甚至很多人不小心把代码传到公开的GitHub仓库，爬虫会在几分钟内抓到密钥并开始盗刷，很多团队都遇到过一晚上被刷几千美元API费用的事故。用环境变量的方式本质是实现“代码和配置分离”：同一份代码在开发、测试、生产环境可以用不同的API Key和数据库地址，不需要修改代码，只需要换环境变量就行，既安全又灵活。如果是更高安全等级的生产环境，还可以把密钥存在云厂商的密钥管理服务（KMS）里，启动时动态拉取，不落盘存储，进一步降低泄露风险。</p>
+<p><strong>▎面试加分点</strong></p>
+<ul>
+<li>主动提到最小权限原则：给不同环境的API Key分配不同的权限，比如测试环境的Key不能访问生产数据，生产环境的Key设置调用额度上限，就算泄露损失也可控</li>
+<li>提到密钥轮转机制：定期更换API Key，不要一个Key用好几年，万一已经泄露了也能把损失降到最低</li>
+</ul>
+<p><strong>▎常见误区</strong></p>
+<ul>
+<li>误区：觉得私有仓库很安全，硬编码没关系。实际上私有仓库的权限管理往往很混乱，离职员工、外包人员都可能有访问权限，泄露风险极高</li>
+<li>误区：把.env文件提交到代码仓库。很多人忘了把.env加入.gitignore，结果把带密钥的.env文件一起提交了，和硬编码没有区别</li>
+</ul>
+<hr />
+<h3>📌 概念题 · Q9</h3>
+<blockquote>
+<p><strong>考点标签</strong></p>
+<p><small><code>Multi-Agent架构设计</code> · 难度：⭐⭐⭐</small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>在设计HR智能客服这类复杂Multi-Agent系统时，为什么不能把多模态识别、意图路由、RAG检索、槽位追问、安全合规所有逻辑都塞在一个巨大的Prompt里？拆分独立Agent节点的核心优势是什么？</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎一句话结论</strong></p>
+<p><strong>单巨型Prompt会导致大模型注意力分散、准确率下降、故障难以排查，按职责拆分为独立Agent节点、用路由Agent做状态流转，是复杂Agent系统落地的唯一可维护方案，本质是软件工程里“单一职责原则”在Agent架构上的体现。</strong></p>
+<p><strong>▎核心原理</strong></p>
+<ul>
+<li>单Prompt的核心缺陷：大模型的上下文注意力是有限的，一个Prompt里塞太多任务会导致“注意力稀释”，比如既要识别图片、又要识别意图、又要检索知识、又要检查合规，很容易出现任务遗漏、幻觉增加，而且Prompt改一个地方可能影响所有任务的效果，根本没法调试</li>
+<li>拆分节点的优势：每个Agent只负责单一职责，比如多模态Agent只做OCR和图片内容识别、路由Agent只做意图分类、RAG Agent只做知识检索、追问Agent只做槽位补全、安全Agent只做内容合规检查，每个节点的Prompt可以单独优化、单独测试</li>
+<li>状态流转机制：用LangGraph这类框架把各个Agent做成独立节点，通过共享全局State传递数据，路由Agent根据当前状态决定下一个要执行的节点，像传球一样在不同Agent之间流转任务</li>
+</ul>
+<p><strong>▎深入解释</strong></p>
+<p>很多初级开发者做Agent喜欢写一个几千字的超级Prompt，让大模型“一次性把所有事都做了”，但这种方案在简单场景下可能能用，一旦业务复杂度上来就会彻底失控：比如员工发了一张医疗发票问能报销多少，单Prompt可能会忘记识别图片里的金额、或者忘记问司龄、或者泄露了其他员工的报销数据，出了问题根本不知道是哪部分逻辑出了错。拆分节点之后，每个节点的输入输出都是明确的：多模态节点输出图片识别结果，路由节点判断是报销咨询就转给RAG节点，RAG节点捞出报销政策，追问节点发现缺司龄参数就反问用户，最后安全节点检查回复有没有敏感信息，整个流程清晰可追溯，哪个节点出问题就优化哪个节点的Prompt，不会牵一发动全身。工程上还要注意区分强管控工具和RAG工具：开证明、查年假这类需要调用业务接口的做成独立工具，而几百个政策咨询不要每个都做工具，统一归到一个hr_knowledge_rag工具里走向量检索，避免工具太多大模型选不过来。</p>
+<p><strong>▎面试加分点</strong></p>
+<ul>
+<li>主动提到槽位填充（Slot Filling）的工程实现：当工具缺少必填参数时，不要直接报错，而是把当前意图挂起在会话State里，等用户回答后把参数拼上再继续流程，实现自然的多轮追问</li>
+<li>提到节点的可测试性：拆分独立节点后，每个节点都可以单独写测试用例，比如给路由Agent准备100条测试Query，统计意图识别准确率，持续迭代优化，而单巨型Prompt根本没法做单元测试</li>
+</ul>
+<p><strong>▎常见误区</strong></p>
+<ul>
+<li>误区：觉得Agent拆得越多越好。实际上节点太多会导致状态流转太复杂、延迟升高，一般5~7个节点是比较合适的规模，职责相近的节点可以合并，不要为了拆分而拆分</li>
+<li>误区：觉得路由Agent必须用大模型。实际上高频、固定的意图可以先用规则匹配（比如关键字“开证明”直接路由到开证明工具），规则匹配不上的再走大模型路由，既能降低成本又能提高准确率</li>
+</ul>
+<hr />
+<h3>📌 概念题 · Q10</h3>
+<blockquote>
+<p><strong>考点标签</strong></p>
+<p><small><code>意图识别工程实践</code> · 难度：⭐⭐⭐</small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>工业界实现Agent意图识别时，为什么普遍采用“规则先行+模型兜底”的并行架构，而不是纯靠大模型做意图分类？槽位追问（Slot Filling）机制的核心实现逻辑是什么？</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎一句话结论</strong></p>
+<p><strong>“规则+模型”的混合架构能同时兼顾低成本、高准确率和灵活性：高频固定意图用规则零成本匹配，语义模糊的场景用大模型做语义路由，槽位追问通过会话状态机挂起意图、补全参数后再执行工具，是目前工业界最成熟的意图落地方案。</strong></p>
+<p><strong>▎核心原理</strong></p>
+<ul>
+<li>规则层的作用：对于特定格式、高频指令、关键字明确的请求（比如“开在职证明”“查年假余额”），直接用关键字、正则匹配返回结果，成本为0，准确率100%，不需要调用大模型</li>
+<li>模型层的作用：规则匹配不到的模糊语义请求，再调用大模型做意图识别，基于提前定义好的工具列表（包含工具名、描述、参数要求）返回对应的工具名称，同时要设置兜底工具，所有意图都不命中时走通用闲聊或者人工转接</li>
+<li>槽位填充逻辑：如果识别到对应工具但必填参数不全，不要直接调用工具，而是生成反问话术向用户索要缺失的参数，同时把当前意图挂在会话State里，等用户回复后把参数补全，再重新走意图识别和工具调度流程</li>
+</ul>
+<p><strong>▎深入解释</strong></p>
+<p>纯大模型做意图识别有三个明显的问题：第一是成本高，每一个请求都要调大模型，高频场景下API费用会很高；第二是稳定性差，哪怕是GPT-4也有一定概率把明确的意图分错，比如用户说“我要开证明”，可能会被分到闲聊类；第三是延迟高，规则匹配是毫秒级，大模型调用要几百毫秒，影响用户体验。所以工业界的最佳实践是“规则挡在前面”：能靠规则解决的绝对不调大模型，比如用户输入里有“报销”两个字就直接走RAG报销咨询，有“开证明”就直接走到开证明的流程，剩下的语义模糊的请求再交给大模型处理。槽位追问的核心是“状态机”：比如用户说“帮我开个证明”，识别到需要cert_type参数，就把当前意图<code>apply_employment_certificate</code>挂在会话状态里，反问用户要开在职证明还是收入证明，用户回复“在职证明”后，把参数拼接到之前的上下文里，参数齐全了再调用开证明的接口，整个过程用户感觉是在自然对话，不会觉得是在跟死板的表单打交道。</p>
+<p><strong>▎面试加分点</strong></p>
+<ul>
+<li>主动提到Query重组：用户的问题往往很短、有歧义，意图识别后可以加一个Query改写节点，把上下文信息补充进去，比如用户之前问过“成都的医保怎么交”，后面再问“能报销多少”，就把Query重组为“成都医保报销比例是多少”，提高RAG检索的准确率</li>
+<li>提到工具描述的重要性：大模型路由的准确率高度依赖工具的描述，每个工具的功能、适用场景、参数要求要写得清晰无歧义，避免大模型选错工具</li>
+</ul>
+<p><strong>▎常见误区</strong></p>
+<ul>
+<li>误区：觉得规则系统太low，不够“AI原生”。实际上工业界落地的系统，规则往往能覆盖70%以上的高频请求，是成本最低、可靠性最高的方案，纯靠大模型做意图识别是典型的“过度AI化”</li>
+<li>误区：槽位追问时不保存上下文状态，用户回答参数后重新识别意图，很容易把上下文丢了，比如用户说“在职证明”，系统可能又会反问“您要办什么业务？”，体验极差。</li>
+</ul>
+<hr />
+<h1>二、应用题（5 道 · 分类型）</h1>
+<hr />
+<h3>🛠 应用题 · Q1 · 架构设计</h3>
+<blockquote>
+<p><strong>题型</strong></p>
+<p><small>架构设计</small></p>
+<p><strong>场景标签</strong></p>
+<p><small><code>阿里云部署选型</code> <code>Multi-Agent系统</code> <code>成本与弹性平衡</code></small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>某创业团队要上线一套基于LangGraph自研的多智能体内容营销平台：包含热点爬取节点、文案生成节点、图片生成节点、合规审核节点、定时发布节点，其中图片生成需要调用GPU资源，非工作时间（凌晨0点到早8点）几乎无流量，工作时间峰值QPS约20。团队没有专职K8s运维，但未来1年可能扩展到10个以上的协同Agent，需要支持长连接Webhook回调、NAS共享存储存生成的素材。请结合阿里云Serverless产品矩阵，设计一套生产级部署架构，并说明选型理由、资源规划和成本优化逻辑。</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎解题思路</strong></p>
+<ol>
+<li>第一步：拆解业务负载的分层特性，区分「核心编排层」「无状态工具执行层」「短任务沙箱层」三类不同的资源需求</li>
+<li>第二步：匹配阿里云三类Serverless产品的能力边界，避免过度设计或能力不足</li>
+<li>第三步：针对弹性、成本、运维复杂度三个核心约束做权衡，预留未来扩展空间</li>
+<li>第四步：设计跨产品的网络打通、存储共享、权限管控方案</li>
+</ol>
+<p><strong>▎详细方案</strong></p>
+<p>整体采用「ACK Serverless作为核心编排底座 + SAE托管前端/管理后台 + FC作为工具沙箱」的三层架构，完全不需要管理物理节点：<br />
+1. <strong>核心编排层（ACK Serverless）</strong>：部署LangGraph的状态编排服务、长连接Webhook回调服务、定时任务调度器。因为团队未来要扩展到10个以上Agent，ACK Serverless提供完整的K8s API，可以用Helm部署LangGraph、Argo工作流等云原生组件，支持挂载NAS共享存储统一存放生成的文案、图片素材，ECI弹性容器实例可以做到工作时间自动扩容副本应对20QPS，非工作时间缩容到0，尤其是GPU实例可以配置成按请求弹性创建，用完即释放，避免闲置GPU成本。<br />
+2. <strong>应用接入层（SAE）</strong>：部署用户管理后台、前端Web页面、运营数据看板。这部分不需要复杂的K8s编排，直接把打包好的Dify前端镜像或React镜像传到SAE，自动伸缩、免运维，团队不需要写YAML就能上线。<br />
+3. <strong>工具执行层（FC函数计算）</strong>：把热点爬取、PDF解析、图片格式转换、合规词过滤这类短生命周期、无状态的单任务工具，全部封装成FC函数，作为Agent的Tool接入。触发时才运行，执行完立刻释放资源，完全不需要常驻服务，比如爬取抖音热点的函数每天只在早9点、晚6点触发两次，几乎不产生成本。<br />
+4. <strong>网络与存储</strong>：三类产品全部放在同一个VPC下，通过内网互通，挂载同一个NAS文件系统实现素材共享，数据库用RDS PostgreSQL统一存状态、记忆和向量。</p>
+<p><strong>▎关键细节 &amp; 踩坑点</strong></p>
+<ul>
+<li>绝对不要为了省事儿一开始全用SAE：SAE不支持自定义K8s CRD，未来如果要部署KubeRay做分布式推理、或者用Argo做复杂工作流调度会完全卡住，ACK Serverless虽然需要懂一点基础K8s命令，但保留了完整的生态扩展性，且底层无节点，运维成本比自建K8s低90%。</li>
+<li>GPU弹性配置必须设冷却时间：图片生成任务如果用ECI GPU实例，缩容到0的冷却时间建议设为15分钟，避免短时间内重复创建销毁GPU实例导致冷启动延迟过高，同时要给GPU实例设置单实例最大并发数，防止一个实例同时跑多个生成任务OOM。</li>
+<li>FC函数不能直接访问NAS：需要单独配置VPC挂载点，并且给函数配置执行角色的NAS访问权限，否则Agent调用工具时会出现权限拒绝。</li>
+<li>不要把长连接服务放在FC上：FC是事件驱动的短执行环境，最大执行时间默认15分钟，不支持WebSocket长连接，Webhook回调和SSE流式输出必须放在ACK Serverless或SAE上。</li>
+</ul>
+<p><strong>▎可扩展优化</strong></p>
+<ul>
+<li>未来如果Agent规模扩展到50个以上，可以在ACK Serverless上部署Knative，实现更细粒度的请求级弹性，把冷启动时间从分钟级压到秒级。</li>
+<li>工具层可以增加FC的预留实例，针对高频调用的解析工具预留1个实例，消除冷启动，成本仅增加几十元/月。</li>
+<li>可以搭配阿里云的API网关做统一入口，实现流量控制、鉴权、灰度发布，不需要自己在服务里写网关逻辑。</li>
+</ul>
+<hr />
+<h3>🛠 应用题 · Q2 · 场景分析题</h3>
+<blockquote>
+<p><strong>题型</strong></p>
+<p><small>场景分析</small></p>
+<p><strong>场景标签</strong></p>
+<p><small><code>LLM输出模式选型</code> <code>国内外工程差异</code> <code>C端体验与稳定性平衡</code></small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>某团队同时做面向国内C端的AI口语陪练产品、面向海外B端的电商订单处理Agent两款产品：国内C端产品要求打字机效果、响应延迟低于500ms首字、支持实时语音打断；海外B端产品要求100%格式准确、直接对接ERP系统创建订单、不能出现格式解析失败。团队里的初级工程师提出“统一用SSE流式输出+后端正则解析JSON”的方案，说一套代码能搞定两个场景。请分析这个方案的问题在哪里，分别给两个场景设计正确的输出模式组合，并说明国内外工程实践的差异点。</p>
+<p><strong>▎解题思路</strong></p>
+<ol>
+<li>第一步：拆解两个场景的核心需求优先级：C端核心是体验（低延迟、流畅感），B端核心是确定性（零解析错误、数据一致）</li>
+<li>第二步：匹配五种大模型输出模式的能力边界，分析“一套方案走天下”的工程隐患</li>
+<li>第三步：结合国内外大模型API的能力差异，设计适配的工程兜底逻辑</li>
+<li>第四步：给出可落地的混合模式方案，兼顾体验和稳定性</li>
+</ol>
+<p><strong>▎详细方案</strong></p>
+<p>初级工程师的方案本质是“用流式解决所有问题，靠后端补丁补确定性”，在两个场景下都会出现严重问题：在C端场景下，正则解析JSON会打断流式输出的流畅性，用户会看到卡顿；在B端场景下，正则兜底无法100%解决大模型输出的格式幻觉，一旦出现额外的markdown标记、换行符错误，就会导致ERP订单创建失败，造成资损。<br />
+正确的分场景设计如下：<br />
+1. <strong>国内C端AI口语陪练场景：SSE流式输出 + 增量语音合成 + 结构化边流边解析</strong><br />
+   - 文本回复部分：完全采用SSE协议，每生成1个Token就推给前端，实现打字机效果，首字延迟控制在300ms以内，前端收到Token后增量送入TTS模块，实现边说边生成，支持用户随时打断。<br />
+   - 中间状态传递：比如识别到用户发音错误、需要切换话题、调用口语评分工具时，采用SSE的自定义事件类型（event: tool_call）单独推送结构化信号，不混在自然语言流里，前端收到信号后立刻触发UI反馈，不需要等整个流结束再解析。<br />
+   - 兜底逻辑：国内大模型的JSON Mode稳定性普遍不如海外，所以在流式传输过程中，后端用状态机增量解析JSON块，一旦发现格式错误，立刻在流结束前插入修正Token，不需要等整个输出完再正则替换。<br />
+2. <strong>海外B端电商订单处理Agent场景：严格结构化输出（Structured Outputs） + 工具调用确定性校验</strong><br />
+   - 完全放弃流式输出，直接调用OpenAI/Anthropic的底层Schema约束接口，通过response_format参数传入订单结构的JSON Schema，从模型采样阶段强制输出符合格式的JSON，100%保证可以被直接序列化，不需要任何正则兜底。<br />
+   - 工具调用部分：采用严格的Tool Use模式，模型输出的工具名称、参数必须符合预定义的Schema，后端拿到参数后先做业务规则校验（比如商品库存是否充足、地址是否在配送范围），再调用ERP接口，校验不通过直接返回错误给模型重新生成，不把脏数据写入业务系统。<br />
+   - 网络层面：采用同步HTTP请求，设置合理的超时时间，失败自动重试，因为B端场景对响应时间的容忍度是3-5秒，完全不需要首字几百毫秒的体验，核心是数据准确。</p>
+<p><strong>▎关键细节 &amp; 踩坑点</strong></p>
+<ul>
+<li>不要在C端流式输出里返回完整JSON再解析：很多团队为了省事，让模型先输出一段自然语言，最后输出一个JSON块放结构化数据，会导致用户看到的文字已经说完了，最后卡1-2秒才出评分结果，体验极差，正确做法是结构化信号和自然语言流分离，用不同的SSE事件推送。</li>
+<li>海外B端场景不要用Prompt约束+正则兜底：海外模型的Structured Outputs已经做到了语法级约束，只要传入正确的JSON Schema，输出格式错误率低于0.01%，比自己写正则可靠100倍，正则兜底反而会因为过度替换把正确的数据改坏。</li>
+<li>语音陪练场景的SSE连接必须加心跳：国内移动网络经常会主动断开闲置连接，需要每15秒发送一个空注释行作为心跳，防止连接中断导致输出中断。</li>
+<li>B端场景绝对不能把模型输出直接传给ERP：哪怕Schema校验通过，也要做业务规则校验，比如订单金额不能为负、商品ID必须存在，防止模型出现逻辑幻觉生成非法订单。</li>
+</ul>
+<p><strong>▎可扩展优化</strong></p>
+<ul>
+<li>C端场景未来可以升级为端到端语音流输出（如GPT-4o Realtime API），直接输出音频流，省去TTS环节，延迟可以降到200ms以内，支持更自然的对话打断。</li>
+<li>B端场景可以增加输出缓存，对于相同的订单查询请求，直接返回缓存的结构化结果，减少大模型调用成本，响应时间降到10ms以内。</li>
+<li>可以抽象一层统一的输出适配层，根据请求来源（C端/B端）自动切换输出模式，上层业务逻辑不需要关心底层是流式还是结构化输出，减少重复代码。</li>
+</ul>
+<hr />
+<h3>🛠 应用题 · Q3 · 工程实现题</h3>
+<blockquote>
+<p><strong>题型</strong></p>
+<p><small>工程实现</small></p>
+<p><strong>场景标签</strong></p>
+<p><small><code>Agent数据库操作</code> <code>安全管控</code> <code>人机协同</code></small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>你需要为企业内部HR Agent实现「自然语言查数据+生成报表」的功能：员工可以通过自然语言让Agent查询本月部门入职人数、生成招聘进度报表，HR管理员可以让Agent更新候选人状态、发送面试邀请。大模型可以自动生成SQL语句查询/修改数据库，但直接执行存在SQL注入、误删数据、越权访问的风险。请设计一套安全的SQL Agent执行流程，写出核心逻辑的伪代码，并说明权限管控、沙箱隔离、人工确认的实现细节。</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎解题思路</strong></p>
+<ol>
+<li>第一步：拆分数据库操作的风险等级，将读操作和写操作、普通查询和高风险操作做分级管控</li>
+<li>第二步：设计多层防护机制：SQL语法校验 -&gt; 权限范围校验 -&gt; 沙箱执行 -&gt; 人工审核 -&gt; 结果审计，层层拦截风险</li>
+<li>第三步：实现会话状态管理，处理写操作的挂起、确认、执行全流程</li>
+<li>第四步：增加审计日志，所有操作可追溯、可回滚</li>
+</ol>
+<p><strong>▎详细方案</strong></p>
+<p>整体采用「只读从库执行查询 + 写操作人工确认 + 全链路沙箱隔离 + 权限最小化」的四层防护架构，核心伪代码如下：</p>
+<pre><code class="language-python"># 1. 权限预校验：根据用户角色绑定允许操作的表和操作类型
+USER_PERMISSIONS = {
+    &quot;普通员工&quot;: {&quot;allowed_tables&quot;: [&quot;job_openings&quot;, &quot;public_policy&quot;], &quot;allowed_ops&quot;: [&quot;SELECT&quot;]},
+    &quot;HR专员&quot;: {&quot;allowed_tables&quot;: [&quot;candidates&quot;, &quot;interview&quot;, &quot;job_openings&quot;], &quot;allowed_ops&quot;: [&quot;SELECT&quot;, &quot;UPDATE&quot;]},
+    &quot;HR管理员&quot;: {&quot;allowed_tables&quot;: [&quot;*&quot;], &quot;allowed_ops&quot;: [&quot;SELECT&quot;, &quot;UPDATE&quot;, &quot;INSERT&quot;]}
+}
+
+# 2. SQL生成与校验
+def handle_sql_request(user_id, user_query, conversation_state):
+    user_role = get_user_role(user_id)
+    perm = USER_PERMISSIONS[user_role]
+    # 让大模型生成SQL，传入权限范围约束
+    sql = llm.generate_sql(
+        query=user_query,
+        allowed_tables=perm[&quot;allowed_tables&quot;],
+        allowed_ops=perm[&quot;allowed_ops&quot;],
+        schema=get_db_schema() # 只传入有权限的表结构，避免模型访问无权限表
+    )
+    # SQL语法与风险校验
+    parsed_sql = sqlparse.parse(sql)[0]
+    op_type = parsed_sql.get_type()
+    # 校验操作类型是否在权限内
+    if op_type not in perm[&quot;allowed_ops&quot;]:
+        return &quot;抱歉，您没有权限执行该操作&quot;
+    # 拦截危险语法：禁止DELETE/DROP/TRUNCATE，禁止无WHERE条件的UPDATE/DELETE
+    if op_type in [&quot;DELETE&quot;, &quot;DROP&quot;, &quot;TRUNCATE&quot;]:
+        return &quot;禁止执行删除表/数据的操作，请联系管理员&quot;
+    if op_type == &quot;UPDATE&quot; and not has_where_clause(parsed_sql):
+        return &quot;禁止执行无WHERE条件的更新操作，防止全表数据被修改&quot;
+    # 校验SQL访问的表是否在权限范围内
+    accessed_tables = extract_tables(parsed_sql)
+    for table in accessed_tables:
+        if perm[&quot;allowed_tables&quot;] != [&quot;*&quot;] and table not in perm[&quot;allowed_tables&quot;]:
+            return f&quot;抱歉，您没有权限访问表{table}&quot;
+
+    # 3. 读操作：在只读从库的沙箱账号下执行，设置超时和行数限制
+    if op_type == &quot;SELECT&quot;:
+        # 给SQL自动加LIMIT，防止一次查全表导致数据库雪崩
+        sql = add_limit_if_absent(sql, max_rows=1000)
+        # 用只有SELECT权限的沙箱账号，连接只读从库执行，设置执行超时5秒
+        result = execute_sql_in_sandbox(
+            sql=sql,
+            db_host=READ_REPLICA_HOST,
+            db_user=&quot;sandbox_readonly&quot;,
+            timeout=5,
+            max_memory=&quot;1G&quot; # 限制SQL执行的内存占用
+        )
+        return llm.summarize_result(result, user_query)
+
+    # 4. 写操作：挂起状态，触发人工确认
+    else:
+        # 生成操作预览：将要修改的内容、影响行数提前查出来给用户确认
+        preview_sql = generate_preview_select(sql)
+        affected_rows = execute_sql_in_sandbox(preview_sql, READ_REPLICA_HOST)
+        # 把操作挂起到会话状态，生成确认ID
+        confirm_id = str(uuid.uuid4())
+        conversation_state[confirm_id] = {
+            &quot;pending_sql&quot;: sql,
+            &quot;user_id&quot;: user_id,
+            &quot;expire_at&quot;: time.time() + 300, # 确认链接5分钟过期
+            &quot;affected_preview&quot;: affected_rows
+        }
+        # 返回确认提示，给用户展示影响范围
+        return f&quot;您将执行更新操作，预计影响{len(affected_rows)}行数据，预览如下：{affected_rows}，请确认是否执行？[确认](confirm?cid={confirm_id}) / [取消]&quot;
+
+# 5. 人工确认后执行写操作
+def confirm_operation(user_id, confirm_id):
+    state = conversation_state.get(confirm_id)
+    if not state or state[&quot;user_id&quot;] != user_id or state[&quot;expire_at&quot;] &lt; time.time():
+        return &quot;确认链接无效或已过期&quot;
+    # 开启事务执行写操作，执行前自动生成备份
+    try:
+        backup_data = execute_sql_in_sandbox(generate_backup_sql(state[&quot;pending_sql&quot;]), READ_REPLICA_HOST)
+        backup_id = save_backup(backup_data)
+        # 用写权限账号在主库执行，执行完立刻记录审计日志
+        execute_sql_on_master(state[&quot;pending_sql&quot;], timeout=10)
+        write_audit_log(user_id, state[&quot;pending_sql&quot;], backup_id, status=&quot;success&quot;)
+        return &quot;操作执行成功，已为您备份修改前的数据，可在24小时内回滚&quot;
+    except Exception as e:
+        write_audit_log(user_id, state[&quot;pending_sql&quot;], None, status=&quot;failed&quot;, error=str(e))
+        return f&quot;操作执行失败：{str(e)}&quot;
+</code></pre>
+<p><strong>▎关键细节 &amp; 踩坑点</strong></p>
+<ul>
+<li>绝对不要给Agent的数据库账号超级权限：沙箱账号只能从只读从库读，写账号只能执行预校验通过的SQL，并且要给账号设置max_execution_time、max_rows_limited，防止Agent写出笛卡尔积查询把数据库打挂。</li>
+<li>不要让模型看到全库的表结构：生成SQL时只传入用户有权限访问的表结构，否则模型很容易尝试访问薪酬表、员工隐私表等敏感数据，即使权限层会拦截，也会增加不必要的风险。</li>
+<li>写操作的备份必须在执行前做：不要等执行完再备份，一旦SQL写错了就没有回滚的依据，备份数据至少保存7天，支持一键回滚。</li>
+<li>不要用LLM做SQL安全校验：SQL的语法校验、危险操作拦截必须用确定性的SQL解析库（比如sqlparse、Apache Calcite）来做，不能靠大模型自己判断有没有风险，大模型很容易被提示词绕过。</li>
+<li>高风险操作（比如修改全公司薪酬数据、批量发送面试邀请）必须升级审批：不能只让操作发起人确认，要流转给上级管理员二次审批才能执行。</li>
+</ul>
+<p><strong>▎可扩展优化</strong></p>
+<ul>
+<li>可以增加SQL语义审计模块：用规则引擎识别敏感操作，比如查询身份证、手机号等隐私字段时，自动做数据脱敏，返回结果里的手机号只显示前3后4位。</li>
+<li>可以增加SQL优化器：对模型生成的慢SQL自动加索引提示、改写低效语法，避免慢查询影响数据库性能。</li>
+<li>可以实现操作回滚功能：用户如果发现执行错误，输入“撤销刚才的操作”，Agent自动根据备份数据生成反向SQL回滚，不需要手动找DBA处理。</li>
+<li>可以增加SQL学习反馈：把用户纠正过的错误SQL、慢SQL存入样本库，定期微调SQL生成模型，提高生成准确率。</li>
+</ul>
+<hr />
+<h3>🛠 应用题 · Q4 · 排障优化题</h3>
+<blockquote>
+<p><strong>题型</strong></p>
+<p><small>排障优化</small></p>
+<p><strong>场景标签</strong></p>
+<p><small><code>线上故障排查</code> <code>GPU显存OOM</code> <code>Agent服务稳定性</code></small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>某团队在Linux服务器上部署了HR智能语音客服Agent，用FastAPI做后端、vLLM部署开源7B大模型、Milvus做向量库，上线一周后频繁出现故障：① 工作时间并发上来后，服务突然无响应，ssh连上去看GPU显存占满，nvidia-smi显示有多个僵尸Python进程占着显存不释放；② 凌晨跑批量简历解析任务时，Agent经常跑一半就断了，第二天看日志发现ssh超时断开后进程被kill了；③ 有一次Agent执行代码工具时，生成了rm -rf命令把存日志的目录删掉了，导致半天的日志丢失。请给出完整的故障排查流程、根因分析、修复方案，以及后续的稳定性保障措施。</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎解题思路</strong></p>
+<ol>
+<li>第一步：按照「先恢复服务、再定位根因、最后长效修复」的线上故障处理原则，优先止血</li>
+<li>第二步：分别针对三个故障现象，从进程管理、资源隔离、权限管控三个维度定位根因</li>
+<li>第三步：针对每个根因设计可落地的修复方案，避免同类问题重复发生</li>
+<li>第四步：建立监控告警和兜底机制，提前发现风险</li>
+</ol>
+<p><strong>▎详细方案</strong></p>
+<p><strong>故障排查与根因分析流程：</strong><br />
+1. <strong>紧急止血阶段</strong>：首先用<code>ps -ef | grep python</code>找到所有僵尸Python进程，用<code>kill -9 &lt;PID&gt;</code>强行杀死释放显存，重启vLLM服务和FastAPI服务，先恢复业务；然后从备份中恢复日志目录，临时把日志写入新的磁盘路径。<br />
+2. <strong>根因定位</strong>：<br />
+   - 故障①（显存占满+僵尸进程）：根因是FastAPI服务没有做请求超时控制，当大模型推理超时、或者客户端主动断开连接时，对应的推理进程没有被正确回收，慢慢积累成僵尸进程占着显存；同时启动服务时没有做GPU显存隔离，批量简历解析任务和在线语音服务共用同一张GPU，并发上来后显存互相抢占导致OOM。<br />
+   - 故障②（凌晨任务中断）：根因是工程师直接在ssh终端里跑批量任务，没有用tmux或systemd托管，ssh连接超时断开后，进程收到SIGHUP信号被自动杀死。<br />
+   - 故障③（误删日志目录）：根因是代码执行工具直接在宿主机上用root权限运行，没有做Docker沙箱隔离，Agent产生幻觉生成rm命令时直接操作了宿主机文件系统。</p>
+<p><strong>修复方案：</strong><br />
+1. <strong>针对显存OOM和僵尸进程问题</strong>：<br />
+   - 用Linux环境变量做GPU算力隔离：在线语音服务设置<code>export CUDA_VISIBLE_DEVICES=0</code>，只使用0号GPU，批量简历解析任务设置<code>export CUDA_VISIBLE_DEVICES=1</code>，两个服务完全用不同的显卡，互不抢占。<br />
+   - 给FastAPI接口加超时控制：所有大模型推理请求设置30秒超时，超时后自动取消对应的推理任务，回收显存；增加一个定时Cron脚本，每分钟检查一次vLLM进程的显存占用，超过90%时自动重启服务，同时清理僵尸进程。<br />
+   - vLLM启动时开启<code>--gpu-memory-utilization 0.9</code>参数，预留10%的显存给系统和临时请求，避免显存完全占满导致进程崩溃。<br />
+2. <strong>针对任务中断问题</strong>：<br />
+   - 所有常驻服务全部用Systemd托管，编写systemd service文件，设置<code>Restart=always</code>，开启开机自启、崩溃自动重启，服务输出的日志直接交给journald管理，不需要自己重定向到文件。<br />
+   - 临时跑的批量任务全部用tmux会话运行：执行<code>tmux new -s resume_parse</code>启动会话，在里面跑批量解析任务，就算ssh断开也不会中断，第二天用<code>tmux a -t resume_parse</code>就能恢复现场看结果。<br />
+3. <strong>针对代码执行误删文件问题</strong>：<br />
+   - 代码执行环境完全迁移到Docker容器中，启动容器时使用非root用户，只挂载专门的工作目录，绝对不挂载宿主机的/root、/var/log等系统目录；给容器设置内存和CPU限制，就算Agent写出死循环也不会耗尽宿主机资源。<br />
+   - 在容器入口处增加命令拦截规则，用alias把rm、mkfs、dd等危险命令重定向到安全脚本，直接执行会返回“禁止执行危险命令”，从系统层拦截误操作。</p>
+<p><strong>▎关键细节 &amp; 踩坑点</strong></p>
+<ul>
+<li>不要用kill -9随便杀vLLM进程：vLLM在运行时会占用GPU的CUDA上下文，如果强杀可能会导致显存泄漏，正确做法是先尝试SIGTERM优雅退出，等10秒还没退出再强杀，重启服务前最好执行<code>nvidia-smi --gpu-reset</code>重置GPU状态，释放残留显存。</li>
+<li>tmux会话一定要记得退出时用detach（Ctrl+B D），不要直接exit，否则会话会被关闭；可以在tmux配置里开启鼠标支持、历史日志保存，方便排查问题。</li>
+<li>Docker容器挂载目录时绝对不要用-v /:/app这种把宿主机根目录挂载进去的配置，只挂载最小必要的工作目录，并且设置只读权限（:ro），容器需要写的目录单独挂载。</li>
+<li>Systemd服务配置里一定要设置<code>User=www</code>等普通用户，不要用root用户运行服务，就算服务被攻破，攻击者也拿不到宿主机的root权限。</li>
+</ul>
+<p><strong>▎可扩展优化</strong></p>
+<ul>
+<li>搭建Prometheus+Grafana监控面板，实时监控GPU显存利用率、GPU温度、进程数、接口QPS、错误率，设置显存超过85%、错误率超过5%时自动发企业微信告警，不需要等用户投诉才发现问题。</li>
+<li>日志收集改用ELK或Loki栈，所有服务的日志统一收集到远程日志服务器，就算本地日志被删了也能从远程查到，同时设置日志轮转，避免日志文件把磁盘占满。</li>
+<li>增加服务降级开关：当GPU显存占满、vLLM服务不可用时，自动降级到调用公有云大模型API，保证客服服务不中断，等本地服务恢复后再切回来。</li>
+<li>批量简历解析任务改成任务队列模式，用Celery+Redis做异步调度，设置单任务并发数上限，避免短时间内提交大量任务把显存占满。</li>
+</ul>
+<hr />
+<h3>🛠 应用题 · Q5 · 综合落地题</h3>
+<blockquote>
+<p><strong>题型</strong></p>
+<p><small>综合落地</small></p>
+<p><strong>场景标签</strong></p>
+<p><small><code>0到1落地HR Agent</code> <code>多Agent协同</code> <code>企业级交付</code></small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>你作为技术负责人，需要为一家3000人规模的制造企业从0到1交付一套内部HR智能服务Agent，核心需求包括：① 员工日常政策咨询（年假、报销、福利等，共约1万份政策文档）；② 医疗发票等票据的OCR识别与报销规则解答；③ 在职证明开具等需要触发审批流的业务；④ HR专员的简历筛选、岗位匹配辅助功能。企业要求数据不出内网、成本可控、不需要专职运维团队，上线后支持后续扩展更多HR场景。请给出从0到1的完整落地方案，涵盖架构设计、技术选型、部署方案、上线流程、运维兜底全链路。</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎解题思路</strong></p>
+<ol>
+<li>第一步：按照MVP优先的原则，分阶段落地，先上线高频刚需场景，再迭代扩展复杂场景</li>
+<li>第二步：技术选型遵循“最小运维、足够用、不折腾”的原则，拒绝过度设计，优先选择单机部署、易维护的技术栈</li>
+<li>第三步：设计多Agent协同架构，拆分独立节点避免大模型Prompt过载</li>
+<li>第四步：设计完整的上线流程、培训方案、兜底运维机制，确保企业内部能用、好用、不出事</li>
+</ol>
+<p><strong>▎详细方案</strong></p>
+<p><strong>第一阶段：项目启动与基础设施搭建（2周）</strong><br />
+1. <strong>硬件资源申请</strong>：申请3台普通Linux虚拟机，不需要一开始就买昂贵的GPU集群：<br />
+   - 应用+向量库服务器：16核vCPU、32G内存、500G NVMe SSD，部署后端服务、Milvus Standalone向量库、PostgreSQL数据库，用Docker Compose一键拉起所有组件。<br />
+   - 大模型服务器：如果企业要求完全数据不出内网，申请1台单卡4090D/RTX H20服务器（24G显存），用vLLM部署7B/14B开源大模型（如Qwen2.5-14B-Instruct），足够支持内部50以内的峰值QPS；如果对数据隐私要求没那么极致，可以混合调用公有云大模型API，成本更低。<br />
+   - 备份服务器：8核16G、2T普通云盘，专门做数据备份和容灾。<br />
+2. <strong>基础软件部署</strong>：<br />
+   - 所有服务全部用Docker容器化部署，Milvus用单机版Docker Compose部署，一键拉起Milvus核心、etcd、MinIO三个组件，不需要部署K8s集群，运维成本极低。<br />
+   - 数据库用PostgreSQL，同时承担三个角色：传统业务数据（用户信息、审批记录）用普通SQL列存，对话记忆、用户画像等半结构化数据用JSONB类型加GIN索引，小规模向量（如用户标签、简历短文本）用pgvector存，减少组件数量，降低运维复杂度。<br />
+   - 后端用FastAPI开发，前端用开源的问答页面模板快速搭建，接入企业微信/钉钉内部应用入口，员工不需要单独装APP。</p>
+<p><strong>第二阶段：核心功能开发与多Agent架构设计（4周）</strong><br />
+按照职责拆分5个独立的Agent节点，用LangGraph做状态编排，绝对不要把所有逻辑写在一个大Prompt里：<br />
+1. <strong>多模态识别Agent</strong>：接收员工上传的发票、证明截图，调用OCR模型识别票据内容，提取关键信息（金额、医院、票据类型），输出结构化结果传给下游。<br />
+2. <strong>意图路由Agent</strong>：做第一层分发，用规则+小模型结合的方式：高频固定指令（如“开在职证明”）用关键字规则直接路由，模糊语义用微调过的小模型识别，路由到对应的工具或Agent；所有政策类咨询统一路由到RAG工具，不要给每个政策写单独的工具。<br />
+3. <strong>RAG检索Agent</strong>：把1万份政策文档切片后存入Milvus，用HNSW索引做向量检索，检索时配合PostgreSQL做结构化过滤（如“成都地区”“入司2年以上”），实现混合检索，把检索到的政策片段传给大模型生成回答。<br />
+4. <strong>槽位填充Agent</strong>：对于开证明、查年假等需要参数的场景，自动识别缺失的参数（如证明类型、年份），主动追问用户，把参数补全后再调用后端接口，用会话状态机挂起 pending 状态，等用户回复后再继续流程。<br />
+5. <strong>安全合规Agent</strong>：作为最后一道关卡，检查大模型生成的回答是否包含敏感信息、是否泄露其他员工隐私、是否有错误引导，拦截不合规的输出。<br />
+6. <strong>工具层</strong>：对接企业内部OA审批接口、简历库接口，所有写操作（如提交在职证明申请、更新候选人状态）全部需要用户二次确认后再执行，Agent没有直接操作业务系统的权限，只负责生成申请单，由用户确认后提交。</p>
+<p><strong>第三阶段：部署上线与灰度验证（2周）</strong><br />
+1. <strong>数据导入与测试</strong>：把1万份政策文档批量导入向量库，组织HR部门做1000条测试用例验证回答准确率，准确率达到90%以上再上线。<br />
+2. <strong>灰度发布</strong>：先开放给HR部门内部试用1周，收集反馈修复问题，再逐步开放给全公司员工。<br />
+3. <strong>用户培训</strong>：给员工做简单的使用培训，告诉员工Agent能做什么、不能做什么，复杂问题怎么转人工客服。</p>
+<p><strong>第四阶段：运维兜底与持续迭代（长期）</strong><br />
+1. <strong>高可用兜底策略</strong>：<br />
+   - 数据持久化：所有Docker容器的数据目录全部挂载到宿主机云盘，每天凌晨自动做磁盘快照，每周用Milvus Backup工具把向量数据备份到备份服务器，PostgreSQL数据库每天做全量备份。<br />
+   - 逃生通道：在代码里加降级开关，如果Milvus服务挂了，自动降级到PostgreSQL的全文检索，虽然语义检索准确率下降，但能保证员工基本的咨询服务不中断；如果本地大模型服务挂了，自动切换到公有云API兜底。<br />
+2. **运营迭代：每周收集用户的提问日志，把回答错误的问题整理出来，补充到知识库中，持续优化检索和回答准确率；根据用户需求逐步扩展新的场景（如薪资查询、考勤异常处理等）。</p>
+<p><strong>▎关键细节 &amp; 踩坑点</strong></p>
+<ul>
+<li>绝对不要一开始就上分布式Milvus集群：3000人企业、1万份文档，切片后只有100-200万条向量，单机版Milvus轻松支持1亿条向量，性能完全够用，上K8s分布式集群属于过度设计，会带来极高的运维成本。</li>
+<li>不要一开始就买多卡高端GPU：内部系统峰值QPS不到50，单张24G显存的4090D用vLLM跑14B INT4量化模型，完全能满足需求，成本只有多卡A10的1/10。</li>
+<li>权限管控一定要做细：不同角色的员工能查询的信息范围不一样，普通员工不能查其他员工的薪资、简历信息，Agent在检索知识库时必须加上权限过滤，防止越权访问敏感数据。</li>
+<li>不要让Agent直接对接审批流的提交接口：Agent只负责生成申请单，必须由用户本人确认后才能提交到OA系统，防止Agent幻觉提交错误的申请单。</li>
+<li>知识库更新一定要有流程：新的政策文档上线前必须经过HR部门审核，才能导入向量库，避免错误的政策信息误导员工。</li>
+</ul>
+<p><strong>▎可扩展优化</strong></p>
+<ul>
+<li>上线3个月稳定后，可以把HR的简历筛选功能做深：用Agent自动解析简历、和岗位JD做匹配度打分、生成推荐报告，减少HR的重复劳动。</li>
+<li>可以增加语音交互能力：对接企业的电话系统，实现员工打电话就能咨询政策、查询进度，不需要打开电脑。</li>
+<li>可以搭建运营后台，让HR部门自己上传更新文档、查看常见问题、处理转人工的请求，不需要每次更新都找技术团队。</li>
+<li>后续数据量增长到千万级向量以上、并发超过200QPS时，再考虑把Milvus升级到分布式集群，把大模型升级成多卡部署，不要一开始就做未来3年的架构设计，避免浪费成本。</li>
+</ul>
+<hr />
+<hr />
+<blockquote>
+<p>💪 <strong>复习建议</strong>：概念题重在「能讲清楚原理」；应用题重在「能落地、能排坑」。<br />
+建议先闭卷作答，再对照参考答案查漏补缺。</p>
+</blockquote></div>
+    </div>
+
+    <div class="footer">保持饥饿，保持战斗力 · Agent Sniper 自动生成</div>
+</body>
+</html>
