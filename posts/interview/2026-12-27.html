@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💡 每日面试题 (2026-12-27)</title>
+    <style>
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background-color: #f5f7f9;
+        color: #333;
+        padding: 15px;
+        margin: 0;
+        line-height: 1.7;
+    }
+    .card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 15px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    h1 {
+        color: #1f2329;
+        font-size: 20px;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    h2 {
+        color: #07c160;
+        font-size: 17px;
+        margin-top: 0;
+        border-bottom: 2px solid #f0f0f0;
+        padding-bottom: 8px;
+    }
+    h3 { color: #1f2329; font-size: 16px; margin-top: 18px; }
+    blockquote {
+        margin: 10px 0;
+        padding: 8px 12px;
+        background: #f8f9fa;
+        border-left: 3px solid #07c160;
+        color: #666;
+        font-size: 13px;
+    }
+    small { font-size: 12px; color: #888; }
+    pre {
+        background: #272822;
+        color: #f8f8f2;
+        padding: 12px;
+        border-radius: 8px;
+        overflow-x: auto;
+        font-size: 13px;
+    }
+    code {
+        background: #f0f0f0;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 13px;
+    }
+    pre code { background: transparent; padding: 0; }
+    .content a,
+    a.article-link {
+        color: #576b95;
+        text-decoration: underline;
+        word-break: break-all;
+        cursor: pointer;
+        -webkit-tap-highlight-color: rgba(87, 107, 149, 0.2);
+    }
+    ul, ol { padding-left: 20px; }
+    hr { border: none; border-top: 1px dashed #e5e5e5; margin: 20px 0; }
+    .placeholder { color: #999; font-style: italic; }
+    .footer {
+        text-align: center;
+        font-size: 12px;
+        color: #999;
+        margin-top: 30px;
+        padding-bottom: 20px;
+    }
+    .home-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        color: #576b95;
+        font-size: 14px;
+        text-decoration: none;
+    }
+    .meta {
+        text-align: center;
+        font-size: 12px;
+        color: #aaa;
+        margin-bottom: 12px;
+    }
+    .subtitle {
+        font-size: 13px;
+        color: #666;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    .archive-section { margin-bottom: 24px; }
+    .archive-section h2 {
+        font-size: 16px;
+        color: #1f2329;
+        border: none;
+        padding: 0;
+        margin-bottom: 12px;
+    }
+    .archive-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    .archive-list li {
+        background: #fff;
+        padding: 15px;
+        margin-bottom: 10px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    }
+    .archive-list li a {
+        color: #1f2329;
+        font-weight: 500;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        text-decoration: none;
+    }
+    .archive-list li span {
+        color: #999;
+        font-size: 12px;
+        font-weight: normal;
+    }
+</style>
+</head>
+<body>
+    <a class="home-link" href="../../index.html">← 返回历史归档</a>
+    <h1>💡 每日面试题 (2026-12-27)</h1>
+    <div class="meta">更新于 2026-12-27 11:06</div>
+
+    <div class="card">
+        <h2>💡 随时备战 · 每日面试题</h2>
+        <div class="content"><h2>📚 今日面试备战 · 概念 + 应用</h2>
+<blockquote>
+<p>📅 题量：<strong>10 道概念题</strong> + <strong>5 道应用题</strong><br />
+🎯 今日知识点：RAG · Agent · LangGraph · Milvus · PostgreSQL · Memory<br />
+🔄 知识片段：#13, #14, #15（自动轮换，避免重复）</p>
+</blockquote>
+<hr />
+<h1>一、概念题（10 道）</h1>
+<hr />
+<h3>📌 概念题 · Q1</h3>
+<blockquote>
+<p><strong>考点标签</strong></p>
+<p><small><code>KV Cache优化</code> · 难度：⭐⭐</small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>大模型推理过程中KV Cache会随着上下文长度和并发量线性增长，甚至超过模型权重本身的显存占用，请解释目前业界主流的四类KV Cache优化技术的核心原理分别是什么？它们各自解决什么痛点？</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎一句话结论</strong></p>
+<p><strong>业界解决KV Cache显存爆炸的主流方案分为架构侧、内存管理侧、压缩侧、复用侧四个维度，分别对应MQA/GQA、PagedAttention、KV量化、上下文缓存四类技术，组合使用可将KV显存占用降低一个数量级以上。</strong></p>
+<p><strong>▎核心原理</strong></p>
+<ul>
+<li>架构侧优化：MQA/GQA通过让多个Query头共享K/V头，从根源减少KV的通道数</li>
+<li>内存管理优化：PagedAttention借鉴操作系统虚拟内存分页机制，解决KV内存碎片化问题</li>
+<li>压缩侧优化：KV量化将FP16格式的KV缓存压缩为INT8/INT4，直接降低存储位宽</li>
+<li>复用侧优化：Context Cache固化公共前缀的KV缓存，避免重复计算相同前缀</li>
+</ul>
+<p><strong>▎深入解释</strong></p>
+<p>我们可以把KV Cache类比成餐厅的备菜区：MQA/GQA相当于把原本每个客人单独配的调料盘，改成几桌客人共享一组调料，直接减少了调料盘的总数量，现代模型如Llama3、Mistral都标配GQA，可直接把KV显存砍掉4-8倍。PagedAttention相当于把备菜区从固定大小的整盘改成统一大小的小格子，菜来了随便找空格子放，不需要预留连续的大块空间，彻底解决了传统推理中为每个请求预留最大上下文显存导致的碎片化问题，能把显存利用率从40%左右提升到96%以上，并发吞吐量翻数倍。KV量化相当于把原本用大瓷盘装的配菜改成小瓷碟装，精度损失极小但存储空间直接减半或减到1/4。Context Cache相当于把大家都要点的招牌菜提前做好，客人点了直接端上来，不需要重新做，在多轮对话、相同System Prompt的场景下不仅响应更快，还能省大量Token计算成本。</p>
+<p><strong>▎面试加分点</strong></p>
+<ul>
+<li>能指出KV Cache把大模型推理从计算密集型变成了内存带宽密集型，优化KV本质是优化显存带宽利用率</li>
+<li>知道vLLM的核心竞争力就是PagedAttention，也是它比原生HuggingFace推理吞吐高几倍的核心原因</li>
+</ul>
+<p><strong>▎常见误区</strong></p>
+<ul>
+<li>很多人以为MQA/GQA是推理框架做的优化，实际上这是模型架构层面的改动，模型训练时就确定了，推理时无法单独开启</li>
+<li>不要混淆KV量化和权重量化，两者是独立的，权重量化压缩模型本身，KV量化压缩运行时生成的缓存</li>
+</ul>
+<hr />
+<h3>📌 概念题 · Q2</h3>
+<blockquote>
+<p><strong>考点标签</strong></p>
+<p><small><code>PG向量索引选型</code> · 难度：⭐⭐⭐</small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>使用pgvector作为向量检索引擎时，提供了HNSW和IVFFlat两种核心索引类型，请解释两者的核心原理差异是什么？Agent/RAG场景下应该优先选择哪种？为什么？</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎一句话结论</strong></p>
+<p><strong>绝大多数Agent和RAG生产场景优先选择HNSW索引，它基于多层跳表图结构，检索速度快、召回率高、性能稳定，唯一缺点是内存占用高；IVFFlat基于聚类倒排结构，省内存但召回率不稳定，仅适合内存极度受限的边缘场景。</strong></p>
+<p><strong>▎核心原理</strong></p>
+<ul>
+<li>HNSW核心：构建多层邻近图，上层是稀疏的“高速公路”快速定位区域，下层是密集的“小路”精确找最近邻，类似跳表的图结构实现</li>
+<li>IVFFlat核心：先把所有向量通过K-means聚类成N个桶，检索时先找最近的几个桶，再在桶内暴力搜索</li>
+<li>选型核心逻辑：Agent场景对召回率和延迟敏感度远高于内存成本，只要内存足够优先HNSW</li>
+</ul>
+<p><strong>▎深入解释</strong></p>
+<p>我们可以把两种索引用“找书店里的书”来类比：IVFFlat相当于先把书按类别分到不同书架（聚类），你找计算机类的书就直接去计算机书架找，不需要翻整个书店，但如果聚类不准，你要找的AI书被分到了哲学书架，你就永远找不到了（召回率低），而且如果书店新增了很多书，你需要重新给所有书分类（重新训练聚类），否则分类会越来越乱。HNSW相当于给每本书都贴了“和这本书相关的其他书”的引用条，而且分了楼层索引：你在一楼看到一个大类别指引，到三楼看到细分区域指引，到五楼就能顺着相邻书的引用快速找到你要的书，即使书越来越多，只要偶尔补一下引用条就行，不需要全量重新整理，找书速度快且不容易漏，但缺点是这些引用条本身要占很多空间（内存占用高）。Agent场景下如果检索漏了关键知识，大模型就会胡说八道，召回率的优先级远高于那点内存成本，所以几乎都是直接上HNSW。</p>
+<p><strong>▎面试加分点</strong></p>
+<ul>
+<li>知道HNSW的参数调优：m参数控制每个节点的邻居数，ef_construction控制建索引时的搜索宽度，ef_search控制检索时的搜索宽度，ef越大召回率越高但速度越慢</li>
+<li>知道IVFFlat的nlist参数是聚类桶数，nprobe是检索时搜索的桶数，需要根据数据量反复调参，数据分布变化后必须重新训练</li>
+</ul>
+<p><strong>▎常见误区</strong></p>
+<ul>
+<li>很多人以为IVFFlat因为做了预过滤所以更快，实际上当数据量超过百万级、ef参数设置合理时，HNSW的检索速度比IVFFlat快一个数量级</li>
+<li>不要以为HNSW一定比IVFFlat占内存大很多，实际上在召回率相同的要求下，HNSW的内存效率反而更高</li>
+</ul>
+<hr />
+<h3>📌 概念题 · Q3</h3>
+<blockquote>
+<p><strong>考点标签</strong></p>
+<p><small><code>PG任务队列实现</code> · 难度：⭐⭐⭐</small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>在多Agent异步协同场景中，经常需要实现高并发的任务队列来分发任务给不同的Worker Agent，请解释如何基于PostgreSQL实现高性能、无锁冲突的分布式任务队列？核心原理是什么？</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎一句话结论</strong></p>
+<p><strong>基于PostgreSQL的<code>SELECT ... FOR UPDATE SKIP LOCKED</code>语法，可以实现性能媲美专业消息队列的分布式任务队列，不需要引入Redis、RabbitMQ等额外中间件，同时天然支持事务、任务持久化和Exactly-Once消费语义。</strong></p>
+<p><strong>▎核心原理</strong></p>
+<ul>
+<li><code>FOR UPDATE</code>：对查询到的行加上排他锁，其他事务无法修改或锁定这些行，保证任务不会被多个Worker同时拿到</li>
+<li><code>SKIP LOCKED</code>：遇到已经被其他事务锁定的行时直接跳过，不等待锁释放，立刻往下找未锁定的行，避免锁等待和死锁</li>
+<li>任务状态机：任务从待执行、执行中、执行成功/失败的状态流转完全在数据库事务内完成，天然支持崩溃恢复</li>
+</ul>
+<p><strong>▎深入解释</strong></p>
+<p>传统的任务队列实现要么轮询数据库加乐观锁，要么依赖Redis的List/Stream结构，但前者在高并发下会出现大量锁冲突和重试，后者需要额外维护Redis的持久化和一致性，任务状态和业务数据分离还会带来分布式事务问题。用PG实现任务队列的逻辑非常简单：Worker执行时开启事务，执行<code>UPDATE task_queue SET status='running', worker_id=$1 WHERE id IN (SELECT id FROM task_queue WHERE status='pending' ORDER BY create_time ASC LIMIT 1 FOR UPDATE SKIP LOCKED) RETURNING *;</code>，拿到任务后执行，执行完提交事务更新状态为成功或失败。整个过程中，多个Worker同时抢任务时，数据库会自动把已经被锁定的任务跳过，每个Worker拿到的都是别人没碰过的任务，不会出现重复消费，也不会有任何锁等待，性能极高。这种方案特别适合多Agent协同场景：任务本身可能和Agent状态、业务数据存在强关联，存在同一个数据库里可以直接在事务里完成任务领取、状态更新、结果回写，不需要跨组件数据同步。</p>
+<p><strong>▎面试加分点</strong></p>
+<ul>
+<li>知道这种方案的性能上限：单PG实例可以轻松支撑每秒上万次的任务领取，足够支撑绝大多数中小规模的Agent集群，比引入专业MQ的运维成本低很多</li>
+<li>知道可以结合PG的ADVISORY LOCK实现更轻量的任务锁定，不需要对任务行加锁，进一步提升性能</li>
+</ul>
+<p><strong>▎常见误区</strong></p>
+<ul>
+<li>很多人以为用数据库做任务队列性能很差，实际上只要用对SKIP LOCKED语法，性能完全能满足90%以上的企业级场景，只有当任务QPS超过10万时才需要考虑专业MQ</li>
+<li>不要忘记给任务表加上status、create_time的联合索引，否则查询待执行任务时会全表扫描，性能急剧下降</li>
+</ul>
+<hr />
+<h3>📌 概念题 · Q4</h3>
+<blockquote>
+<p><strong>考点标签</strong></p>
+<p><small><code>动静分离存储架构</code> · 难度：⭐⭐⭐⭐</small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>在企业级Agent系统架构设计中，业内非常主流的方案是用Milvus/Qdrant等专用向量库存静态知识库，用PostgreSQL存用户会话和Agent运行时状态，请解释这种“动静分离”架构的核心设计逻辑是什么？为什么不把所有数据都存在同一个库里？</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎一句话结论</strong></p>
+<p><strong>这种架构本质是长短期记忆解耦、动静数据分离，让专用向量库承担海量、静态、重语义检索的静态知识库角色，让PG承担高频、动态、重事务一致性的运行时状态角色，两种引擎各自发挥优势，避免互相干扰。</strong></p>
+<p><strong>▎核心原理</strong></p>
+<ul>
+<li>静态知识库特征：数据量大（千万/亿级切片）、更新频率低（天/周级更新）、访问模式以高维向量相似度检索为主，对检索并发和延迟要求高</li>
+<li>动态状态数据特征：数据量中等（会话/任务数）、更新频率极高（毫秒级读写）、访问模式以主键精确查询、条件过滤、事务更新为主，对一致性和写入性能要求高</li>
+<li>核心矛盾：两种数据的访问模式、性能要求、优化方向完全不同，强行放在同一个库里会导致资源抢占、性能互相影响</li>
+</ul>
+<p><strong>▎深入解释</strong></p>
+<p>我们可以把Agent的记忆类比成人的记忆：专用向量库就像人脑中的长期记忆区，存着你从小到大背过的书、学过的知识，容量大但提取速度稍慢，平时不会频繁修改；PostgreSQL就像人脑的工作记忆区，存着你当前正在聊的话题、正在做的事的进度，容量小但读写极快，需要随时修改。如果把所有知识都塞进工作记忆区，不仅脑子装不下，还会因为要翻找海量知识导致反应变慢；如果把当前对话的临时状态都塞进长期记忆区，不仅写入慢，还会因为频繁修改导致长期记忆的索引反复重构，检索越来越慢。具体到工程上，向量库的HNSW索引构建是非常消耗CPU和内存的，如果频繁写入会话这种高频更新的数据，会导致索引持续Compaction，检索性能暴跌；而PG虽然支持pgvector，但如果把上亿条向量都塞进PG，HNSW索引会占满业务库的内存，导致正常的事务查询、状态更新性能急剧下降，甚至OOM。这种拆分架构下，用户请求进来先去PG查会话历史，再去向量库查知识，最后组装给大模型，两边各跑各的，互不影响。</p>
+<p><strong>▎面试加分点</strong></p>
+<ul>
+<li>能给出明确的规模阈值：当向量规模在千万级以下、QPS不高时，完全可以用pgvector一统天下，不需要引入专用向量库，降低运维复杂度；只有当向量规模超过亿级、检索QPS超过上千时，才需要拆分专用向量库</li>
+<li>知道这种架构下可以用PG的LISTEN/NOTIFY机制做状态变更实时推送，不需要轮询数据库就能实现前端流式更新</li>
+</ul>
+<p><strong>▎常见误区</strong></p>
+<ul>
+<li>不要觉得用了专用向量库就不能用pgvector，实际上很多团队会把用户最近的对话向量存在PG的pgvector里做短期记忆检索，长期知识库存在Milvus里，形成三级记忆架构</li>
+<li>不要以为这种拆分是必须的，对于小团队、小规模场景，全栈PG是性价比更高的选择，运维成本极低</li>
+</ul>
+<hr />
+<h3>📌 概念题 · Q5</h3>
+<blockquote>
+<p><strong>考点标签</strong></p>
+<p><small><code>企业级RAG切片流水线</code> · 难度：⭐⭐⭐⭐</small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>工业级RAG系统处理富文本PDF（包含文字、表格、图片）时，普遍采用“第一步版面解析剥离元素，第二步切片后再做语义理解”的两阶段流水线，而不是在解析PDF时就一次性把图片转成文字、把文档切好，请解释这种设计的核心原因是什么？</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎一句话结论</strong></p>
+<p><strong>两阶段流水线的核心是架构解耦：第一阶段只做物理结构识别和元素剥离，保证100%忠于原文、不丢数据、成本极低；第二阶段再做语义增强和向量化，保证灵活可迭代、支持多模态输出，避免重构时的高昂成本。</strong></p>
+<p><strong>▎核心原理</strong></p>
+<ul>
+<li>第一阶段（解析层）：用CV/OCR/版面分析模型做物理区块识别，把文本、表格、图片从PDF里抠出来，图片上传到对象存储，在Markdown里留占位符，不做任何语义理解，成本低、速度快、确定性强</li>
+<li>第二阶段（切片/增强层）：基于Markdown结构做标题级切片，遇到图片/表格时再调用多模态大模型做语义理解、摘要生成、QA增强，最后生成向量入库</li>
+<li>解耦核心价值：两层可以独立迭代，修改语义增强逻辑时不需要重新解析所有PDF，修改解析逻辑时不影响已经生成的图片资源</li>
+</ul>
+<p><strong>▎深入解释</strong></p>
+<p>很多初学者做RAG时喜欢一步到位：把PDF丢给大模型，让大模型直接解析、切片、生成摘要，看起来简单，实际上在生产环境会遇到两个致命问题：第一是成本极高，大模型解析1000页PDF的Token成本是版面解析工具的上百倍，而且大模型会幻觉、会漏字，可能把关键的表格、数字写错，在企业场景下这是不可接受的；第二是迭代成本极高，如果上线后你觉得之前的图片摘要写得不好，想换个Prompt重新生成，一步到位的方案需要重新把所有PDF丢给大模型跑一遍，不仅要再花一遍钱，还要等很久。而两阶段设计下，图片已经被剥离存在对象存储里了，你只需要重新跑第二阶段的语义增强，几个小时就能完成全量更新，成本只有原来的1/10。更重要的是，第一阶段剥离时保留了图片的URL，第二阶段入库时把URL存在向量库的元数据里，用户提问命中图片切片时，前端可以直接把原图渲染出来，实现“有图有真相”的多模态回答，这是一步到位把图片转成纯文本的方案做不到的。</p>
+<p><strong>▎面试加分点</strong></p>
+<ul>
+<li>知道第一阶段常用的工具：开源的MinerU、Unstructured，云厂商的火山文档解析、阿里云文档智能，这些都是轻量级CV模型，不是生成式大模型，成本极低、确定性强</li>
+<li>知道切片时要给每个Chunk绑定结构化自定义ID（租户ID#文档ID#块序号），而不是用随机UUID，方便后续做租户隔离、上下文拼接、文档更新时的批量删除</li>
+</ul>
+<p><strong>▎常见误区</strong></p>
+<ul>
+<li>不要以为第一阶段的OCR要识别图片内容，第一阶段的OCR只需要识别文字位置、框出图片/表格区块，不需要理解图片内容，理解内容是第二阶段多模态大模型的事</li>
+<li>不要用大模型做切片，大模型切片会漏字、成本高、格式不稳定，正确的做法是用Python代码基于Markdown标题、版面区块做确定性切片，大模型只用来做切片后的语义增强</li>
+</ul>
+<hr />
+<h3>📌 概念题 · Q6</h3>
+<blockquote>
+<p><strong>考点标签</strong></p>
+<p><small><code>RAG ID绑定时机</code> · 难度：⭐⭐⭐</small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>在RAG流水线中，我们需要给每个文本Chunk绑定自定义的业务ID（如租户ID#文档ID#块序号），请解释为什么必须在切片之后、调用Embedding模型生成向量之前就绑定ID，而不能等生成向量之后再给向量贴标签？</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎一句话结论</strong></p>
+<p><strong>必须在切片后、转向量前绑定ID，本质是为了避免异步并发导致的向量与文本错位，保证数据结构闭环，支持图文联动等复杂语义增强逻辑，是工业级RAG流水线避免数据污染的核心设计原则。</strong></p>
+<p><strong>▎核心原理</strong></p>
+<ul>
+<li>避免顺序错乱：Embedding接口通常是批量并发调用，网络延迟差异可能导致返回的向量顺序和输入文本顺序不一致，后贴ID会出现张冠李戴</li>
+<li>保证数据结构闭环：向量数据库要求写入时每条数据必须同时包含ID、向量、元数据，三者必须在内存中组装成完整对象后才能提交</li>
+<li>支持语义增强流程：ID是Chunk的原生标识，处理图片、表格等特殊Chunk时，需要带着ID去调用多模态大模型生成摘要，再生成向量，没有ID就无法完成流程串联</li>
+</ul>
+<p><strong>▎深入解释</strong></p>
+<p>很多初学者写RAG流水线时，习惯先把所有切片批量丢给Embedding接口，拿到返回的向量列表后，再按0、1、2的顺序给向量贴ID、加元数据，这种写法在单线程、小批量测试时没问题，但一到生产环境并发批量写入时就会出大问题：比如你一次传10个文本给Embedding接口，第3个文本因为网络原因慢了200ms返回，第4个先回来了，你按顺序贴ID就会把第4个的向量贴给第3个文本，导致检索出来的内容和问题完全不相关，而且这种问题极难排查，因为向量本身没有语义标识，你根本不知道哪个向量贴错了。正确的流程是：在for循环里遍历每个切片，先生成这个切片的ID，再拿着这个切片的文本去调用Embedding接口，拿到向量后立刻和ID、元数据组装成完整对象，再加入批量写入列表，这样不管接口返回顺序怎么乱，每个向量都和自己的ID是绑定的，绝对不会错位。而且遇到图片Chunk时，你需要拿着ID去调用多模态模型生成摘要，再把摘要转成向量，整个流程中ID是贯穿始终的线索，没有提前生成ID就无法串起这些步骤。</p>
+<p><strong>▎面试加分点</strong></p>
+<ul>
+<li>知道自定义ID的核心价值：不仅是唯一标识，还可以承载业务属性，比如通过ID前缀直接做租户隔离，不需要额外的元数据过滤；通过ID的序号可以直接取相邻Chunk做上下文拼接，不需要向量检索</li>
+<li>知道文档更新时，直接通过文档ID前缀批量删除旧Chunk，再写入新Chunk，不会留下垃圾数据，比随机UUID的维护成本低很多</li>
+</ul>
+<p><strong>▎常见误区</strong></p>
+<ul>
+<li>不要觉得批量调用Embedding时接口会保证返回顺序，绝大多数云厂商的Embedding API为了性能，都是并发处理批量请求的，不保证返回顺序和输入顺序一致</li>
+<li>不要把ID存在向量的元数据里，ID应该作为向量数据库的主键，这样可以直接通过ID做精确查询、删除、更新，性能比元数据过滤高几个数量级</li>
+</ul>
+<hr />
+<h3>📌 概念题 · Q7</h3>
+<blockquote>
+<p><strong>考点标签</strong></p>
+<p><small><code>Redis单线程模型</code> · 难度：⭐⭐</small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>Redis核心网络IO和命令执行采用单线程模型，却能实现10W+ QPS的极高性能，请解释其核心原因是什么？为什么多线程反而没有带来性能提升？</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎一句话结论</strong></p>
+<p><strong>Redis单线程高性能的核心是纯内存操作、高效的数据结构、IO多路复用机制，以及避免了多线程的上下文切换和锁竞争开销，对于内存数据库来说，CPU从来不是瓶颈，多线程带来的开销远大于收益。</strong></p>
+<p><strong>▎核心原理</strong></p>
+<ul>
+<li>纯内存操作：所有数据存在内存中，读写速度是纳秒级，比磁盘IO快几个数量级，单线程跑满内存带宽就已经能达到极高性能</li>
+<li>IO多路复用：采用Epoll机制，单线程就可以同时处理上万个网络连接，不需要为每个连接创建线程</li>
+<li>无锁开销：单线程执行命令不需要加锁，避免了多线程场景下的锁竞争、死锁、线程上下文切换的CPU损耗</li>
+<li>高效数据结构：底层用跳表、压缩列表、哈希表等专门优化过的数据结构，查询和写入的时间复杂度极低</li>
+</ul>
+<p><strong>▎深入解释</strong></p>
+<p>很多人有一个思维误区，觉得多线程一定比单线程快，这个结论只在CPU密集型任务下成立，而Redis是典型的内存IO密集型任务：一条命令在内存里执行只需要几十纳秒，而线程上下文切换需要几千纳秒，加锁解锁的开销甚至比命令本身的执行时间还长。举个类比：你在自己的办公桌前处理文件，所有文件都放在你伸手就能拿到的抽屉里（内存），你一个人处理（单线程），一秒钟能处理几十份文件；如果给你配两个助手（多线程），每次处理文件前都要先问你“这个文件我能不能拿”（加锁），两个人抢文件还要互相等（锁竞争），处理完还要把文件递给你（线程切换），整体速度反而比你一个人处理更慢。Redis 6.0之后引入的多线程也只是用来处理网络请求的读写、协议解析，真正执行命令的核心逻辑依然是单线程的，就是因为命令执行本身太快了，多线程拆分反而会降低性能。</p>
+<p><strong>▎面试加分点</strong></p>
+<ul>
+<li>能区分Redis的多线程和其他数据库多线程的区别：Redis多线程只做IO，不做命令执行，所以不会有线程安全问题</li>
+<li>知道Redis的性能瓶颈通常是网络带宽和内存大小，而不是CPU，所以生产环境通常不需要给Redis配太多CPU核心</li>
+</ul>
+<p><strong>▎常见误区</strong></p>
+<ul>
+<li>不要以为Redis整个进程都是单线程的，Redis后台有后台线程做持久化、异步删除、键过期等操作，只是核心命令执行是单线程</li>
+<li>不要觉得单线程就不能利用多核，生产环境可以通过在一台机器上部署多个Redis实例，分别绑定不同CPU核心来利用多核资源</li>
+</ul>
+<hr />
+<h3>📌 概念题 · Q8</h3>
+<blockquote>
+<p><strong>考点标签</strong></p>
+<p><small><code>缓存经典问题</code> · 难度：⭐⭐⭐</small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>使用Redis做缓存时，经常会遇到缓存穿透、缓存击穿、缓存雪崩三类经典问题，请分别解释三者的产生原因、核心差异以及对应的解决方案是什么？</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎一句话结论</strong></p>
+<p><strong>三类问题的本质都是大量请求绕过Redis直接打到数据库，但产生原因完全不同：缓存穿透是查不存在的数据，缓存击穿是单个热点Key过期，缓存雪崩是大面积Key同时过期或Redis宕机，解决方案也各有侧重。</strong></p>
+<p><strong>▎核心原理</strong></p>
+<ul>
+<li>缓存穿透：请求查询的数据在Redis和数据库里都不存在，每次请求都直接打到数据库，通常是恶意攻击或参数错误导致</li>
+<li>缓存击穿：某个访问量极高的热点Key突然过期，瞬间海量并发请求直接打到数据库，导致数据库压力骤增</li>
+<li>缓存雪崩：大量Key在同一时间集中过期，或者Redis实例整体宕机，导致所有请求同时打到数据库，甚至引发数据库雪崩</li>
+</ul>
+<p><strong>▎深入解释</strong></p>
+<p>我们可以用“商场停车场”来类比三类问题：缓存穿透相当于有人拿着根本不存在的停车票来要求取车，停车场工作人员查了系统（Redis）说没有，又去查纸质档案（数据库）也没有，每天几千个人来闹，工作人员根本忙不过来，解决方案是：首先在入口就查票的有效性（参数校验），遇到不存在的票直接给个“无此车票”的标记（缓存空对象），或者装个检票机提前过滤不存在的票（布隆过滤器）。缓存击穿相当于商场里最火的网红店的排队号发完了（热点Key过期），瞬间几千个人直接冲到商场服务台要号，服务台直接被挤爆，解决方案是：网红店的号不要停发（热点Key永不过期，后台异步更新），或者安排一个人专门去补号，其他人等着（加互斥锁，只允许一个请求去查库建缓存）。缓存雪崩相当于整个停车场的收费系统突然坏了（Redis宕机），或者所有车主的停车卡同时到期（大面积Key同时过期），所有车都堵在出口找工作人员，整个停车场直接瘫痪，解决方案是：停车卡到期时间随机分散，不要都设在同一时间（过期时间加随机值），建多个备用收费系统（Redis高可用集群），门口安排保安临时疏导（多级缓存、服务降级）。</p>
+<p><strong>▎面试加分点</strong></p>
+<ul>
+<li>知道布隆过滤器的局限性：存在误判率，只能判断“一定不存在”和“可能存在”，不适合对准确率要求极高的场景</li>
+<li>知道缓存击穿和缓存雪崩的区别：击穿是单个热点Key的问题，影响面小但压力极大；雪崩是大面积Key或整体故障，影响面极大</li>
+</ul>
+<p><strong>▎常见误区</strong></p>
+<ul>
+<li>不要把缓存击穿和缓存雪崩搞混，很多人会把两者的解决方案说反</li>
+<li>不要以为缓存空对象就可以解决所有穿透问题，缓存空对象要设置短过期时间，否则会存大量无用的空值占用内存</li>
+</ul>
+<hr />
+<h3>📌 概念题 · Q9</h3>
+<blockquote>
+<p><strong>考点标签</strong></p>
+<p><small><code>Redis分布式锁</code> · 难度：⭐⭐⭐⭐</small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>基于Redis实现分布式锁是企业级开发的常用方案，请解释正确的分布式锁实现需要满足哪些核心条件？常见的实现坑点有哪些？</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎一句话结论</strong></p>
+<p><strong>正确的Redis分布式锁必须满足“加锁原子性、解铃还须系铃人、解锁原子性、锁续期机制”四个核心条件，生产环境推荐直接使用Redisson等成熟框架，不要自己手写，否则极易出现锁失效、误删锁等问题。</strong></p>
+<p><strong>▎核心原理</strong></p>
+<ul>
+<li>加锁原子性：加锁和设置过期时间必须是原子操作，使用<code>SET key value NX PX 过期时间</code>命令，不能先SET再EXPIRE，否则进程崩溃会导致锁永远不释放</li>
+<li>锁标识唯一：锁的Value必须是全局唯一的随机字符串（如UUID），不能是固定值，防止自己的锁过期后被别人拿到，自己解锁时误删别人的锁</li>
+<li>解锁原子性：解锁时必须先校验Value是不是自己的，再删除锁，这两个操作必须用Lua脚本保证原子性，不能先GET再DEL，否则会有并发问题</li>
+<li>自动续期：如果持有锁的任务执行时间超过锁的过期时间，需要有看门狗机制自动给锁续期，防止锁提前释放导致并发问题</li>
+</ul>
+<p><strong>▎深入解释</strong></p>
+<p>很多初学者手写分布式锁时经常踩三个经典坑：第一个坑是加锁时用<code>SETNX key 1</code>再加<code>EXPIRE key 30</code>，如果执行完SETNX之后进程崩溃了，EXPIRE没执行，这个锁就永远存在了，其他线程永远拿不到锁；第二个坑是锁的Value写死成“1”，线程A拿到锁后执行了30秒还没做完，锁过期了，线程B拿到了锁，这时候线程A执行完了，直接DEL key，把线程B的锁给删了，线程C又能拿到锁，导致并发问题；第三个坑是解锁时先GET判断Value是不是自己的，再DEL，如果GET之后锁刚好过期了，被别人拿到了，这时候DEL就会删了别人的锁。这些坑的核心原因都是多个操作没有保证原子性，以及没有考虑锁超时的场景。生产环境直接用Redisson就可以避免这些问题，它内置的看门狗机制会在持有锁的线程没执行完时，每隔10秒自动给锁续期30秒，直到任务执行完才释放锁，不需要手动设置过期时间，非常省心。</p>
+<p><strong>▎面试加分点</strong></p>
+<ul>
+<li>知道Redis分布式锁的适用场景：适合对性能要求高、偶发锁失效可以接受的场景；如果是金融、交易等对一致性要求极高的场景，应该用ZooKeeper或数据库的分布式锁</li>
+<li>知道RedLock算法的争议：Redis官方提出的RedLock算法试图解决主从切换导致的锁丢失问题，但因为时钟漂移等问题，业界对其可靠性存在争议，生产环境很少使用</li>
+</ul>
+<p><strong>▎常见误区</strong></p>
+<ul>
+<li>不要以为设置了过期时间锁就绝对安全了，如果任务执行时间超过过期时间，锁还是会提前释放，必须有续期机制</li>
+<li>不要用固定值作为锁的Value，必须用每个请求唯一的随机字符串，否则一定会出现误删锁的问题</li>
+</ul>
+<hr />
+<h3>📌 概念题 · Q10</h3>
+<blockquote>
+<p><strong>考点标签</strong></p>
+<p><small><code>LangGraph状态持久化</code> · 难度：⭐⭐⭐⭐</small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>LangGraph作为Agent编排框架，其状态持久化机制和传统的“把对话历史存Redis”的方案有什么本质区别？它是如何实现断点续传和Human-in-the-loop（人工介入）能力的？</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎一句话结论</strong></p>
+<p><strong>LangGraph持久化的本质是“节点级的版本化Checkpoint机制”，而传统Session存储只是对话级的全量快照，LangGraph可以在图执行的任意节点暂停、持久化状态、后续精准恢复，这是实现人工审批、断点续传、多分支执行的核心基础。</strong></p>
+<p><strong>▎核心原理</strong></p>
+<ul>
+<li>Checkpoint事件驱动：每次图中的节点执行完成后，Pregel引擎会自动触发Checkpoint，把当前的State序列化后，连同thread_id、checkpoint_id、parent_id一起写入数据库</li>
+<li>版本链存储：每个Checkpoint都记录父节点的ID，形成一个完整的状态版本树，不仅能恢复最新状态，还能回退到任意历史节点</li>
+<li>节点级暂停：当执行到需要人工介入的节点时，引擎会自动把当前状态存库，释放线程，不需要一直占用连接等待人工操作</li>
+<li>精准恢复：人工操作完成后，凭借thread_id找到对应的Checkpoint，反序列化State，直接从暂停的节点继续往下执行，不需要重新跑前面的节点</li>
+</ul>
+<p><strong>▎深入解释</strong></p>
+<p>传统的对话持久化方案很简单：每次对话结束后把整个对话历史存到Redis，下次请求时把历史取出来拼到Prompt里再调用大模型，这种方案只能处理线性的多轮对话，根本无法支持复杂的工作流。比如你有一个Agent流程：“用户提交申请 → 生成申请单 → 主管审批 → 执行操作”，主管审批可能需要等几个小时甚至几天，传统方案要么一直占着连接等（不可能，服务器早就超时了），要么把整个对话历史存下来，等主管审批后重新从第一个节点开始跑，不仅浪费资源，还可能因为上下文变化导致结果不一致。而LangGraph的持久化是在每个节点执行完就存一个快照，跑到“主管审批”节点时，直接把当前状态存到数据库，线程就释放了；等主管点了“同意”，系统根据thread_id找到当时的状态快照，直接从“主管审批”节点的下一个节点开始执行，前面生成申请单的步骤完全不需要重跑，而且状态里的所有中间变量、工具调用结果都完整保留，和当时的执行上下文完全一致。这种机制甚至支持状态分支：比如你可以回退到之前的某个节点，换个参数重新执行，形成不同的执行分支，这是传统Session存储根本做不到的。</p>
+<p><strong>▎面试加分点</strong></p>
+<ul>
+<li>知道LangGraph的Checkpointer是可插拔的，官方默认支持SQLite、PostgreSQL，也可以自己实现基于Redis、MySQL的Checkpointer</li>
+<li>知道thread_id是会话级标识，checkpoint_id是版本级标识，同一个thread_id下可以有多个checkpoint分支，支持类似Git的版本回退和分支执行能力</li>
+</ul>
+<p><strong>▎常见误区</strong></p>
+<ul>
+<li>不要以为LangGraph的持久化就是把对话历史存起来，它存的是整个图的完整State，包括中间变量、工具调用结果、执行路径等信息，远不止对话历史</li>
+<li>不要以为用了LangGraph就必须用它的持久化，如果只是简单的单轮Agent调用，不需要人工介入和断点续传，完全可以不用Checkpointer，性能会更高</li>
+</ul>
+<hr />
+<h1>二、应用题（5 道 · 分类型）</h1>
+<h3>🛠 应用题 · Q1 · 架构设计</h3>
+<blockquote>
+<p><strong>题型</strong></p>
+<p><small>架构设计</small></p>
+<p><strong>场景标签</strong></p>
+<p><small><code>KV Cache优化</code> <code>长文本推理</code> <code>高并发推理服务</code></small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>某公司上线了面向内部员工的AI助手，基于Llama3-70B模型部署，上线后遇到两个核心问题：① 员工经常上传几十页到上百页的合同、技术方案PDF进行问答，上下文长度拉到128K时单卡A100（80G）连2个并发都跑不满；② 所有请求都带着长达2000字的统一System Prompt（公司合规要求、助手行为准则），导致大量重复计算，Token成本居高不下。请结合KV Cache的核心优化技术，设计一套完整的推理层优化方案，要求在不降低模型效果的前提下，把并发能力提升至少4倍，同时降低30%以上的推理成本。</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎解题思路</strong></p>
+<ol>
+<li>第一步先拆解显存占用的核心构成：定位KV Cache在长上下文场景下的显存占比，区分“可共享的公共前缀KV”和“每个请求独有的对话KV”的差异。</li>
+<li>第二步从模型架构、内存管理、压缩、缓存四个维度分层优化，避免单点优化的瓶颈。</li>
+<li>第三步验证优化效果：从显存占用、并发吞吐量、首字延迟、Token成本四个核心指标做压测验证。</li>
+<li>第四步建立长期的显存监控机制，根据业务流量动态调整参数。</li>
+</ol>
+<p><strong>▎详细方案</strong></p>
+<p>整个方案分为四层优化，逐层落地：<br />
+第一层是架构层原生优化：直接采用GQA（分组查询注意力）版本的Llama3-70B模型，而不是原生MHA版本。Llama3本身已经采用GQA设计，8个Q头共享1组KV头，相比MHA架构KV Cache的显存占用直接降低到原来的1/8，从根源上减少KV的通道数，这一步是所有优化的基础，不需要额外的推理逻辑改造，模型效果几乎无损失。<br />
+第二层是内存管理层优化：推理框架替换为vLLM，启用PagedAttention机制。把连续的KV Cache切分成固定大小的Block（通常是16个Token一个Block），非连续存储在显存中，彻底解决传统推理框架中KV Cache预留内存导致的碎片化问题——传统方案中每个请求需要提前预留最大上下文长度的连续显存，实际利用率往往不到40%，PagedAttention可以把显存利用率提升到96%以上，同样的显存下可以塞下更多并发请求。<br />
+第三层是压缩层优化：开启KV Cache INT8量化。把原本FP16存储的KV值量化为INT8格式，KV Cache显存直接减半，对于长上下文场景，INT8量化带来的精度损失几乎可以忽略（PPL提升不到0.1%），配合vLLM的量化开关可以一键开启，不需要重新训练模型。<br />
+第四层是公共前缀缓存优化：启用Context Cache（前缀缓存）机制。把所有请求都带的2000字System Prompt的KV Cache在服务启动时就预计算好，固化在显存中，所有请求命中公共前缀时直接复用这部分KV，不需要重复计算。这部分Token占每个请求总Token数的10%~20%，不仅可以降低20%左右的首字延迟，还能直接减少这部分重复的Prefill阶段计算量，对应的Token成本可以降低15%以上。<br />
+四层优化叠加后，同样的80G A100显卡，128K上下文下的并发数可以从2个提升到10个以上，完全满足4倍并发的要求，同时因为重复计算减少，整体推理成本可以降低40%左右。</p>
+<p><strong>▎关键细节 &amp; 踩坑点</strong></p>
+<ul>
+<li>不要上来就用INT4 KV量化：INT4量化虽然能把KV显存降到1/4，但在长上下文场景下会出现明显的注意力分数偏移，导致长文档问答时召回率下降，尤其是数字、条款类的精准信息容易出错，INT8是生产环境的最优平衡点。</li>
+<li>PagedAttention的Block大小不要设太大：如果Block设为32甚至64，会因为每个请求最后一个Block的填充浪费导致显存利用率下降，16是经过工业界验证的最优值。</li>
+<li>前缀缓存必须做哈希校验：当System Prompt修改一个字时，要自动失效旧的KV缓存，避免因为缓存不更新导致模型用旧的合规规则回答问题，引发合规风险。</li>
+<li>长上下文场景下不要开启CPU Offload：把KV Cache放到CPU内存会导致解码阶段延迟飙升10倍以上，完全破坏用户体验，所有KV优化必须在GPU显存内完成。</li>
+</ul>
+<p><strong>▎可扩展优化</strong></p>
+<ul>
+<li>可以进一步实现“租户级前缀缓存”：不同部门的专属System Prompt也提前预计算KV，比如HR部门的请求共享HR专属前缀，技术部门共享技术专属前缀，进一步提升缓存命中率。</li>
+<li>对于超过128K的超长文档，可以结合KV Cache淘汰策略：把对话历史中最早的、注意力权重最低的KV块淘汰掉，不需要保留所有历史KV，在不影响对话连贯性的前提下进一步降低显存占用。</li>
+<li>多卡部署时可以做KV Cache的亲和性调度：把同一个请求的KV都调度到同一张GPU上，避免跨卡KV传输带来的延迟。</li>
+</ul>
+<hr />
+<h3>🛠 应用题 · Q2 · 场景分析题</h3>
+<blockquote>
+<p><strong>题型</strong></p>
+<p><small>场景分析题</small></p>
+<p><strong>场景标签</strong></p>
+<p><small><code>企业级RAG</code> <code>多租户知识库</code> <code>富文档处理</code></small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>某SaaS服务商要做面向中小微企业的HR政策问答机器人，支持每个客户上传自己的员工手册、考勤制度、薪酬福利等PDF文档，客户规模预计1000家，每家平均20份PDF，总文档量2万份。很多PDF里包含大量的考勤表格、请假流程图、报销单填写示例截图。之前团队做的Demo版本出现三个严重问题：① A公司的员工问问题时偶尔会带出B公司的考勤规则，出现数据越权；② 用户问“请假流程第三步要找谁签字”时，系统经常只返回流程图的图片描述，漏掉前后的文字说明，回答不完整；③ 客户更新了新版员工手册后，旧的文档碎片经常残留，导致回答新旧规则混杂。请结合工业级RAG的最佳实践，分析现有方案的问题，并设计一套可落地的文档处理与检索方案。</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎解题思路</strong></p>
+<ol>
+<li>第一步先定位三个问题的根因：越权问题是因为多租户数据没有做硬隔离，靠元数据过滤不可靠；上下文断裂问题是因为切片时只按字数盲切，破坏了文档的版面结构和逻辑关联；数据残留问题是因为切片没有绑定业务级的唯一标识，无法做精准的全量删除。</li>
+<li>第二步按照“文档解析→切片绑定→检索过滤→运维管理”的全链路设计每个环节的方案，每个环节对应解决一个核心问题。</li>
+<li>第三步针对表格、图片这类特殊富文本元素设计专门的处理逻辑，避免信息丢失。</li>
+<li>第四步设计数据更新的闭环机制，确保新旧数据切换时无残留、无中断。</li>
+</ol>
+<p><strong>▎详细方案</strong></p>
+<p>整个方案按照RAG数据生产和消费的全链路分为四个核心模块：<br />
+第一模块是多租户安全隔离层：从数据入库的第一步就为每个Chunk绑定强业务标识ID，统一ID格式为<code>租户ID#文档ID#chunk_序号</code>，比如<code>company_123#hr_manual_2026#chunk_5</code>。检索时不再是先做向量召回再用元数据过滤，而是直接在向量数据库的检索请求中注入硬过滤条件<code>tenant_id == 'company_123'</code>，利用向量数据库的倒排索引直接把其他租户的数据全部排除在检索范围之外，从检索层面彻底杜绝越权，而不是在召回后做结果过滤——后过滤模式在TopK不足时依然可能出现跨租户数据泄露。<br />
+第二模块是版面感知的文档解析层：拒绝按固定字数盲切，采用两步法处理PDF：第一步用MinerU这类Layout-Aware解析工具把PDF转换为内存中的Markdown字符串，自动识别纯文本、表格、图片三类区块，把图片自动裁剪上传到对象存储，在Markdown中保留图片URL占位符；第二步用MarkdownHeaderTextSplitter顺着文档的标题层级（#、##、###）做结构级切片，每个标题下的内容作为一个独立Chunk，表格作为独立Chunk完整保留，不做拆分。这一步完全用Python代码和轻量CV模型完成，不用大模型切片，避免幻觉和漏字。<br />
+第三模块是图文语义增强与上下文拼接：切片完成后，对于图片类型的Chunk，调用多模态大模型结合图片前后的上下文生成图片语义摘要，比如“这是请假流程图，第三步显示需要找部门总监签字，之后提交HR备案”，把摘要和图片URL一起存入向量库的标量字段。检索时如果命中某个Chunk，利用ID的顺序特性，自动把该Chunk的前一个Chunk和后一个Chunk（即chunk_n-1和chunk_n+1）一起捞出来，作为上下文传给大模型，解决图表前后文断裂的问题；如果命中的是图片Chunk，把image_url一起返回给前端，实现回答时同步展示原图。<br />
+第四模块是文档全生命周期管理：当客户上传新版员工手册时，不需要遍历向量库找旧数据，直接执行删除命令<code>DELETE WHERE tenant_id == 'company_123' AND doc_id == 'hr_manual_2025'</code>，一键删除该文档下的所有旧Chunk，再批量写入新的Chunk，彻底避免旧数据残留。同时在元数据中存储文档版本号，每次更新时版本号加1，检索时只返回最新版本的Chunk。</p>
+<p><strong>▎关键细节 &amp; 踩坑点</strong></p>
+<ul>
+<li>绝对不要用随机UUID作为Chunk ID：随机ID无法实现按文档批量删除，也无法通过ID顺序关联前后文，必须用业务可解释的组合ID。</li>
+<li>图片处理一定要遵循“第一步剥离、第二步理解”的原则：解析PDF阶段只做抠图、存URL、占位，不要在解析阶段就调用多模态大模型生成摘要，否则后续要调整摘要Prompt时需要重新解析所有PDF，成本极高；而且如果解析阶段就把图片转成纯文本，会丢失图片URL，前端无法展示原图。</li>
+<li>一定要在切片完成后、调用Embedding之前就生成Chunk ID：如果先转向量再打ID，Embedding接口的批量异步返回可能出现顺序错乱，导致ID和向量张冠李戴，检索时完全匹配错误。</li>
+<li>多租户场景下不要用向量数据库的Collection做租户隔离：几千个租户对应几千个Collection会导致向量数据库的元数据爆炸，性能急剧下降，用标量字段过滤是工业界的标准做法。</li>
+</ul>
+<p><strong>▎可扩展优化</strong></p>
+<ul>
+<li>可以实现父子切片机制：每个父Chunk（大段完整内容）对应多个子Chunk（小段精准检索单元），检索时召回子Chunk，然后把对应的父Chunk完整传给大模型，进一步提升上下文的完整性。</li>
+<li>对于表格类Chunk，可以额外生成QA对：比如针对社保缴纳比例表格，生成“北京的社保个人缴纳比例是多少”这类常见问题，和表格内容一起转向量，提升表格类问题的召回率。</li>
+<li>可以增加文档变更的增量更新能力：对比新旧版本PDF的差异，只删除修改过的页面对应的Chunk，不需要全量删除重入，减少更新时的计算量和检索空窗期。</li>
+</ul>
+<hr />
+<h3>🛠 应用题 · Q3 · 工程实现题</h3>
+<blockquote>
+<p><strong>题型</strong></p>
+<p><small>工程实现题</small></p>
+<p><strong>场景标签</strong></p>
+<p><small><code>PostgreSQL</code> <code>多Agent任务队列</code> <code>高并发调度</code></small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>你需要基于PostgreSQL实现一个多Agent协同的异步任务队列，支撑10个Worker Agent并发消费任务，要求满足：① 任务绝对不会被重复消费；② 高并发下没有锁等待、不会出现死锁；③ 支持任务超时重试，任务执行超过5分钟自动重新入队；④ 支持任务优先级，高优先级任务先被消费。请写出核心的表结构设计、核心消费逻辑的伪代码，以及关键的SQL语句。</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎解题思路</strong></p>
+<ol>
+<li>第一步先确定核心实现机制：利用PostgreSQL的<code>SELECT ... FOR UPDATE SKIP LOCKED</code>语法实现无锁并发消费，这是PG实现高性能任务队列的核心，比Redis、RabbitMQ等方案少引入一个中间件，且天然支持事务。</li>
+<li>第二步设计表结构，把任务状态、优先级、超时时间、重试次数等核心字段考虑周全，利用索引优化消费查询的性能。</li>
+<li>第三步实现核心消费逻辑：在事务中锁定任务、修改状态、执行任务、更新结果，确保任务状态变更的原子性。</li>
+<li>第四步实现超时重试逻辑：用定时任务扫描执行中超时的任务，重置状态重新入队。</li>
+<li>第五步验证并发安全性：模拟20个Worker并发抢1000个任务，确认没有重复消费、没有锁等待。</li>
+</ol>
+<p><strong>▎详细方案</strong></p>
+<p>首先是核心表结构设计：</p>
+<pre><code class="language-sql">CREATE TABLE agent_task_queue (
+    task_id BIGSERIAL PRIMARY KEY,
+    task_type VARCHAR(50) NOT NULL, -- 任务类型：比如write_article、code_review
+    payload JSONB NOT NULL, -- 任务参数：比如{&quot;topic&quot;: &quot;KV Cache优化&quot;, &quot;agent_id&quot;: &quot;writer_001&quot;}
+    priority SMALLINT NOT NULL DEFAULT 5, -- 优先级：数字越大优先级越高，范围1-10
+    status VARCHAR(20) NOT NULL DEFAULT 'pending', -- 状态：pending/processing/success/failed
+    retry_count INT NOT NULL DEFAULT 0, -- 已重试次数
+    max_retry INT NOT NULL DEFAULT 3, -- 最大重试次数
+    locked_by VARCHAR(100), -- 消费该任务的Worker标识
+    locked_at TIMESTAMP, -- 任务被锁定的时间
+    created_at TIMESTAMP NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMP NOT NULL DEFAULT NOW()
+);
+-- 核心索引：消费查询时按优先级、创建时间排序，只查pending状态的任务
+CREATE INDEX idx_queue_status_priority ON agent_task_queue (status, priority DESC, created_at ASC);
+</code></pre>
+<p>其次是核心消费逻辑的伪代码，核心是利用SKIP LOCKED实现无锁抢占：</p>
+<pre><code class="language-python">import psycopg2
+from datetime import datetime, timedelta
+
+def consume_task(worker_id: str):
+    conn = psycopg2.connect(&quot;dbname=agent_db user=postgres&quot;)
+    conn.autocommit = False
+    try:
+        with conn.cursor() as cur:
+            # 核心SQL：开启事务，查询1个待处理任务，加行锁，跳过已被其他Worker锁定的行
+            cur.execute(&quot;&quot;&quot;
+                SELECT task_id, task_type, payload
+                FROM agent_task_queue
+                WHERE status = 'pending'
+                ORDER BY priority DESC, created_at ASC
+                FOR UPDATE SKIP LOCKED
+                LIMIT 1
+            &quot;&quot;&quot;)
+            task = cur.fetchone()
+            if not task:
+                conn.commit()
+                return None
+
+            task_id, task_type, payload = task
+            # 把任务状态改为processing，记录锁定的Worker和时间
+            cur.execute(&quot;&quot;&quot;
+                UPDATE agent_task_queue
+                SET status = 'processing',
+                    locked_by = %s,
+                    locked_at = NOW(),
+                    updated_at = NOW()
+                WHERE task_id = %s
+            &quot;&quot;&quot;, (worker_id, task_id))
+            conn.commit() # 事务提交，锁释放？不，FOR UPDATE的锁在事务提交后释放，但此时任务状态已经改为processing，其他Worker不会再查到
+    except Exception as e:
+        conn.rollback()
+        raise e
+    finally:
+        conn.close()
+
+    # 事务外执行任务，避免长事务占用数据库连接
+    try:
+        result = execute_agent_task(task_type, payload) # 调用对应的Agent执行任务
+        # 任务执行成功，更新状态为success
+        with psycopg2.connect(&quot;dbname=agent_db user=postgres&quot;) as conn, conn.cursor() as cur:
+            cur.execute(&quot;&quot;&quot;
+                UPDATE agent_task_queue
+                SET status = 'success',
+                    result = %s,
+                    updated_at = NOW()
+                WHERE task_id = %s
+            &quot;&quot;&quot;, (json.dumps(result), task_id))
+            conn.commit()
+    except Exception as e:
+        # 任务执行失败，更新状态为failed，记录错误信息
+        with psycopg2.connect(&quot;dbname=agent_db user=postgres&quot;) as conn, conn.cursor() as cur:
+            cur.execute(&quot;&quot;&quot;
+                UPDATE agent_task_queue
+                SET status = 'failed',
+                    error_msg = %s,
+                    retry_count = retry_count + 1,
+                    updated_at = NOW()
+                WHERE task_id = %s
+            &quot;&quot;&quot;, (str(e), task_id))
+            conn.commit()
+    return task_id
+</code></pre>
+<p>然后是超时重试的定时任务逻辑，每分钟执行一次：</p>
+<pre><code class="language-sql">UPDATE agent_task_queue
+SET status = 'pending',
+    locked_by = NULL,
+    locked_at = NULL,
+    updated_at = NOW()
+WHERE status = 'processing'
+  AND locked_at &lt; NOW() - INTERVAL '5 minutes' -- 执行超过5分钟的任务
+  AND retry_count &lt; max_retry; -- 还没超过最大重试次数
+</code></pre>
+<p>如果重试次数已经达到max_retry，就把状态改为dead_letter，不再重试，进入死信队列人工处理。</p>
+<p><strong>▎关键细节 &amp; 踩坑点</strong></p>
+<ul>
+<li>一定要加<code>SKIP LOCKED</code>：如果不加，多个Worker同时查询时会等待第一个Worker释放锁，出现严重的锁等待，并发能力直接降到1；加了SKIP LOCKED之后，其他Worker会直接跳过已被锁定的行，继续找下一个待处理任务，并发能力可以线性提升。</li>
+<li>任务执行一定要放在事务外面：如果在事务内部执行任务，长事务会一直持有数据库连接和行锁，导致连接池耗尽，数据库性能急剧下降；正确的做法是在短事务内完成任务抢占和状态更新，提交事务后再执行具体的Agent逻辑。</li>
+<li>优先级字段要加在索引的最前面：消费查询时是<code>ORDER BY priority DESC, created_at ASC</code>，索引也要按照这个顺序建，否则查询会走全表扫描，任务量大时消费延迟会很高。</li>
+<li>不要用DELETE语句删除已完成的任务：应该把成功/失败的任务归档到历史表，避免主表数据量越来越大导致索引性能下降，可以每天定时把7天前的完成任务迁移到历史表。</li>
+<li>任务参数一定要用JSONB类型：不要用TEXT存JSON字符串，JSONB支持对内部字段做索引查询，后续排查问题时可以直接按payload里的参数筛选任务。</li>
+</ul>
+<p><strong>▎可扩展优化</strong></p>
+<ul>
+<li>可以支持任务延迟执行：增加一个<code>scheduled_at</code>字段，查询时加上条件<code>AND scheduled_at &lt;= NOW()</code>，就可以实现延时任务，比如“5分钟后给用户发提醒”。</li>
+<li>可以实现任务去重：增加唯一索引<code>(task_type, payload_hash, status)</code>，相同参数的同类型任务在pending状态下不重复插入，避免重复执行。</li>
+<li>可以实现任务路由：增加<code>agent_type</code>字段，不同类型的任务只被对应的Worker消费，比如代码类任务只被代码Agent消费，写作类任务只被写作Agent消费，避免无效的任务拉取。</li>
+<li>可以结合PG的LISTEN/NOTIFY机制：有新任务插入时主动通知Worker消费，而不是让Worker轮询数据库，进一步降低延迟和数据库压力。</li>
+</ul>
+<hr />
+<h3>🛠 应用题 · Q4 · 排障优化题</h3>
+<blockquote>
+<p><strong>题型</strong></p>
+<p><small>排障优化题</small></p>
+<p><strong>场景标签</strong></p>
+<p><small><code>千万级数据库</code> <code>慢查询优化</code> <code>高并发业务系统</code></small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>某电商公司的订单系统已经运行3年，订单表数据量达到8000万条，最近大促期间频繁出现数据库CPU打满、接口超时的问题。排查发现几个典型现象：① 用户打开“我的订单”页面时，按创建时间倒序分页查询，越往后翻页越慢，翻到第100页时SQL需要执行5秒以上；② 运营后台按“订单状态+用户昵称关键词+下单时间范围”筛选订单时，经常出现全表扫描，单次查询需要10秒以上；③ 高峰期缓存命中率不到60%，大量请求直接打到数据库，同时出现很多缓存击穿、穿透的问题；④ 冷数据（3个月前的已完成订单）和热数据（最近3个月的订单）存在同一张表里，热数据查询被冷数据拖累。请给出一套完整的排查与优化方案，要求核心接口响应时间降到200ms以内，数据库CPU降到30%以下。</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎解题思路</strong></p>
+<ol>
+<li>第一步先做问题分层：把慢查询分为分页查询、多条件筛选、缓存失效、冷热数据混存四类，每类问题对应独立的优化方案，避免眉毛胡子一把抓。</li>
+<li>第二步从低成本到高成本逐层优化：先做索引优化和SQL改写，再做缓存优化，然后做数据拆分，最后做架构扩容，优先投入产出比最高的方案。</li>
+<li>第三步每做一层优化就压测验证指标，确认CPU和响应时间的改善情况，避免过度优化。</li>
+<li>第四步建立长期的监控和慢查询预警机制，避免问题再次发生。</li>
+</ol>
+<p><strong>▎详细方案</strong></p>
+<p>整个优化方案分为四层，从易到难落地：<br />
+第一层是SQL与索引优化，解决最明显的慢查询问题：<br />
+首先解决深分页问题：原来的SQL是<code>SELECT * FROM orders WHERE user_id = ? ORDER BY create_time DESC LIMIT 10000, 20</code>，这种大偏移分页会导致MySQL扫描10020行数据再丢弃前10000行，越往后越慢。优化为<strong>游标分页（Seek Method）</strong>：第一页查询用<code>LIMIT 20</code>，记录最后一条的create_time和order_id，下一页查询条件改为<code>WHERE user_id = ? AND (create_time &lt; 上次的create_time OR (create_time = 上次的create_time AND order_id &lt; 上次的order_id)) ORDER BY create_time DESC, order_id DESC LIMIT 20</code>，这种写法不管翻到多少页，都只需要扫描20行数据，响应时间稳定在10ms以内。同时为user_id和create_time建立联合索引<code>idx_user_createtime(user_id, create_time DESC, order_id DESC)</code>，让查询直接走索引覆盖，不需要回表。<br />
+其次解决运营后台多条件筛选问题：不要在订单表上建十几个单列索引，无法命中还会增加写入开销。对于“订单状态+时间范围+用户昵称”这类多维度筛选查询，不要直接在MySQL上做，把订单数据同步到Elasticsearch，所有复杂筛选查询都走ES，MySQL只负责订单的写入和按订单ID的点查。ES针对全文检索（昵称模糊匹配）、多条件组合过滤做了专门优化，千万级数据下的筛选查询可以稳定在100ms以内。<br />
+第二层是缓存体系优化，解决数据库压力过大的问题：<br />
+首先针对缓存穿透（查询不存在的订单，比如恶意请求随机生成的订单ID）：在缓存层增加布隆过滤器，把所有存在的订单ID存入布隆过滤器，请求进来先过布隆过滤器，不存在的直接返回，不打到数据库；同时对查询为空的结果缓存短时间（30秒）的空值，避免重复查库。<br />
+其次针对缓存击穿（热点订单，比如大促期间的爆款订单刚过期时的大量并发）：热点订单（比如最近7天的待付款、待发货订单）不设置过期时间，后台异步更新缓存；非热点数据加互斥锁，只允许一个请求查库建缓存，其他请求等待。<br />
+然后针对缓存雪崩（大面积Key同时过期）：所有缓存的过期时间在基础时间上增加1-5分钟的随机值，避免同一时间大量Key失效；同时搭建Redis高可用集群（哨兵+持久化），避免Redis宕机导致所有请求打到数据库。缓存更新采用旁路缓存模式：先更新数据库，再删除缓存，结合Canal监听Binlog异步删除缓存，保证数据最终一致性。<br />
+第三层是数据冷热分离，解决冷数据拖累热查询的问题：<br />
+基于订单表的时间字段做分区表，按月份分区，最近3个月的热数据存在SSD高速存储，3个月前的冷数据归档到普通SATA存储，甚至迁移到单独的冷数据归档库。用户查询“我的订单”时默认只查最近3个月的订单，需要查历史订单时再单独查冷数据库，这样热数据查询的表数据量从8000万降到不到1000万，查询速度提升数倍。<br />
+第四层是架构层扩容：<br />
+实现读写分离，主库负责订单写入和强一致性查询（比如支付状态查询），从库负责用户侧的订单列表查询、运营后台的统计查询，把读请求分流到从库，降低主库的压力。<br />
+四层优化落地后，核心订单列表接口响应时间可以稳定在100ms以内，数据库CPU在大促高峰期也不会超过30%，缓存命中率可以提升到95%以上。</p>
+<p><strong>▎关键细节 &amp; 踩坑点</strong></p>
+<ul>
+<li>深分页优化不要用<code>LIMIT 10000,20</code>改写成子查询<code>WHERE id IN (SELECT id FROM orders LIMIT 10000,20)</code>，这种方式在数据量大时依然很慢，游标分页是工业界唯一的最优解。</li>
+<li>联合索引要遵循最左前缀原则，把区分度最高的字段放在前面，比如user_id的区分度比status高，所以联合索引要把user_id放在前面，不要建<code>(status, create_time)</code>这样的索引，区分度太低会导致索引失效。</li>
+<li>不要在订单表上做JOIN查询，比如关联用户表查昵称、关联商品表查商品名，这类查询会导致索引失效，应该在应用层做组装，或者把需要筛选的字段冗余到ES里。</li>
+<li>布隆过滤器会有小概率的误判（把不存在的ID判断为存在），但不会漏判，所以即使误判最多就是多查一次缓存，不会导致数据不一致，完全可以接受。</li>
+<li>冷数据归档不要硬删除，要保留归档库的查询能力，用户需要查历史订单时依然可以查到，只是查询路径不同。</li>
+</ul>
+<p><strong>▎可扩展优化</strong></p>
+<ul>
+<li>当订单量增长到10亿级时，可以进一步做水平分表，按user_id做哈希分库分表，把单表数据量控制在1000万以内，进一步提升查询性能。</li>
+<li>可以增加本地缓存（Caffeine）作为一级缓存，Redis作为二级缓存，热点订单数据直接存在应用服务器的本地内存里，不需要走网络查Redis，进一步降低延迟。</li>
+<li>对于运营的统计类查询（比如“上个月的总销售额”“各状态订单数”），不要实时查数据库，用定时任务预计算好存在Redis里，查询时直接返回，避免大查询拖垮数据库。</li>
+<li>可以增加慢查询监控平台，把执行时间超过100ms的SQL自动告警，提前发现索引失效、SQL写法问题，避免问题积累到大促时爆发。</li>
+</ul>
+<hr />
+<h3>🛠 应用题 · Q5 · 综合落地题</h3>
+<blockquote>
+<p><strong>题型</strong></p>
+<p><small>综合落地题</small></p>
+<p><strong>场景标签</strong></p>
+<p><small><code>企业内部AI助手</code> <code>从0到1落地</code> <code>成本与ROI</code></small></p>
+</blockquote>
+<p><strong>📝 题目</strong></p>
+<p>某2000人规模的制造企业要从0到1落地一套内部AI助手，核心需求有三个：① 覆盖1万份内部文档（生产安全规范、HR制度、技术手册、流程文件）的问答，员工可以自然语言提问找制度、查流程；② 支持日常办公辅助，包括写邮件、写周报、总结会议纪要、Excel公式生成；③ 生产车间上报的故障工单自动分类、初步排查，给出解决方案建议，无法解决的自动派单给对应运维人员。公司预算有限，第一年IT预算不超过50万，要求3个月内上线第一个可用版本，数据全部存在企业本地，不能出公网，后续可以根据使用情况逐步迭代。请给出完整的落地路线图、技术选型、成本核算和风险控制方案。</p>
+<p><strong>💡 参考答案</strong></p>
+<p><strong>▎解题思路</strong></p>
+<ol>
+<li>第一步先做需求优先级排序，按照ROI从高到低分阶段落地，不要追求大而全，第一个版本先跑通核心价值，快速验证效果，再逐步迭代，符合“先轻量跑通ROI再升级”的落地规律。</li>
+<li>第二步做技术选型，优先选择成熟开源方案，避免从零自研，同时严格控制硬件和软件成本，在50万预算内完成。</li>
+<li>第三步分三个里程碑规划3个月的上线计划，每个里程碑有明确的交付物和验证标准。</li>
+<li>第四步提前识别落地中的风险点（数据安全、用户接受度、效果不达预期），设计对应的应对方案。</li>
+<li>第五步设计上线后的运营和迭代机制，确保系统真的有人用，而不是上线就吃灰。</li>
+</ol>
+<p><strong>▎详细方案</strong></p>
+<p>首先是分阶段落地路线图，3个月分三个里程碑：<br />
+第一个月：MVP版本上线，优先落地最高频、最容易见效的场景——办公辅助+核心制度问答。第一个版本不需要追求完美，先解决员工“写东西慢、找制度麻烦”的痛点，快速让员工感受到价值。<br />
+第二个月：迭代知识库覆盖范围，把所有1万份文档全部接入，优化问答准确率，同时上线故障工单自动分类功能。<br />
+第三个月：上线故障初步排查与自动派单功能，完成全流程闭环，做全公司推广培训，正式上线。</p>
+<p>然后是技术选型，全部采用成熟开源方案，本地部署，数据不出内网：<br />
+1. 硬件选型：不需要一开始就买8卡顶配服务器，先采购2台二手/国产化的2卡A10（24G）服务器，单台成本约5万，两台合计10万。A10卡足够跑Qwen2.5-14B/32B的4bit量化版本，满足2000人规模的内部使用并发需求（内部系统并发不会太高，峰值QPS不到10）。后续如果使用率提升、并发不够，再扩容服务器，避免一开始就投入大量硬件成本浪费。<br />
+2. 模型选型：基座模型用Qwen2.5-32B-Instruct的AWQ 4bit量化版本，开源免费，中文能力强，在办公写作、问答场景下的效果和GPT-3.5相当，单张A10即可跑起来，推理速度可以达到30token/s以上，完全满足内部使用需求。Embedding模型用bge-large-zh-v1.5，开源免费，中文检索效果好。<br />
+3. 应用层选型：基于Dify开源版本二次开发，不需要从零写Agent编排、知识库管理、对话界面，节省至少2个人月的开发工作量。Dify支持本地部署，自带RAG pipeline、Prompt编排、用户权限管理，直接可以用。<br />
+4. 存储选型：用PostgreSQL + pgvector作为唯一的存储，同时承担业务数据库、向量库、会话状态存储、任务队列的角色，不需要单独部署Milvus、Redis、MySQL多个组件，减少运维成本。对于1万份文档，切片后大概是100万条向量，pgvector的HNSW索引完全可以支撑，检索延迟在50ms以内。<br />
+5. 故障工单模块：用PG的<code>SELECT ... FOR UPDATE SKIP LOCKED</code>实现派单队列，工单上报后先调用大模型分类故障类型（电气/机械/软件/其他），匹配知识库中的故障解决方案，如果置信度高于90%直接返回给上报人，否则自动派单给对应分类的运维人员，同时用LISTEN/NOTIFY机制实时推送给运维人员的前端页面。</p>
+<p>成本核算（第一年总预算控制在40万以内，留10万备用金）：<br />
+- 硬件成本：2台2卡A10服务器，合计10万；<br />
+- 软件成本：全部用开源方案，0成本；<br />
+- 人力成本：2个开发工程师（1个后端、1个前端/算法），3个月开发周期，人力成本约25万；<br />
+- 运维与运营成本：5万，包括内部培训、推广、日常运维。<br />
+总合计40万，远低于50万的预算。</p>
+<p>上线后的运营与迭代机制：<br />
+第一个版本上线后先给HR、行政、运维部门做试点使用，收集反馈，重点优化知识库的问答准确率，比如员工反馈某个问题回答不对，就及时调整切片策略、补充知识库内容。试点一个月效果达标后再全公司推广，做使用培训，建立反馈渠道，员工可以对回答点“赞/踩”，点踩的回答自动进入优化队列，由运营人员及时修正。</p>
+<p><strong>▎关键细节 &amp; 踩坑点</strong></p>
+<ul>
+<li>绝对不要一开始就采购8卡B200/H200顶配服务器：2000人规模的内部系统，峰值并发非常低，大部分时间服务器都是空闲的，顶配服务器的GPU利用率可能不到5%，造成严重的成本浪费。先用小硬件跑通ROI，当GPU利用率持续超过70%时再扩容，是企业落地的最优策略。</li>
+<li>不要一开始就追求“全自动故障诊断”这类复杂场景：第一个版本先做故障分类和派单，解决人工派单效率低的问题，故障排查功能先做简单的知识库匹配，等积累足够多的故障工单数据后，再逐步优化排查准确率，不要指望第一个版本就能替代运维人员。</li>
+<li>知识库建设不要追求大而全：第一个版本先把员工问得最多的HR制度、报销流程、安全规范这几类高频文档接入，不要一开始就把所有1万份文档全部塞进去，否则很多过时的、没人看的文档会导致检索准确率下降，员工觉得回答不准就不会再用。</li>
+<li>必须做权限控制：不同部门的员工只能检索自己有权限看的文档，比如生产车间的员工看不到HR的薪酬保密文件，在RAG检索时加入用户部门、权限的硬过滤，避免敏感信息泄露。</li>
+<li>不要做复杂的多Agent编排：内部助手场景下，单Agent+RAG+工具调用完全可以满足需求，上来就做十几个Agent的协同系统只会增加复杂度，导致系统不稳定、响应慢，效果还不如单Agent。</li>
+</ul>
+<p><strong>▎可扩展优化</strong></p>
+<ul>
+<li>当用户量增长、并发提升后，可以把模型升级到Qwen2.5-72B的4bit量化版本，同时增加vLLM作为推理框架，开启PagedAttention和KV缓存优化，提升并发吞吐量。</li>
+<li>当向量数据量增长到千万级以上、并发QPS超过50时，可以再把向量存储从pgvector迁移到Milvus集群，支撑更高的</li>
+</ul>
+<hr />
+<blockquote>
+<p>💪 <strong>复习建议</strong>：概念题重在「能讲清楚原理」；应用题重在「能落地、能排坑」。<br />
+建议先闭卷作答，再对照参考答案查漏补缺。</p>
+</blockquote></div>
+    </div>
+
+    <div class="footer">保持饥饿，保持战斗力 · Agent Sniper 自动生成</div>
+</body>
+</html>
